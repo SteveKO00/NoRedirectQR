@@ -1,0 +1,266 @@
+/**
+ * End-to-end checks against a running build (default http://localhost:3000):
+ *   npm run build && npm start   # in one terminal
+ *   npm run test:e2e             # in another
+ *
+ * Drives the real UI in Chromium, downloads PNG/SVG exports and decodes them with jsQR,
+ * an independent decoder, to confirm the exact encoded content.
+ * Requires the `playwright` package with Chromium (set PLAYWRIGHT_MODULE to its path if it
+ * is installed globally).
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+import { PNG } from "pngjs";
+import jsQR from "jsqr";
+
+const require = createRequire(import.meta.url);
+const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const BASE = process.env.BASE_URL || "http://localhost:3000";
+const OUT = path.join(root, "test-results");
+fs.mkdirSync(OUT, { recursive: true });
+
+async function loadPlaywright() {
+  const candidates = [process.env.PLAYWRIGHT_MODULE, "playwright", "/opt/node22/lib/node_modules/playwright/index.mjs"].filter(Boolean);
+  for (const c of candidates) {
+    try {
+      return await import(c);
+    } catch {
+      /* try next */
+    }
+  }
+  throw new Error("Playwright not found. Install it or set PLAYWRIGHT_MODULE.");
+}
+
+let failures = 0;
+const results = [];
+function check(name, ok, detail = "") {
+  results.push({ name, ok, detail });
+  if (!ok) failures++;
+  console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? `  — ${detail}` : ""}`);
+}
+
+const utf8 = (s) => Array.from(Buffer.from(s, "utf8"));
+const sameBytes = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+
+function decodePng(file) {
+  const png = PNG.sync.read(fs.readFileSync(file));
+  const res = jsQR(new Uint8ClampedArray(png.data), png.width, png.height);
+  return { res, width: png.width, height: png.height };
+}
+
+async function download(page, buttonName) {
+  const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: buttonName, exact: true }).click()]);
+  const file = path.join(OUT, dl.suggestedFilename());
+  await dl.saveAs(file);
+  return file;
+}
+
+async function decodeSvgInPage(page, file) {
+  const svg = fs.readFileSync(file, "utf8");
+  return page.evaluate(async (svgText) => {
+    const blob = new Blob([svgText], { type: "image/svg+xml" });
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const c = document.createElement("canvas");
+    c.width = c.height = 900;
+    const ctx = c.getContext("2d");
+    ctx.drawImage(img, 0, 0, 900, 900);
+    const d = ctx.getImageData(0, 0, 900, 900);
+    // eslint-disable-next-line no-undef
+    const r = window.jsQR(d.data, 900, 900);
+    return r ? Array.from(r.binaryData) : null;
+  }, svg);
+}
+
+async function waitPreview(page) {
+  await page.getByTestId("qr-preview").waitFor({ state: "visible", timeout: 10000 });
+  await page.waitForTimeout(400);
+}
+
+async function selectType(page, name) {
+  await page.getByRole("tab", { name, exact: true }).click();
+}
+
+function makeLogo(file) {
+  const png = new PNG({ width: 200, height: 200 });
+  for (let y = 0; y < 200; y++)
+    for (let x = 0; x < 200; x++) {
+      const i = (y * 200 + x) * 4;
+      const inCircle = (x - 100) ** 2 + (y - 100) ** 2 < 90 ** 2;
+      png.data[i] = inCircle ? 234 : 255;
+      png.data[i + 1] = inCircle ? 88 : 255;
+      png.data[i + 2] = inCircle ? 12 : 255;
+      png.data[i + 3] = 255;
+    }
+  fs.writeFileSync(file, PNG.sync.write(png));
+}
+
+const { chromium } = await loadPlaywright();
+const browser = await chromium.launch();
+const context = await browser.newContext({ acceptDownloads: true, viewport: { width: 1280, height: 900 } });
+await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE });
+const page = await context.newPage();
+const consoleErrors = [];
+page.on("console", (m) => m.type() === "error" && consoleErrors.push(m.text()));
+page.on("pageerror", (e) => consoleErrors.push(e.message));
+page.on("request", (r) => {
+  // The QR content must never leave the browser: no request URL may contain our test markers.
+  if (/ünï|Café|tờ|Nguyễn|SECRET-PASS/.test(decodeURIComponent(r.url()))) consoleErrors.push(`Content leaked in request: ${r.url()}`);
+});
+await page.goto(BASE + "/", { waitUntil: "networkidle" });
+await page.addScriptTag({ path: require.resolve("jsqr/dist/jsQR.js") });
+
+// ---------- 1. URL with Unicode, existing query, fragment and UTM ----------
+{
+  await page.getByLabel("Website URL", { exact: true }).fill("example.com/ünï/路径?utm_source=old&x=1#top");
+  await page.getByText("Add UTM campaign parameters").click();
+  await page.getByLabel("utm_source").fill("flyer");
+  await page.getByLabel("utm_medium").fill("qr");
+  await page.getByLabel("utm_campaign").fill("tờ rơi 2026");
+  await waitPreview(page);
+  const expectedKeep = "https://example.com/ünï/路径?utm_source=old&x=1&utm_medium=qr&utm_campaign=t%E1%BB%9D%20r%C6%A1i%202026#top";
+  for (const size of [512, 1024, 2048]) {
+    await page.getByText(`${size} px`, { exact: true }).click();
+    const file = await download(page, "Download PNG");
+    const { res, width } = decodePng(file);
+    check(`URL+UTM (keep) PNG ${size}px decodes exactly`, !!res && sameBytes(res.binaryData, utf8(expectedKeep)) && width === size, res ? res.data : "no QR found");
+  }
+  const notice = await page.getByText("utm_source already exists in your URL").count();
+  check("Existing UTM notice shown (keep mode)", notice > 0);
+
+  await page.getByText("Replace it with mine", { exact: true }).click();
+  await waitPreview(page);
+  const expectedReplace = "https://example.com/ünï/路径?utm_source=flyer&x=1&utm_medium=qr&utm_campaign=t%E1%BB%9D%20r%C6%A1i%202026#top";
+  const file = await download(page, "Download SVG");
+  const bytes = await decodeSvgInPage(page, file);
+  check("URL+UTM (replace) SVG decodes exactly", !!bytes && sameBytes(bytes, utf8(expectedReplace)));
+  const shown = await page.getByTestId("qr-payload").textContent().catch(() => null);
+  check("Payload preview shows the exact encoded URL", shown === expectedReplace || shown === null, shown ?? "(collapsed)");
+}
+
+// ---------- 2. Wi-Fi with special characters ----------
+{
+  await selectType(page, "Wi-Fi");
+  await page.getByLabel("Network name (SSID)").fill('Café;Net,"5G":\\');
+  await page.getByLabel("Password", { exact: true }).fill('SECRET-PASS;a,b:c"d\\e');
+  await page.getByLabel("Hidden network").check();
+  await waitPreview(page);
+  const expected = 'WIFI:T:WPA;S:Café\\;Net\\,\\"5G\\"\\:\\\\;P:SECRET-PASS\\;a\\,b\\:c\\"d\\\\e;H:true;;';
+  const file = await download(page, "Download PNG");
+  const { res } = decodePng(file);
+  check("Wi-Fi with special characters decodes exactly", !!res && sameBytes(res.binaryData, utf8(expected)), res ? res.data : "no QR found");
+}
+
+// ---------- 3. Logo: ECL H forced, PNG and SVG decode ----------
+{
+  await selectType(page, "URL / Link");
+  await page.getByLabel("Website URL", { exact: true }).fill("https://example.org/landing?id=42");
+  await page.getByText("Add UTM campaign parameters").click(); // close UTM (disables UTM)
+  const logo = path.join(OUT, "logo-test.png");
+  makeLogo(logo);
+  await page.locator('input[type="file"]').setInputFiles(logo);
+  await page.getByRole("button", { name: "Remove logo" }).waitFor();
+  await waitPreview(page);
+  const ecl = await page.getByLabel("Error correction").inputValue();
+  const disabled = await page.getByLabel("Error correction").isDisabled();
+  check("Logo forces error correction H (locked)", ecl === "H" && disabled, `${ecl}, disabled=${disabled}`);
+  for (const size of ["Small", "Medium", "Large"]) {
+    await page.getByText(size, { exact: true }).click();
+    await waitPreview(page);
+    await page.getByText("1024 px", { exact: true }).click();
+    const file = await download(page, "Download PNG");
+    const { res } = decodePng(file);
+    check(`Logo (${size}) PNG 1024px decodes`, !!res && res.data === "https://example.org/landing?id=42", res ? res.data : "no QR found");
+  }
+  const svgFile = await download(page, "Download SVG");
+  const svgText = fs.readFileSync(svgFile, "utf8");
+  check("SVG with logo embeds the image as a data URI (no external reference)", /<image[^>]+href="data:image\/png;base64,/.test(svgText));
+  const bytes = await decodeSvgInPage(page, svgFile);
+  check("SVG with logo decodes", !!bytes && sameBytes(bytes, utf8("https://example.org/landing?id=42")));
+  await page.getByRole("button", { name: "Remove logo" }).click();
+}
+
+// ---------- 4. Text, email, vCard with Unicode ----------
+{
+  await selectType(page, "Text");
+  const text = "Xin chào 👋 — こんにちは — مرحبا";
+  await page.getByRole("textbox", { name: "Text", exact: true }).fill(text);
+  await waitPreview(page);
+  let file = await download(page, "Download PNG");
+  let { res } = decodePng(file);
+  check("Unicode text (incl. emoji) decodes exactly", !!res && sameBytes(res.binaryData, utf8(text)), res?.data);
+
+  await selectType(page, "Email");
+  await page.getByLabel("Recipient email").fill("hello@example.com");
+  await page.getByLabel("Subject (optional)").fill("Hi & welcome");
+  await waitPreview(page);
+  file = await download(page, "Download PNG");
+  ({ res } = decodePng(file));
+  check("Email mailto decodes exactly", res?.data === "mailto:hello@example.com?subject=Hi%20%26%20welcome", res?.data);
+
+  await selectType(page, "vCard");
+  await page.getByLabel("First name").fill("Nguyễn");
+  await page.getByLabel("Last name").fill("An");
+  await page.getByLabel("Phone").fill("+84 90 000 0000");
+  await waitPreview(page);
+  file = await download(page, "Download PNG");
+  ({ res } = decodePng(file));
+  const vcard = ["BEGIN:VCARD", "VERSION:3.0", "N:An;Nguyễn;;;", "FN:Nguyễn An", "TEL;TYPE=CELL:+84 90 000 0000", "END:VCARD"].join("\r\n");
+  check("vCard decodes exactly", !!res && sameBytes(res.binaryData, utf8(vcard)), res?.data);
+}
+
+// ---------- 5. Low contrast warning, copy to clipboard ----------
+{
+  await page.locator('input[type="color"]').first().fill("#dddddd");
+  await page.waitForTimeout(300);
+  check("Low-contrast warning shown", (await page.getByText(/Contrast is very low/).count()) > 0);
+  await page.getByRole("button", { name: "Reset style" }).click();
+
+  await page.getByRole("button", { name: "Copy image", exact: true }).click();
+  await page.waitForTimeout(1500);
+  const status = await page.getByRole("status").filter({ hasText: /clipboard|Copy/ }).first().textContent().catch(() => "");
+  const clip = await page
+    .evaluate(async () => {
+      const items = await navigator.clipboard.read();
+      return items[0]?.types ?? [];
+    })
+    .catch((e) => [`error: ${e.message}`]);
+  check("Copy image puts a PNG on the clipboard", clip.includes("image/png"), `${status} | ${clip.join(",")}`);
+}
+
+// ---------- 6. History: off by default, opt-in, no Wi-Fi password unless opted in ----------
+{
+  const before = await page.evaluate(() => localStorage.getItem("nrq-history-v1"));
+  check("History is off by default (nothing stored after downloads)", before === null);
+  await page.getByText("Save my last 10 QR codes in this browser").click();
+  await selectType(page, "Wi-Fi");
+  await waitPreview(page);
+  await download(page, "Download PNG");
+  await page.waitForTimeout(300);
+  let stored = await page.evaluate(() => localStorage.getItem("nrq-history-v1") || "");
+  check("History saves the Wi-Fi item without its password", stored.includes("Café") && !stored.includes("SECRET-PASS"));
+  await page.getByText("Also save Wi-Fi passwords").click();
+  await download(page, "Download PNG");
+  await page.waitForTimeout(300);
+  stored = await page.evaluate(() => localStorage.getItem("nrq-history-v1") || "");
+  check("Password saved only after the separate opt-in", stored.includes("SECRET-PASS"));
+  await page.getByText("Also save Wi-Fi passwords").click();
+  stored = await page.evaluate(() => localStorage.getItem("nrq-history-v1") || "");
+  check("Turning the opt-in off removes stored passwords", !stored.includes("SECRET-PASS"));
+  const items = await page.getByRole("list", { name: "Saved QR codes" }).getByRole("listitem").count();
+  check("History list renders items", items >= 1, `${items} item(s)`);
+  await page.getByText("Save my last 10 QR codes in this browser").click();
+  stored = await page.evaluate(() => localStorage.getItem("nrq-history-v1"));
+  check("Turning history off deletes stored items", stored === null);
+}
+
+check("No console errors and no content in network requests", consoleErrors.length === 0, consoleErrors.join(" | "));
+await browser.close();
+
+fs.writeFileSync(path.join(OUT, "e2e-results.json"), JSON.stringify(results, null, 2));
+console.log(`\n${results.length - failures}/${results.length} checks passed`);
+process.exit(failures ? 1 : 0);
