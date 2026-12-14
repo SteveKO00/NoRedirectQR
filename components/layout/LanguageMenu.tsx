@@ -31,7 +31,7 @@ export function LanguageMenu({ locale, label }: { locale: Locale; label: string 
   return (
     <details ref={ref} className="relative">
       <summary
-        className="flex h-10 cursor-pointer list-none items-center gap-2 rounded-lg border border-line px-3 text-sm font-medium transition-colors hover:border-line-strong hover:bg-soft [&::-webkit-details-marker]:hidden"
+        className="flex h-10 cursor-pointer list-none items-center gap-1.5 whitespace-nowrap rounded-lg border border-line px-2.5 sm:gap-2 sm:px-3 text-sm font-medium transition-colors hover:border-line-strong hover:bg-soft [&::-webkit-details-marker]:hidden"
         aria-label={`${label}: ${localeInfo[locale].name}`}
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -39,7 +39,9 @@ export function LanguageMenu({ locale, label }: { locale: Locale; label: string 
           <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
         </svg>
         <span className="hidden max-w-[7rem] truncate sm:inline">{localeInfo[locale].name}</span>
-        <span className="font-mono text-xs uppercase sm:hidden">{locale.split("-")[0]}</span>
+        <span className="font-mono text-xs uppercase sm:hidden">
+          {locale === "zh-hans" ? "简" : locale === "zh-hant" ? "繁" : locale}
+        </span>
         <svg aria-hidden="true" viewBox="0 0 20 20" className="h-3.5 w-3.5 opacity-70" fill="currentColor">
           <path d="M5.5 7.5 10 12l4.5-4.5" stroke="currentColor" strokeWidth="1.6" fill="none" />
         </svg>

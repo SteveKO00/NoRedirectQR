@@ -1,0 +1,113 @@
+// Checks a running build: status codes, redirects, canonical/hreflang, raw-HTML content,
+// JSON-LD, sitemap, robots, llms.txt and ads.txt.
+// Usage: BASE_URL=http://localhost:3000 node scripts/check-routes.mjs
+import { readFileSync } from "node:fs";
+
+const BASE = process.env.BASE_URL || "http://localhost:3000";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://noredirectqr.com";
+const locales = ["en", "vi", "zh-hans", "zh-hant", "ja", "ko", "es", "pt", "fr", "de", "ru", "ar", "hi", "id", "th"];
+const pages = ["", "about", "contact", "privacy", "terms"];
+const path = (l, p) => (l === "en" ? (p ? `/${p}` : "/") : p ? `/${l}/${p}` : `/${l}`);
+
+let failures = 0;
+const internal = new Set();
+const fail = (msg) => {
+  failures++;
+  console.log("FAIL", msg);
+};
+
+const decode = (s) =>
+  s.replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+
+for (const l of locales) {
+  const dict = JSON.parse(readFileSync(new URL(`../messages/${l}.json`, import.meta.url), "utf8"));
+  for (const p of pages) {
+    const url = path(l, p);
+    const res = await fetch(BASE + url, { redirect: "manual" });
+    if (res.status !== 200) {
+      fail(`${url} status ${res.status}`);
+      continue;
+    }
+    const html = await res.text();
+    const text = decode(html);
+    const lang = /<html[^>]*\blang="([^"]+)"/.exec(html)?.[1];
+    const dir = /<html[^>]*\bdir="([^"]+)"/.exec(html)?.[1];
+    if (!lang) fail(`${url} missing html lang`);
+    if (l === "ar" && dir !== "rtl") fail(`${url} dir=${dir}`);
+    if (l !== "ar" && dir !== "ltr") fail(`${url} dir=${dir}`);
+    const canonical = /<link rel="canonical" href="([^"]+)"/.exec(html)?.[1];
+    const expected = SITE + (url === "/" ? "" : url);
+    if (canonical !== expected && canonical !== expected + "/") fail(`${url} canonical ${canonical} != ${expected}`);
+    const hreflangs = [...html.matchAll(/<link rel="alternate" hrefLang="([^"]+)" href="([^"]+)"/gi)];
+    if (hreflangs.length !== 16) fail(`${url} hreflang count ${hreflangs.length}`);
+    if (!hreflangs.some((m) => m[1] === "x-default")) fail(`${url} missing x-default`);
+    const titleTag = /<title>([^<]*)<\/title>/.exec(html)?.[1];
+    if (!titleTag) fail(`${url} missing title`);
+    if (!/<meta name="description" content="[^"]{20,}"/.test(html)) fail(`${url} missing description`);
+    if (!/<meta property="og:image" content="[^"]+og\.png"/.test(html)) fail(`${url} missing og:image`);
+    const h1s = [...html.matchAll(/<h1[\s>]/g)].length;
+    if (h1s !== 1) fail(`${url} has ${h1s} h1`);
+    if (p === "") {
+      if (!text.includes(dict.hero.title)) fail(`${url} hero title not in HTML`);
+      for (const item of dict.content.faq.items) if (!text.includes(item.q)) fail(`${url} FAQ q missing: ${item.q}`);
+      if (!text.includes(dict.content.comparison.heading)) fail(`${url} comparison missing`);
+      const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+      if (ld.length === 0) fail(`${url} no JSON-LD`);
+      for (const m of ld) {
+        try {
+          const data = JSON.parse(m[1]);
+          const graph = Array.isArray(data) ? data : data["@graph"] || [data];
+          const faq = graph.find((g) => g["@type"] === "FAQPage");
+          if (!faq || faq.mainEntity.length !== dict.content.faq.items.length) fail(`${url} FAQPage mismatch`);
+          for (const q of faq?.mainEntity ?? []) if (!text.includes(q.name)) fail(`${url} JSON-LD question not visible: ${q.name}`);
+          if (JSON.stringify(data).match(/aggregateRating|review/i)) fail(`${url} JSON-LD contains ratings/reviews`);
+        } catch (e) {
+          fail(`${url} JSON-LD parse error ${e.message}`);
+        }
+      }
+    } else if (p === "privacy" || p === "terms") {
+      if (!text.includes(dict[p].heading)) fail(`${url} heading missing`);
+    }
+    // Internal links must resolve (checked once below)
+    for (const m of html.matchAll(/href="(\/[^"#?]*)"/g)) internal.add(m[1]);
+  }
+}
+
+for (const href of internal) {
+  const res = await fetch(BASE + href, { redirect: "manual" });
+  if (res.status !== 200) fail(`internal link ${href} -> ${res.status}`);
+}
+console.log(`checked ${internal.size} internal links`);
+
+const expectStatus = async (url, status, location) => {
+  const res = await fetch(BASE + url, { redirect: "manual" });
+  if (res.status !== status) return fail(`${url} expected ${status}, got ${res.status}`);
+  if (location) {
+    const loc = res.headers.get("location") || "";
+    if (!loc.endsWith(location)) fail(`${url} location ${loc} != ${location}`);
+  }
+};
+await expectStatus("/en", 308, "/");
+await expectStatus("/en/privacy", 308, "/privacy");
+await expectStatus("/it", 404);
+await expectStatus("/xx/about", 404);
+await expectStatus("/vi/does-not-exist", 404);
+await expectStatus("/ads.txt", process.env.NEXT_PUBLIC_ADSENSE_CLIENT ? 200 : 404);
+
+const sitemap = await (await fetch(BASE + "/sitemap.xml")).text();
+const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+if (locs.length !== locales.length * pages.length) fail(`sitemap has ${locs.length} URLs`);
+for (const loc of locs) {
+  const res = await fetch(BASE + loc.replace(SITE, "") || "/", { redirect: "manual" });
+  if (res.status !== 200) fail(`sitemap URL ${loc} -> ${res.status}`);
+}
+const robots = await (await fetch(BASE + "/robots.txt")).text();
+if (/Disallow:\s*\/\s*$/m.test(robots)) fail("robots.txt disallows everything");
+if (!robots.includes("Sitemap:")) fail("robots.txt missing sitemap");
+const llms = await fetch(BASE + "/llms.txt");
+if (llms.status !== 200 || !(await llms.text()).includes("NoRedirectQR")) fail("llms.txt");
+const og = await fetch(BASE + "/og.png");
+if (og.status !== 200 || og.headers.get("content-type") !== "image/png") fail("og.png");
+
+console.log(failures ? `${failures} failure(s)` : `All route checks passed (${locales.length * pages.length} pages, ${locs.length} sitemap URLs)`);
+process.exit(failures ? 1 : 0);

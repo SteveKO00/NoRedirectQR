@@ -16,7 +16,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-[color-mix(in_srgb,var(--bg)_82%,transparent)] backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
         <Link href={home} className="flex items-center gap-2 rounded-md font-semibold tracking-tight" aria-label={`NoRedirectQR — ${dict.nav.home}`}>
           <LogoMark />
           <span className="text-[1.05rem] whitespace-nowrap max-[360px]:sr-only" translate="no">
@@ -36,7 +36,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           </ul>
         </nav>
 
-        <div className="ms-auto flex items-center gap-2">
+        <div className="ms-auto flex items-center gap-1.5 sm:gap-2">
           <LanguageMenu locale={locale} label={dict.nav.language} />
           <ThemeToggle toDark={dict.nav.themeToDark} toLight={dict.nav.themeToLight} />
           <details className="relative md:hidden">

@@ -210,7 +210,7 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
             <div
               role="tablist"
               aria-labelledby={`${tabIds}-label`}
-              className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1 [scrollbar-width:thin]"
+              className="flex flex-wrap gap-1.5"
             >
               {TYPES.map((ty) => (
                 <button
