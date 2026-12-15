@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { format } from "@/lib/i18n/format";
 import type { Dictionary } from "@/lib/i18n/types";
 import { buildPayload, emptyForms, type FormState, type Msg, type QrType } from "@/lib/qr/payload";
 import { assessQuality, type Ecl } from "@/lib/qr/quality";
+import { downloadFileName } from "@/lib/qr/filename";
 import { renderQrBlob } from "@/lib/qr/render";
 import { LogoError, LOGO_ACCEPT, processLogo } from "@/lib/qr/logo";
 import {
@@ -36,7 +37,8 @@ function downloadBlob(blob: Blob, filename: string) {
   document.body.appendChild(a);
   a.click();
   a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  // Keep the object URL alive long enough for slower browsers to start saving it.
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
 export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
@@ -54,6 +56,7 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
   const [status, setStatus] = useState<Status>(null);
   const [logoError, setLogoError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const downloadingRef = useRef(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const tabIds = useId();
   const history: HistoryApi = useHistory();
@@ -149,20 +152,36 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
 
   async function onDownload(fmt: "png" | "svg") {
     if (!canRender) return setStatus({ tone: "error", text: t.status.nothing });
+    // One click = one download: ignore clicks that arrive while an export is still running
+    // (a ref, because the disabled state only applies after React re-renders).
+    if (downloadingRef.current) return;
+    downloadingRef.current = true;
+    // Timestamp of the click, in the user's local time.
+    const clickedAt = new Date();
     // Renders from the current input and style (never from an older preview).
     setBusy(true);
     try {
       const px = fmt === "svg" ? 1024 : size;
       const blob = await renderQrBlob(result.payload, style, px, fmt);
-      const file = `noredirectqr-${type}${fmt === "png" ? `-${px}` : ""}.${fmt}`;
+      const file = downloadFileName(type, result.payload, fmt, clickedAt);
       downloadBlob(blob, file);
       setStatus({ tone: "ok", text: format(t.status.downloaded, { file }) });
       void history.add(type, forms[type], result.payload, style);
     } catch {
       setStatus({ tone: "error", text: t.status.downloadFailed });
     } finally {
+      downloadingRef.current = false;
       setBusy(false);
     }
+  }
+
+  /**
+   * A double or triple click on a download button is one request, not several: the extra clicks of a
+   * multi-click (event.detail > 1) are ignored. Keyboard activation has detail 0 and always works.
+   */
+  function onDownloadClick(e: MouseEvent<HTMLButtonElement>, fmt: "png" | "svg") {
+    if (e.detail > 1) return;
+    void onDownload(fmt);
   }
 
   async function onCopy() {
@@ -390,7 +409,7 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
               <div className="mt-5 flex justify-end border-t border-line pt-4">
                 <button
                   type="button"
-                  onClick={() => onDownload("png")}
+                  onClick={(e) => onDownloadClick(e, "png")}
                   disabled={!previewReady || busy}
                   data-testid="quick-png"
                   className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong px-3 py-2 text-sm font-medium transition-colors hover:bg-soft disabled:cursor-not-allowed disabled:opacity-50"
@@ -596,7 +615,7 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
               />
               <button
                 type="button"
-                onClick={() => onDownload("png")}
+                onClick={(e) => onDownloadClick(e, "png")}
                 disabled={!canRender || busy}
                 className="btn-primary w-full rounded-lg px-4 py-3 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
               >
@@ -606,7 +625,7 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
                 <div className="flex min-w-0 items-center gap-1">
                   <button
                     type="button"
-                    onClick={() => onDownload("svg")}
+                    onClick={(e) => onDownloadClick(e, "svg")}
                     disabled={!canRender || busy}
                     className="min-w-0 flex-1 rounded-lg border border-line-strong px-3 py-2.5 text-sm font-medium hover:bg-soft disabled:cursor-not-allowed disabled:opacity-50"
                   >

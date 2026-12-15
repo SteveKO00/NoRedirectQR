@@ -487,6 +487,53 @@ if (process.env.NEXT_PUBLIC_PAYPAL_ME_HANDLE !== "off" && process.env.NEXT_PUBLI
   await p8.close();
 }
 
+// ---------- 14. Download filenames and one download per user action ----------
+{
+  const p9 = await context.newPage();
+  const names = [];
+  p9.on("download", (d) => names.push(d.suggestedFilename()));
+  await p9.goto(BASE + "/", { waitUntil: "networkidle" });
+  await p9.getByLabel("Website URL", { exact: true }).fill("https://user:pw@www.YouTube.com/watch?v=abc#t");
+  await p9.getByText("Add UTM campaign parameters").click();
+  await p9.getByLabel("utm_campaign").fill("secret_campaign");
+  await waitPreview(p9);
+  const stamp = /^\d{6}-\d{6}$/;
+  const before = new Date();
+  await p9.getByRole("button", { name: "Download PNG", exact: true }).click();
+  await p9.waitForTimeout(1500);
+  const n = names.at(-1) ?? "";
+  const m = /^noredirectqr-(.+)-(\d{6}-\d{6})\.png$/.exec(n);
+  const pad = (x) => String(x).padStart(2, "0");
+  const ts = (d) => `${pad(d.getFullYear() % 100)}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
+  check(
+    "URL filename: noredirectqr-{hostname}-{YYMMDD-HHmmss}.png with click time",
+    !!m && m[1] === "www-youtube-com" && stamp.test(m[2]) && m[2] >= ts(new Date(before.getTime() - 1000)) && m[2] <= ts(new Date()),
+    n,
+  );
+  check("URL filename has no path, query, UTM, fragment or credentials", !/watch|abc|utm|secret|campaign|user|pw|#|\?/.test(n), n);
+
+  const count = async (fn) => {
+    const start = names.length;
+    await fn();
+    await p9.waitForTimeout(2000);
+    return names.slice(start);
+  };
+  let got = await count(() => p9.getByRole("button", { name: "Download SVG", exact: true }).dblclick());
+  check("Double-click Download SVG gives exactly one .svg download", got.length === 1 && got[0].endsWith(".svg"), JSON.stringify(got));
+  got = await count(() => p9.getByRole("button", { name: "Download PNG", exact: true }).click({ clickCount: 3, delay: 20 }));
+  check("Triple-click Download PNG gives exactly one download", got.length === 1, JSON.stringify(got));
+  got = await count(() => p9.getByTestId("quick-png").dblclick());
+  check("Double-click quick PNG gives exactly one download", got.length === 1, JSON.stringify(got));
+
+  await p9.getByRole("tab", { name: "Wi-Fi", exact: true }).click();
+  await p9.getByLabel("Network name (SSID)", { exact: true }).fill("HomeNet");
+  await p9.getByLabel("Password", { exact: true }).fill("SECRET-PASS");
+  await waitPreview(p9);
+  got = await count(() => p9.getByRole("button", { name: "Download SVG", exact: true }).click());
+  check("Wi-Fi filename uses the type, not the network name or password", /^noredirectqr-wifi-\d{6}-\d{6}\.svg$/.test(got[0] ?? ""), got[0]);
+  await p9.close();
+}
+
 check("No console errors and no content in network requests", consoleErrors.length === 0, consoleErrors.join(" | "));
 await browser.close();
 
