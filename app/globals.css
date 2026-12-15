@@ -284,6 +284,29 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
 :where(a[href]:not(.btn-primary), summary.ix-text):active {
   text-shadow: var(--text-glow);
 }
+/* Comparison table: the "Static (this tool)" column is only tinted at rest; its frame appears while the table is used. */
+.static-col {
+  border-color: transparent;
+  transition: border-color 0.18s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .glow-card:hover .static-col {
+    border-color: var(--accent);
+  }
+}
+.glow-card:focus-within .static-col,
+.glow-card:active .static-col {
+  border-color: var(--accent);
+}
+/* Toggled highlight (printing guide steps) and open FAQ questions glow; closed ones do not. */
+.glow-on,
+.faq-item[open] {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  box-shadow: var(--glow);
+}
+.card:focus-visible {
+  border-radius: 1rem;
+}
 /* Cards that contain an action (donation, scrollable comparison table): glow while used, not at rest. */
 .glow-card:focus-within,
 .glow-card:active {

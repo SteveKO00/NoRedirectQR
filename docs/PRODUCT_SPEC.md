@@ -33,8 +33,9 @@ on its own; the UI says so.
 - "Static vs. dynamic", "How to create and test a QR code before printing", "Using UTM parameters" and the FAQ are
   separate collapsible sections, closed by default, independent of each other; headings stay `<h2>` (inside
   `<summary>`), content is in the initial HTML.
-- Comparison: one table on all screen sizes (owner's request); the "Static QR code (this tool)" column is
-  highlighted with an accent frame, background and check mark. On narrow screens the table scrolls inside its card;
+- Comparison: one table on all screen sizes (owner's request); the "Static QR code (this tool)" column is tinted
+  with an accent header and check mark at rest; its accent frame appears (with the card glow) only while the table
+  is hovered, pressed or focused. On narrow screens the table scrolls inside its card;
   the page itself does not overflow.
 - UTM: paragraphs and the example URL break only after `?` and before `&` (`<wbr>`); the example is a `<pre>` that
   scrolls horizontally if ever needed. No page-wide horizontal overflow at 320/375/390/430 px (e2e).
@@ -68,6 +69,8 @@ on its own; the UI says so.
 - Selected tabs/options keep their accent border, background and a thin ring.
 - Cards with an action (donation, comparison table) have no glow at rest; they glow on hover, while pressed, or while
   something inside has focus. The donation title keeps a static neon glow (no animation).
+- Printing guide steps are toggle buttons (`aria-pressed`): first tap/click lights the card, the next turns it off.
+- FAQ questions glow while open and stop glowing when closed.
 - Header and footer logos use the same colors ("NoRedirect" text color, "QR" accent).
 
 ## Languages and SEO (Implemented, Tested: `test:i18n`, `test:routes`)

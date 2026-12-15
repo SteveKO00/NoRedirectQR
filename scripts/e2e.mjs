@@ -448,6 +448,45 @@ if (process.env.NEXT_PUBLIC_PAYPAL_ME_HANDLE !== "off" && process.env.NEXT_PUBLI
   await touch.close();
 }
 
+// ---------- 13. Static column frame on use, toggle-glow guide steps, glowing open FAQ questions ----------
+{
+  const p8 = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await p8.goto(BASE + "/", { waitUntil: "networkidle" });
+  const css = (loc, prop) => loc.evaluate((el, pr) => getComputedStyle(el)[pr], prop);
+  await p8.locator("summary:has(#compare-heading)").click();
+  const col = p8.locator(".static-col").first();
+  await p8.mouse.move(5, 5);
+  await p8.waitForTimeout(250);
+  const rest = await css(col, "borderLeftColor");
+  await p8.locator(".glow-card[role=region]").hover();
+  await p8.waitForTimeout(300);
+  const used = await css(col, "borderLeftColor");
+  check("Static column: no frame at rest, framed while the table is used", rest === "rgba(0, 0, 0, 0)" && used !== rest, `${rest} -> ${used}`);
+
+  await p8.locator("summary:has(#testing-heading)").click();
+  const step = p8.locator("#testing-heading").locator("xpath=ancestor::section").getByRole("button").first();
+  await step.click();
+  const on = (await step.getAttribute("aria-pressed")) === "true" && (await css(step, "boxShadow")) !== "none";
+  await step.click();
+  await p8.mouse.move(5, 5);
+  await p8.waitForTimeout(250);
+  const off = (await step.getAttribute("aria-pressed")) === "false" && (await css(step, "boxShadow")) === "none";
+  check("Printing guide step: first tap glows, second tap turns it off", on && off);
+
+  await p8.locator("summary:has(#faq-heading)").click();
+  const q = p8.locator("#faq details details").first();
+  const closed = await css(q, "boxShadow");
+  await q.locator(":scope > summary").click();
+  await p8.mouse.move(5, 5);
+  await p8.waitForTimeout(250);
+  const opened = await css(q, "boxShadow");
+  await q.locator(":scope > summary").click();
+  await p8.mouse.move(5, 5);
+  await p8.waitForTimeout(250);
+  check("FAQ question glows only while open", closed === "none" && opened !== "none" && (await css(q, "boxShadow")) === "none");
+  await p8.close();
+}
+
 check("No console errors and no content in network requests", consoleErrors.length === 0, consoleErrors.join(" | "));
 await browser.close();
 

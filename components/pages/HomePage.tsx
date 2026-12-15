@@ -1,5 +1,6 @@
 import { AdSlot } from "@/components/ads/AdSlot";
 import { JsonLd } from "@/components/content/JsonLd";
+import { GlowToggleCard } from "@/components/content/GlowToggleCard";
 import { DonationSection } from "@/components/donate/DonationSection";
 import { QrGenerator } from "@/components/generator/QrGenerator";
 import { localeInfo, localePath, type Locale } from "@/lib/i18n/config";
@@ -176,7 +177,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
                       scope="col"
                       className={
                         i === 1
-                          ? "border-x-2 border-t-2 border-accent bg-accent-soft px-4 py-3 text-start font-semibold text-accent"
+                          ? "static-col border-x-2 border-t-2 bg-accent-soft px-4 py-3 text-start font-semibold text-accent"
                           : "px-4 py-3 text-start font-semibold"
                       }
                     >
@@ -208,7 +209,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
                       {row[0]}
                     </th>
                     <td
-                      className={`border-x-2 border-accent bg-accent-soft px-4 py-3 align-top font-medium ${
+                      className={`static-col border-x-2 bg-accent-soft px-4 py-3 align-top font-medium ${
                         r === c.comparison.rows.length - 1 ? "border-b-2" : ""
                       }`}
                     >
@@ -226,17 +227,19 @@ export async function HomePage({ locale }: { locale: Locale }) {
         <CollapsibleSection id="testing-heading" heading={c.testing.heading}>
           <ol className="mt-6 grid gap-4 sm:grid-cols-2">
             {c.testing.steps.map((s, i) => (
-              <li key={s.title} className="card p-5">
-                <p className="flex items-center gap-3 font-semibold">
-                  <span
-                    aria-hidden="true"
-                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-soft text-sm text-accent"
-                  >
-                    {i + 1}
+              <li key={s.title}>
+                <GlowToggleCard className="p-5">
+                  <span className="flex items-center gap-3 font-semibold">
+                    <span
+                      aria-hidden="true"
+                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-soft text-sm text-accent"
+                    >
+                      {i + 1}
+                    </span>
+                    {s.title}
                   </span>
-                  {s.title}
-                </p>
-                <p className="mt-2 text-sm text-muted">{s.text}</p>
+                  <span className="mt-2 block text-sm text-muted">{s.text}</span>
+                </GlowToggleCard>
               </li>
             ))}
           </ol>
@@ -268,7 +271,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
         <CollapsibleSection id="faq-heading" heading={c.faq.heading} sectionId="faq">
           <div className="mt-6 space-y-3">
             {c.faq.items.map((f) => (
-              <details key={f.q} className="card group/faq p-0">
+              <details key={f.q} className="faq-item card group/faq p-0">
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-4 rounded-2xl px-5 py-4 font-medium [&::-webkit-details-marker]:hidden">
                   <h3 className="text-base">{f.q}</h3>
                   <span aria-hidden="true" className="mt-0.5 text-accent transition-transform group-open/faq:rotate-45">

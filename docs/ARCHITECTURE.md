@@ -47,6 +47,8 @@ tests/                         Vitest unit tests (payload, donations)
   rules inside `@media (hover: hover) and (pointer: fine)`, `:active` press state, `.glow-card` for cards,
   `.ix-text` for text-glow summaries, `.ix-logo` for logo links. Theme colors via `--glow-hover`, `--glow-press`,
   `--glow-selected`, `--text-glow`. Reduced motion is handled by the global transition override.
+- `.static-col` (comparison column frame on use), `.glow-on` (toggled cards, `components/content/GlowToggleCard.tsx`)
+  and `.faq-item[open]` (open FAQ questions) are defined in the same section.
 - Nested `<details>` (FAQ block + questions) use a named Tailwind group (`group/faq`) so inner icons do not react to
   the outer section opening.
 
