@@ -59,6 +59,17 @@ on its own; the UI says so.
   contribution!" `NEXT_PUBLIC_PAYPAL_ME_HANDLE=off` hides the section.
 - Contact: `noredirectqr@gmail.com` (default in `lib/site.ts`, overridable by `NEXT_PUBLIC_CONTACT_EMAIL`).
 
+## Interaction states (Implemented, Tested: e2e §12)
+
+- Desktop (real hover only): subtle glow on buttons, tabs, options, accordion controls (text glow for section
+  headings and links), logo links, form fields. Warm orange in light mode, blue/violet in dark mode.
+- Keyboard: 2 px accent outline plus a soft ring (`:focus-visible`), never glow alone.
+- Touch: brief glow while pressed (`:active`); no hover rules apply, so nothing stays "stuck" after a tap.
+- Selected tabs/options keep their accent border, background and a thin ring.
+- Cards with an action (donation, comparison table) have no glow at rest; they glow on hover, while pressed, or while
+  something inside has focus. The donation title keeps a static neon glow (no animation).
+- Header and footer logos use the same colors ("NoRedirect" text color, "QR" accent).
+
 ## Languages and SEO (Implemented, Tested: `test:i18n`, `test:routes`)
 
 15 locales (`en` at `/`), separate URLs, canonical + hreflang, sitemap, JSON-LD (WebApplication + FAQPage), RTL for

@@ -29,7 +29,7 @@ export function InfoButton({ info, label }: { info: InfoState; label: string }) 
           info.setOpen(false);
         }
       }}
-      className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:text-accent focus-visible:shadow-[var(--glow-focus)] focus-visible:outline-none ${
+      className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:text-accent ${
         info.open ? "text-accent" : ""
       }`}
       data-testid="info-button"

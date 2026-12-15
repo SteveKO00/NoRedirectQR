@@ -42,7 +42,7 @@ function CollapsibleSection({
   return (
     <section id={sectionId} aria-labelledby={id} className={sectionId ? "scroll-mt-20" : undefined}>
       <details className="group">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl py-1 [&::-webkit-details-marker]:hidden">
+        <summary className="ix-text flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl py-1 [&::-webkit-details-marker]:hidden">
           <h2 id={id} className="text-2xl font-semibold tracking-tight sm:text-3xl">
             {heading}
           </h2>
@@ -113,7 +113,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
             {dict.hero.title}
           </h1>
           <details className="group mt-4 max-w-4xl">
-            <summary className="inline-flex max-w-2xl cursor-pointer list-none items-start gap-2 rounded-lg text-lg text-balance sm:text-xl [&::-webkit-details-marker]:hidden">
+            <summary className="ix-text inline-flex max-w-2xl cursor-pointer list-none items-start gap-2 rounded-lg text-lg text-balance sm:text-xl [&::-webkit-details-marker]:hidden">
               <span className="text-gradient font-semibold">{dict.hero.tagline}</span>
               <Chevron className="mt-1 sm:mt-1.5" />
             </summary>
@@ -166,7 +166,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
         <CollapsibleSection id="compare-heading" heading={c.comparison.heading}>
           <p className="mt-3 text-muted">{c.comparison.intro}</p>
           {/* One table on every screen size; on narrow screens the card scrolls horizontally. */}
-          <div className="card mt-6 overflow-x-auto" tabIndex={0} role="region" aria-labelledby="compare-heading">
+          <div className="card glow-card mt-6 overflow-x-auto" tabIndex={0} role="region" aria-labelledby="compare-heading">
             <table className="w-full min-w-[560px] text-start text-sm">
               <thead>
                 <tr className="border-b border-line bg-soft">

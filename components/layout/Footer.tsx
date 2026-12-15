@@ -15,9 +15,11 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     <footer className="mt-24 border-t border-line">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.2fr_1fr_1.6fr]">
         <div>
-          <Link href={localePath(locale)} className="inline-flex items-center gap-2 font-semibold">
+          <Link href={localePath(locale)} className="ix-logo inline-flex items-center gap-2 rounded-md font-semibold tracking-tight">
             <LogoMark className="h-6 w-6" />
-            <span translate="no">NoRedirectQR</span>
+            <span translate="no">
+              NoRedirect<span className="text-accent">QR</span>
+            </span>
           </Link>
           <p className="mt-3 max-w-xs text-sm text-muted">{dict.footer.tagline}</p>
         </div>

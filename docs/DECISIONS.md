@@ -2,6 +2,12 @@
 
 Short records of non-obvious choices. Newest first.
 
+## 2026-12-15 — CSS-only interaction glow
+One stylesheet section instead of per-component classes, so every clickable element behaves the same. Hover is
+gated by `(hover: hover) and (pointer: fine)` to avoid sticky hover on touch. Resting glows were removed (primary
+button, selected options, donation card, neon title pulse) to avoid continuous glow; selected state stays distinct
+via border/background/thin ring.
+
 ## 2026-12-15 — Owner revisions: table everywhere, nested FAQ, info buttons
 - Comparison reverts to one table on all screens with the Static column highlighted (replaces the mobile-cards
   decision below). Narrow screens scroll the table inside its card.

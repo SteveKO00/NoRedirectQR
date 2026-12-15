@@ -388,6 +388,66 @@ if (process.env.NEXT_PUBLIC_PAYPAL_ME_HANDLE !== "off" && process.env.NEXT_PUBLI
   await p5.close();
 }
 
+// ---------- 12. Interaction glow: hover on desktop, focus ring for keyboard, no sticky hover on touch ----------
+{
+  const shadow = (loc) => loc.evaluate((el) => getComputedStyle(el).boxShadow);
+  const p6 = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await p6.goto(BASE + "/", { waitUntil: "networkidle" });
+  const tab = p6.getByRole("tab", { name: "Wi-Fi", exact: true });
+  const restTab = await shadow(tab);
+  await tab.hover();
+  await p6.waitForTimeout(250);
+  const hoverTab = await shadow(tab);
+  check("Desktop: tab glows on hover", restTab === "none" && hoverTab !== "none", `${restTab} -> ${hoverTab}`);
+  await p6.mouse.move(5, 5);
+  await p6.waitForTimeout(250);
+  check("Desktop: glow goes away after hover", (await shadow(tab)) === "none");
+  const selectedTab = p6.getByRole("tab", { name: "URL / Link", exact: true });
+  check("Selected tab keeps a distinct state", (await shadow(selectedTab)) !== "none");
+  const donate = p6.locator("#support .glow-card");
+  check("Donation card has no glow at rest", (await shadow(donate)) === "none");
+  await donate.hover();
+  await p6.waitForTimeout(250);
+  check("Donation card glows on hover", (await shadow(donate)) !== "none");
+  await p6.locator("summary:has(#compare-heading)").click();
+  const table = p6.locator(".glow-card[role=region]");
+  await p6.mouse.move(5, 5);
+  await p6.waitForTimeout(250);
+  check("Comparison table has no glow at rest", (await shadow(table)) === "none");
+  await table.hover();
+  await p6.waitForTimeout(250);
+  check("Comparison table glows on hover", (await shadow(table)) !== "none");
+  // Keyboard focus: outline (not glow alone)
+  await p6.locator("body").click({ position: { x: 2, y: 400 } });
+  await tab.focus();
+  await p6.keyboard.press("ArrowRight");
+  await p6.keyboard.press("ArrowLeft");
+  const focused = await p6.evaluate(() => {
+    const el = document.activeElement;
+    const cs = getComputedStyle(el);
+    return { visible: el.matches(":focus-visible"), outline: cs.outlineStyle, width: cs.outlineWidth };
+  });
+  check("Keyboard focus shows an outline ring", focused.visible && focused.outline !== "none" && focused.width !== "0px", JSON.stringify(focused));
+  await p6.close();
+
+  const touch = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const p7 = await touch.newPage();
+  await p7.goto(BASE + "/", { waitUntil: "networkidle" });
+  const opt = p7.getByText("Rounded", { exact: true }).first();
+  await opt.scrollIntoViewIfNeeded();
+  const restOpt = await shadow(opt);
+  await opt.tap();
+  await p7.waitForTimeout(400);
+  const afterTap = await shadow(opt);
+  const other = p7.getByText("Extra rounded", { exact: true }).first();
+  await other.tap();
+  await p7.waitForTimeout(400);
+  check("Touch: tapped option becomes selected, then no stuck glow after another choice", restOpt === "none" && afterTap !== "none" && (await shadow(opt)) === "none", `${restOpt} | ${afterTap} | ${await shadow(opt)}`);
+  const hoverMatches = await p7.evaluate(() => matchMedia("(hover: hover) and (pointer: fine)").matches);
+  check("Touch: hover glow rules do not apply", !hoverMatches);
+  await touch.close();
+}
+
 check("No console errors and no content in network requests", consoleErrors.length === 0, consoleErrors.join(" | "));
 await browser.close();
 

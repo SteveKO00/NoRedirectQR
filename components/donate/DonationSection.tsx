@@ -249,7 +249,7 @@ export function DonationSection({
 
   return (
     <section id="support" aria-labelledby={`${id}-h`} className="scroll-mt-20">
-      <div className="card neon-card p-5 sm:p-6">
+      <div className="card neon-card glow-card p-5 sm:p-6">
         <h2 id={`${id}-h`} className="neon-title text-2xl font-bold tracking-tight sm:text-3xl">
           {withBrand(t.heading)}
         </h2>

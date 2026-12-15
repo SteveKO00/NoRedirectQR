@@ -17,7 +17,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-[color-mix(in_srgb,var(--bg)_82%,transparent)] backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
-        <Link href={home} className="flex items-center gap-2 rounded-md font-semibold tracking-tight" aria-label={`NoRedirectQR — ${dict.nav.home}`}>
+        <Link href={home} className="ix-logo flex items-center gap-2 rounded-md font-semibold tracking-tight" aria-label={`NoRedirectQR — ${dict.nav.home}`}>
           <LogoMark />
           <span className="text-[1.05rem] whitespace-nowrap max-[360px]:sr-only" translate="no">
             NoRedirect<span className="text-accent">QR</span>

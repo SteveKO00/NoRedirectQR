@@ -43,6 +43,10 @@ tests/                         Vitest unit tests (payload, donations)
 - Comparison: a single table in a horizontally scrollable card (`role="region"`, focusable for keyboard scrolling).
 - Info controls: `useInfo` / `InfoButton` / `InfoPanel` in `components/generator/fields.tsx` (disclosure pattern,
   panel in normal flow, `hidden` when closed). `TextField`, `ChoiceGroup` and `Toggle` accept an `info` prop.
+- Interaction glow lives in `app/globals.css` ("Interaction glow"): selector lists for clickable elements, hover
+  rules inside `@media (hover: hover) and (pointer: fine)`, `:active` press state, `.glow-card` for cards,
+  `.ix-text` for text-glow summaries, `.ix-logo` for logo links. Theme colors via `--glow-hover`, `--glow-press`,
+  `--glow-selected`, `--text-glow`. Reduced motion is handled by the global transition override.
 - Nested `<details>` (FAQ block + questions) use a named Tailwind group (`group/faq`) so inner icons do not react to
   the outer section opening.
 

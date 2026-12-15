@@ -18,6 +18,10 @@
   --on-accent: #ffffff;
   --glow: 0 0 0 1px rgb(234 88 12 / 0.25), 0 6px 24px -6px rgb(249 115 22 / 0.45);
   --glow-focus: 0 0 0 3px rgb(249 115 22 / 0.35);
+  --glow-hover: 0 0 0 1px rgb(234 88 12 / 0.3), 0 4px 18px -4px rgb(249 115 22 / 0.42);
+  --glow-press: 0 0 0 2px rgb(234 88 12 / 0.35), 0 2px 10px -2px rgb(249 115 22 / 0.45);
+  --glow-selected: 0 0 0 1px rgb(234 88 12 / 0.35);
+  --text-glow: 0 0 10px rgb(249 115 22 / 0.45);
   --grid-line: rgb(194 65 12 / 0.07);
   --danger: #b91c1c;
   --danger-soft: #fef2f2;
@@ -44,6 +48,10 @@
   --on-accent: #ffffff;
   --glow: 0 0 0 1px rgb(96 165 250 / 0.35), 0 8px 28px -6px rgb(59 130 246 / 0.55), 0 0 40px -12px rgb(139 92 246 / 0.5);
   --glow-focus: 0 0 0 3px rgb(96 165 250 / 0.45);
+  --glow-hover: 0 0 0 1px rgb(96 165 250 / 0.4), 0 4px 20px -4px rgb(59 130 246 / 0.5), 0 0 26px -10px rgb(139 92 246 / 0.5);
+  --glow-press: 0 0 0 2px rgb(96 165 250 / 0.45), 0 2px 12px -2px rgb(139 92 246 / 0.5);
+  --glow-selected: 0 0 0 1px rgb(96 165 250 / 0.45);
+  --text-glow: 0 0 10px rgb(96 165 250 / 0.55), 0 0 18px rgb(139 92 246 / 0.35);
   --grid-line: rgb(96 165 250 / 0.06);
   --danger: #fca5a5;
   --danger-soft: rgb(127 29 29 / 0.25);
@@ -128,25 +136,9 @@ body {
     0 0 4px color-mix(in srgb, var(--accent) 55%, transparent),
     0 0 14px color-mix(in srgb, var(--accent) 45%, transparent),
     0 0 32px color-mix(in srgb, var(--accent-2) 40%, transparent);
-  animation: neon-pulse 2.8s ease-in-out infinite alternate;
-}
-@keyframes neon-pulse {
-  from {
-    text-shadow:
-      0 0 3px color-mix(in srgb, var(--accent) 45%, transparent),
-      0 0 10px color-mix(in srgb, var(--accent) 30%, transparent),
-      0 0 22px color-mix(in srgb, var(--accent-2) 25%, transparent);
-  }
-  to {
-    text-shadow:
-      0 0 5px color-mix(in srgb, var(--accent) 65%, transparent),
-      0 0 18px color-mix(in srgb, var(--accent) 55%, transparent),
-      0 0 40px color-mix(in srgb, var(--accent-2) 50%, transparent);
-  }
 }
 .neon-card {
   border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-  box-shadow: var(--glow);
 }
 
 .card {
@@ -158,7 +150,7 @@ body {
 .btn-primary {
   background: var(--accent);
   color: var(--on-accent);
-  box-shadow: var(--glow);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.14);
 }
 [data-theme="dark"] .btn-primary {
   background: #2563eb; /* 5.2:1 with white text */
@@ -170,8 +162,9 @@ body {
   background: #1d4ed8;
 }
 
+/* Selected option: a thin accent ring on top of its accent border/background (no continuous glow). */
 .glow-ring {
-  box-shadow: var(--glow);
+  box-shadow: var(--glow-selected);
 }
 
 :focus-visible {
@@ -215,6 +208,86 @@ body {
 }
 ins.adsbygoogle[data-ad-status="unfilled"] {
   display: none !important;
+}
+
+/* ---------- Interaction glow ----------
+ * Hover glow only on devices with a real hover (no sticky hover after a tap), a brief glow while pressed
+ * (touch and mouse), and the outline + glow focus ring defined above for keyboard users.
+ * Only clickable elements are listed; disabled controls are excluded.
+ */
+:where(
+    button:not(:disabled),
+    select.field:not(:disabled),
+    input.field,
+    textarea.field,
+    input[type="color"],
+    summary:not(.ix-text),
+    label:has(> input[type="radio"]:not(:disabled)),
+    label:has(> input[type="file"]),
+    a.btn-primary,
+    .glow-card
+  ) {
+  transition:
+    box-shadow 0.18s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+:where(a[href], summary.ix-text) {
+  transition:
+    text-shadow 0.18s ease,
+    color 0.15s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(
+      button:not(:disabled),
+      select.field:not(:disabled),
+      input.field,
+      textarea.field,
+      input[type="color"],
+      summary:not(.ix-text),
+      label:has(> input[type="radio"]:not(:disabled)),
+      label:has(> input[type="file"]),
+      a.btn-primary
+    ):hover {
+    box-shadow: var(--glow-hover);
+  }
+  :where(a[href]:not(.btn-primary), summary.ix-text):hover {
+    text-shadow: var(--text-glow);
+  }
+  label:has(> input[role="switch"]:not(:disabled)):hover > span[aria-hidden="true"] {
+    box-shadow: var(--glow-hover);
+  }
+  .glow-card:hover {
+    box-shadow: var(--glow);
+  }
+  /* Gradient text is clipped to the glyphs, so a text-shadow would muddy it: use a drop-shadow instead. */
+  summary.ix-text:hover .text-gradient {
+    text-shadow: none;
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 45%, transparent));
+  }
+  .ix-logo:hover svg {
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 55%, transparent));
+  }
+}
+:where(
+    button:not(:disabled),
+    select.field:not(:disabled),
+    input[type="color"],
+    summary:not(.ix-text),
+    label:has(> input[type="radio"]:not(:disabled)),
+    label:has(> input[type="file"]),
+    a.btn-primary
+  ):active {
+  box-shadow: var(--glow-press);
+}
+:where(a[href]:not(.btn-primary), summary.ix-text):active {
+  text-shadow: var(--text-glow);
+}
+/* Cards that contain an action (donation, scrollable comparison table): glow while used, not at rest. */
+.glow-card:focus-within,
+.glow-card:active {
+  box-shadow: var(--glow);
 }
 
 @media (prefers-reduced-motion: reduce) {
