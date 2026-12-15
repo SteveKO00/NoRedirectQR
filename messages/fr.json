@@ -55,7 +55,7 @@
     "url": {
       "label": "URL du site web",
       "placeholder": "https://example.com/page",
-      "help": "Encodée exactement telle que saisie. Si vous omettez le protocole, https:// est ajouté et un avis s'affiche.",
+      "help": "Encodé exactement tel que saisi. https:// est ajouté s'il manque.",
       "utmToggle": "Ajouter des paramètres de campagne UTM",
       "utmHelp": "Les balises UTM permettent aux outils d'analyse de votre propre site d'attribuer les visites à ce QR code. Elles ne comptent pas les scans à elles seules.",
       "source": "utm_source",
@@ -79,7 +79,8 @@
       "hidden": "Réseau masqué",
       "show": "Afficher",
       "hide": "Masquer",
-      "help": "Les caractères spéciaux comme ; , : \\ et \" sont échappés automatiquement. Le mot de passe est inscrit dans le QR code lui-même : toute personne qui voit le code peut le lire."
+      "help": "Le mot de passe est écrit dans le QR code lui-même : toute personne qui voit le code peut le lire.",
+      "escapeInfo": "Les caractères spéciaux comme ; , : \\ et \" sont échappés automatiquement."
     },
     "text": {
       "label": "Texte",
@@ -142,7 +143,8 @@
       "logo": "Logo",
       "logoUpload": "Importer un logo",
       "logoRemove": "Retirer le logo",
-      "logoHelp": "PNG, JPG, WebP, GIF ou SVG, 5 Mo maximum. Le logo est traité dans votre navigateur et n'est jamais envoyé. Il est placé au centre avec une marge libre et ne recouvre jamais les trois yeux des coins.",
+      "logoHelp": "PNG, JPG, WebP, GIF ou SVG, jusqu'à 5 Mo. Traité dans votre navigateur, jamais envoyé.",
+      "logoInfo": "Le logo est placé au centre avec une marge libre et ne couvre jamais les trois yeux des coins.",
       "logoSize": "Taille du logo",
       "logoSizes": {
         "small": "Petit",
@@ -156,7 +158,7 @@
       "alt": "Aperçu du QR code",
       "contentHeading": "Contenu exact de ce QR code",
       "bytes": "{bytes} octets utilisés sur {max}",
-      "scanReminder": "Scannez toujours le code avec plusieurs téléphones avant de l'imprimer, surtout en grande quantité.",
+      "scanReminder": "Testez toujours la lecture avec plusieurs téléphones avant d'imprimer.",
       "rendering": "Mise à jour…"
     },
     "export": {
@@ -205,12 +207,14 @@
       "logoType": "Type de fichier non pris en charge. Utilisez PNG, JPG, WebP, GIF ou SVG.",
       "logoTooLarge": "Le fichier du logo dépasse 5 Mo.",
       "logoLoad": "Impossible de lire le logo. Essayez une autre image."
-    }
+    },
+    "moreInfo": "Plus d'informations"
   },
   "history": {
     "heading": "Historique sur cet appareil",
     "enable": "Enregistrer mes 10 derniers QR codes dans ce navigateur",
     "description": "Désactivé par défaut. Une fois activé, un QR code est enregistré quand vous le téléchargez ou le copiez. Les données restent dans le stockage local de ce navigateur et ne nous sont jamais envoyées. Désactiver l'historique supprime les éléments enregistrés.",
+    "descriptionShort": "Désactivé par défaut. Enregistré uniquement dans ce navigateur, jamais envoyé chez nous.",
     "sharedWarning": "Toute personne utilisant ce navigateur ou ce profil d'appareil peut voir les éléments enregistrés.",
     "saveSecrets": "Enregistrer aussi les mots de passe Wi-Fi",
     "saveSecretsHelp": "Désactivé par défaut. Les mots de passe Wi-Fi sont stockés non chiffrés dans le stockage local. N'activez cette option que sur un appareil personnel.",
@@ -337,7 +341,7 @@
       "exampleLabel": "Exemple"
     },
     "faq": {
-      "heading": "Questions fréquentes",
+      "heading": "Questions fréquentes ?",
       "items": [
         {
           "q": "Qu'est-ce qu'un QR code statique ? Expire-t-il ?",

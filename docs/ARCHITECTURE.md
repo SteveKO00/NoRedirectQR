@@ -40,7 +40,11 @@ tests/                         Vitest unit tests (payload, donations)
 - The quick PNG button tracks "freshness" in `QrGenerator.tsx`: the preview state stores the exact
   `{payload, style}` object it was rendered from; the button is enabled only when that matches the current memoized
   target.
-- Responsive comparison: table `hidden sm:block`, cards `sm:hidden` (display:none ⇒ removed from the a11y tree).
+- Comparison: a single table in a horizontally scrollable card (`role="region"`, focusable for keyboard scrolling).
+- Info controls: `useInfo` / `InfoButton` / `InfoPanel` in `components/generator/fields.tsx` (disclosure pattern,
+  panel in normal flow, `hidden` when closed). `TextField`, `ChoiceGroup` and `Toggle` accept an `info` prop.
+- Nested `<details>` (FAQ block + questions) use a named Tailwind group (`group/faq`) so inner icons do not react to
+  the outer section opening.
 
 ## i18n
 

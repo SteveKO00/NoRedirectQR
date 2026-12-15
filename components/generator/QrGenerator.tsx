@@ -17,7 +17,7 @@ import {
   type LogoSize,
   type StyleState,
 } from "@/lib/qr/style";
-import { ChoiceGroup, Notice, TextField } from "./fields";
+import { ChoiceGroup, InfoButton, InfoPanel, Notice, TextField, useInfo } from "./fields";
 import { HistoryPanel, type HistoryApi } from "./HistoryPanel";
 import { useHistory } from "./useHistory";
 
@@ -44,6 +44,9 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
   const [forms, setForms] = useState<FormState>(emptyForms);
   const [style, setStyle] = useState<StyleState>(defaultStyle);
   const [size, setSize] = useState<number>(1024);
+  const logoInfo = useInfo();
+  const eclInfo = useInfo();
+  const svgInfo = useInfo();
   // The preview remembers which input it was rendered from, so stale previews are never offered for download.
   const [preview, setPreview] = useState<{ url: string; for: unknown } | null>(null);
   const [rendering, setRendering] = useState(false);
@@ -286,8 +289,8 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
                           { value: "keep", label: t.url.modeKeep },
                           { value: "replace", label: t.url.modeReplace },
                         ]}
+                        info={{ label: `${t.moreInfo}: ${t.url.modeLabel}`, content: t.url.modeHelp }}
                       />
-                      <p className="text-xs text-muted">{t.url.modeHelp}</p>
                     </div>
                   </details>
                 </>
@@ -295,7 +298,13 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
 
               {type === "wifi" && (
                 <>
-                  <TextField label={t.wifi.ssid} value={forms.wifi.ssid} onChange={(v) => updateForm("wifi", { ssid: v })} maxLength={64} />
+                  <TextField
+                    label={t.wifi.ssid}
+                    value={forms.wifi.ssid}
+                    onChange={(v) => updateForm("wifi", { ssid: v })}
+                    maxLength={64}
+                    info={{ label: `${t.moreInfo}: ${t.wifi.ssid}`, content: t.wifi.escapeInfo }}
+                  />
                   <ChoiceGroup
                     legend={t.wifi.encryption}
                     value={forms.wifi.encryption}
@@ -344,10 +353,18 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
 
               {type === "email" && (
                 <>
-                  <TextField label={t.email.to} value={forms.email.to} onChange={(v) => updateForm("email", { to: v })} type="email" inputMode="email" dir="ltr" maxLength={254} />
+                  <TextField
+                    label={t.email.to}
+                    value={forms.email.to}
+                    onChange={(v) => updateForm("email", { to: v })}
+                    type="email"
+                    inputMode="email"
+                    dir="ltr"
+                    maxLength={254}
+                    info={{ label: `${t.moreInfo}: ${t.email.to}`, content: t.email.help }}
+                  />
                   <TextField label={t.email.subject} value={forms.email.subject} onChange={(v) => updateForm("email", { subject: v })} maxLength={300} />
                   <TextField label={t.email.body} value={forms.email.body} onChange={(v) => updateForm("email", { body: v })} multiline rows={4} maxLength={1500} />
-                  <p className="text-xs text-muted">{t.email.help}</p>
                 </>
               )}
 
@@ -438,7 +455,13 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
             </div>
 
             <div>
-              <h4 className="mb-2 text-sm font-medium">{t.customize.logo}</h4>
+              <div className="mb-2 flex items-center gap-1">
+                <h4 className="text-sm font-medium">{t.customize.logo}</h4>
+                <InfoButton info={logoInfo} label={`${t.moreInfo}: ${t.customize.logo}`} />
+              </div>
+              <InfoPanel info={logoInfo} className="mb-2">
+                {t.customize.logoInfo}
+              </InfoPanel>
               <div className="flex flex-wrap items-center gap-3">
                 {style.logo ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -483,16 +506,22 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
             </div>
 
             <div>
-              <label htmlFor={`${tabIds}-ecl`} className="mb-1.5 block text-sm font-medium">
-                {t.customize.ecl}
-              </label>
+              <div className="mb-1.5 flex items-center gap-1">
+                <label htmlFor={`${tabIds}-ecl`} className="block text-sm font-medium">
+                  {t.customize.ecl}
+                </label>
+                <InfoButton info={eclInfo} label={`${t.moreInfo}: ${t.customize.ecl}`} />
+              </div>
+              <InfoPanel info={eclInfo} className="mb-2">
+                {t.customize.eclHelp}
+              </InfoPanel>
               <select
                 id={`${tabIds}-ecl`}
                 value={ecl}
                 disabled={!!style.logo}
                 onChange={(e) => updateStyle({ ecl: e.target.value as Ecl })}
                 className="field max-w-xs disabled:opacity-70"
-                aria-describedby={`${tabIds}-ecl-help`}
+                aria-describedby={style.logo ? `${tabIds}-ecl-help` : undefined}
               >
                 {(["L", "M", "Q", "H"] as const).map((l) => (
                   <option key={l} value={l}>
@@ -500,15 +529,17 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
                   </option>
                 ))}
               </select>
-              <p id={`${tabIds}-ecl-help`} className="mt-1.5 text-xs text-muted">
-                {style.logo ? t.customize.eclLocked : t.customize.eclHelp}
-              </p>
+              {style.logo ? (
+                <p id={`${tabIds}-ecl-help`} className="mt-1.5 text-xs text-muted">
+                  {t.customize.eclLocked}
+                </p>
+              ) : null}
             </div>
           </div>
 
           {/* ---------- History ---------- */}
           <div className="order-4">
-            <HistoryPanel h={h} typeLabels={t.types} api={history} onLoad={loadFromHistory} />
+            <HistoryPanel h={h} typeLabels={t.types} api={history} onLoad={loadFromHistory} moreInfo={t.moreInfo} />
           </div>
         </div>
 
@@ -572,14 +603,17 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
                 {t.export.png}
               </button>
               <div className="grid grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={() => onDownload("svg")}
-                  disabled={!canRender || busy}
-                  className="rounded-lg border border-line-strong px-4 py-2.5 text-sm font-medium hover:bg-soft disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  {t.export.svg}
-                </button>
+                <div className="flex min-w-0 items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => onDownload("svg")}
+                    disabled={!canRender || busy}
+                    className="min-w-0 flex-1 rounded-lg border border-line-strong px-3 py-2.5 text-sm font-medium hover:bg-soft disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {t.export.svg}
+                  </button>
+                  <InfoButton info={svgInfo} label={`${t.moreInfo}: ${t.export.svg}`} />
+                </div>
                 <button
                   type="button"
                   onClick={onCopy}
@@ -592,7 +626,7 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
               <p role="status" aria-live="polite" className={`min-h-5 text-sm ${status?.tone === "error" ? "text-danger" : "text-ok"}`}>
                 {status?.text ?? ""}
               </p>
-              <p className="text-xs text-muted">{t.export.svgNote}</p>
+              <InfoPanel info={svgInfo}>{t.export.svgNote}</InfoPanel>
               <p className="rounded-lg bg-accent-soft px-3 py-2 text-xs text-fg">{t.preview.scanReminder}</p>
             </div>
           </div>

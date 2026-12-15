@@ -55,7 +55,7 @@
     "url": {
       "label": "URL del sitio web",
       "placeholder": "https://example.com/pagina",
-      "help": "Se codifica tal como lo escribes. Si omites el protocolo, se añade https:// y verás un aviso.",
+      "help": "Se codifica tal como lo escribes. Si falta, se añade https://.",
       "utmToggle": "Añadir parámetros de campaña UTM",
       "utmHelp": "Las etiquetas UTM permiten que la analítica de tu propio sitio web atribuya las visitas a este código QR. Por sí solas no cuentan escaneos.",
       "source": "utm_source",
@@ -79,7 +79,8 @@
       "hidden": "Red oculta",
       "show": "Mostrar",
       "hide": "Ocultar",
-      "help": "Los caracteres especiales como ; , : \\ y \" se escapan automáticamente. La contraseña se escribe dentro del propio código QR, así que cualquiera que vea el código puede leerla."
+      "help": "La contraseña se escribe dentro del propio código QR, así que cualquiera que vea el código puede leerla.",
+      "escapeInfo": "Los caracteres especiales como ; , : \\ y \" se escapan automáticamente."
     },
     "text": {
       "label": "Texto",
@@ -142,7 +143,8 @@
       "logo": "Logotipo",
       "logoUpload": "Subir logotipo",
       "logoRemove": "Quitar logotipo",
-      "logoHelp": "PNG, JPG, WebP, GIF o SVG, hasta 5 MB. El logotipo se procesa en tu navegador y nunca se sube. Se coloca en el centro con un margen libre y nunca tapa los tres ojos de las esquinas.",
+      "logoHelp": "PNG, JPG, WebP, GIF o SVG, hasta 5 MB. Se procesa en tu navegador y nunca se sube.",
+      "logoInfo": "El logotipo se coloca en el centro con un margen libre y nunca cubre los tres ojos de las esquinas.",
       "logoSize": "Tamaño del logotipo",
       "logoSizes": {
         "small": "Pequeño",
@@ -156,7 +158,7 @@
       "alt": "Vista previa del código QR",
       "contentHeading": "Contenido exacto de este código QR",
       "bytes": "{bytes} de {max} bytes usados",
-      "scanReminder": "Escanea siempre el código con más de un teléfono antes de imprimirlo, sobre todo en tiradas grandes.",
+      "scanReminder": "Prueba siempre el escaneo con más de un teléfono antes de imprimir.",
       "rendering": "Actualizando…"
     },
     "export": {
@@ -205,12 +207,14 @@
       "logoType": "Tipo de archivo no admitido. Usa PNG, JPG, WebP, GIF o SVG.",
       "logoTooLarge": "El archivo del logotipo supera los 5 MB.",
       "logoLoad": "No se pudo leer el logotipo. Prueba con otra imagen."
-    }
+    },
+    "moreInfo": "Más información"
   },
   "history": {
     "heading": "Historial en este dispositivo",
     "enable": "Guardar mis últimos 10 códigos QR en este navegador",
     "description": "Desactivado por defecto. Al activarlo, un código QR se guarda cuando lo descargas o copias. Los datos permanecen en el almacenamiento local de este navegador y nunca se nos envían. Al desactivar el historial se borran los elementos guardados.",
+    "descriptionShort": "Desactivado por defecto. Se guarda solo en este navegador y nunca se nos envía.",
     "sharedWarning": "Cualquier persona que use este navegador o perfil del dispositivo puede ver los elementos guardados.",
     "saveSecrets": "Guardar también las contraseñas Wi-Fi",
     "saveSecretsHelp": "Desactivado por defecto. Las contraseñas Wi-Fi se guardan sin cifrar en el almacenamiento local. Actívalo solo en un dispositivo privado.",
@@ -337,7 +341,7 @@
       "exampleLabel": "Ejemplo"
     },
     "faq": {
-      "heading": "Preguntas frecuentes",
+      "heading": "Preguntas frecuentes?",
       "items": [
         {
           "q": "¿Qué es un código QR estático? ¿Caduca?",

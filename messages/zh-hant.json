@@ -55,7 +55,7 @@
     "url": {
       "label": "網站網址",
       "placeholder": "https://example.com/page",
-      "help": "依照輸入內容原樣編碼。若省略通訊協定，會自動加上 https:// 並顯示提示。",
+      "help": "依輸入內容原樣編碼。缺少時會自動加上 https://。",
       "utmToggle": "加入 UTM 活動參數",
       "utmHelp": "UTM 標籤可讓你自己網站上的分析工具，將造訪歸因到這個 QR 碼。UTM 本身不會計算掃描次數。",
       "source": "utm_source",
@@ -79,7 +79,8 @@
       "hidden": "隱藏網路",
       "show": "顯示",
       "hide": "隱藏",
-      "help": "; , : \\ 和 \" 等特殊字元會自動跳脫。密碼會直接寫入 QR 碼，任何看得到 QR 碼的人都能讀取。"
+      "help": "密碼會直接寫入 QR 碼，任何看得到 QR 碼的人都能讀取。",
+      "escapeInfo": "; , : \\ 和 \" 等特殊字元會自動跳脫。"
     },
     "text": {
       "label": "文字",
@@ -142,7 +143,8 @@
       "logo": "Logo",
       "logoUpload": "上傳 Logo",
       "logoRemove": "移除 Logo",
-      "logoHelp": "支援 PNG、JPG、WebP、GIF 或 SVG，最大 5 MB。Logo 只會在瀏覽器中處理，絕不會上傳。它會放在中央並保留留白，永遠不會遮住三個角落的定位眼。",
+      "logoHelp": "PNG、JPG、WebP、GIF 或 SVG，最大 5 MB。僅在瀏覽器中處理，絕不上傳。",
+      "logoInfo": "Logo 放在中央並保留留白，絕不會遮住三個角落的定位眼。",
       "logoSize": "Logo 大小",
       "logoSizes": {
         "small": "小",
@@ -156,7 +158,7 @@
       "alt": "QR 碼預覽",
       "contentHeading": "這個 QR 碼的確切內容",
       "bytes": "已使用 {bytes} / {max} 位元組",
-      "scanReminder": "列印前務必用多支手機測試掃描，大量印刷時尤其如此。",
+      "scanReminder": "列印前務必用多支手機測試掃描。",
       "rendering": "更新中…"
     },
     "export": {
@@ -205,12 +207,14 @@
       "logoType": "不支援的檔案類型。請使用 PNG、JPG、WebP、GIF 或 SVG。",
       "logoTooLarge": "Logo 檔案超過 5 MB。",
       "logoLoad": "無法讀取 Logo，請換一張圖片。"
-    }
+    },
+    "moreInfo": "更多資訊"
   },
   "history": {
     "heading": "此裝置上的紀錄",
     "enable": "在此瀏覽器中儲存最近 10 個 QR 碼",
     "description": "預設關閉。開啟後，QR 碼會在你下載或複製時儲存。資料只會留在此瀏覽器的本機儲存空間，絕不會傳送給我們。關閉紀錄會刪除已儲存的項目。",
+    "descriptionShort": "預設關閉。只儲存在此瀏覽器中，絕不會傳送給我們。",
     "sharedWarning": "任何使用此瀏覽器或裝置設定檔的人，都能看到已儲存的項目。",
     "saveSecrets": "同時儲存 Wi-Fi 密碼",
     "saveSecretsHelp": "預設關閉。Wi-Fi 密碼會以未加密的形式存放在本機儲存空間。請只在個人裝置上開啟。",
@@ -337,7 +341,7 @@
       "exampleLabel": "範例"
     },
     "faq": {
-      "heading": "常見問題",
+      "heading": "常見問題？",
       "items": [
         {
           "q": "什麼是靜態 QR 碼？會過期嗎？",

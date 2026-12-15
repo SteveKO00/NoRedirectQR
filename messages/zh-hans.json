@@ -55,7 +55,7 @@
     "url": {
       "label": "网站网址",
       "placeholder": "https://example.com/page",
-      "help": "按输入内容原样编码。如果省略协议，会自动补上 https:// 并给出提示。",
+      "help": "按输入内容原样编码。缺少时会自动添加 https://。",
       "utmToggle": "添加 UTM 推广参数",
       "utmHelp": "UTM 标签可让你自己网站上的分析工具把访问归因到此二维码。UTM 本身不会统计扫码次数。",
       "source": "utm_source",
@@ -79,7 +79,8 @@
       "hidden": "隐藏网络",
       "show": "显示",
       "hide": "隐藏",
-      "help": "; , : \\ 和 \" 等特殊字符会自动转义。密码会直接写入二维码，任何能看到二维码的人都可以读取。"
+      "help": "密码会直接写入二维码，任何能看到二维码的人都可以读取。",
+      "escapeInfo": "; , : \\ 和 \" 等特殊字符会自动转义。"
     },
     "text": {
       "label": "文本",
@@ -142,7 +143,8 @@
       "logo": "Logo",
       "logoUpload": "上传 Logo",
       "logoRemove": "移除 Logo",
-      "logoHelp": "支持 PNG、JPG、WebP、GIF 或 SVG，最大 5 MB。Logo 仅在浏览器中处理，绝不会上传。它会放在中央并保留留白，永远不会遮挡三个角上的定位码眼。",
+      "logoHelp": "PNG、JPG、WebP、GIF 或 SVG，最大 5 MB。仅在浏览器中处理，绝不上传。",
+      "logoInfo": "Logo 放在中央并保留留白，永远不会遮挡三个角上的定位码眼。",
       "logoSize": "Logo 大小",
       "logoSizes": {
         "small": "小",
@@ -156,7 +158,7 @@
       "alt": "二维码预览",
       "contentHeading": "此二维码中的确切内容",
       "bytes": "已使用 {bytes} / {max} 字节",
-      "scanReminder": "打印前务必用多部手机测试扫码，批量印刷时尤其如此。",
+      "scanReminder": "打印前务必用多部手机测试扫描。",
       "rendering": "正在更新…"
     },
     "export": {
@@ -205,12 +207,14 @@
       "logoType": "不支持的文件类型。请使用 PNG、JPG、WebP、GIF 或 SVG。",
       "logoTooLarge": "Logo 文件超过 5 MB。",
       "logoLoad": "无法读取该 Logo，请换一张图片。"
-    }
+    },
+    "moreInfo": "更多信息"
   },
   "history": {
     "heading": "本设备上的历史记录",
     "enable": "在此浏览器中保存最近 10 个二维码",
     "description": "默认关闭。开启后，二维码会在你下载或复制时保存。数据只保存在此浏览器的本地存储中，绝不会发送给我们。关闭历史记录会删除已保存的项目。",
+    "descriptionShort": "默认关闭。仅保存在此浏览器中，绝不会发送给我们。",
     "sharedWarning": "任何使用此浏览器或设备账户的人都能看到已保存的项目。",
     "saveSecrets": "同时保存 Wi-Fi 密码",
     "saveSecretsHelp": "默认关闭。Wi-Fi 密码会以未加密形式保存在本地存储中。请仅在个人设备上开启。",
@@ -337,7 +341,7 @@
       "exampleLabel": "示例"
     },
     "faq": {
-      "heading": "常见问题",
+      "heading": "常见问题？",
       "items": [
         {
           "q": "什么是静态二维码？会过期吗？",

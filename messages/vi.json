@@ -55,7 +55,7 @@
     "url": {
       "label": "Địa chỉ website (URL)",
       "placeholder": "https://example.com/trang",
-      "help": "Được mã hóa đúng như bạn nhập. Nếu thiếu phần giao thức, https:// sẽ được thêm vào và bạn sẽ thấy thông báo.",
+      "help": "Mã hóa đúng như bạn nhập. Tự thêm https:// nếu thiếu.",
       "utmToggle": "Thêm tham số chiến dịch UTM",
       "utmHelp": "Thẻ UTM giúp công cụ phân tích trên website của bạn ghi nhận lượt truy cập đến từ mã QR này. Bản thân chúng không đếm lượt quét.",
       "source": "utm_source",
@@ -79,7 +79,8 @@
       "hidden": "Mạng ẩn",
       "show": "Hiện",
       "hide": "Ẩn",
-      "help": "Các ký tự đặc biệt như ; , : \\ và \" được tự động escape. Mật khẩu nằm ngay trong mã QR, nên ai nhìn thấy mã đều có thể đọc được."
+      "help": "Mật khẩu nằm ngay trong mã QR, nên ai nhìn thấy mã đều có thể đọc được.",
+      "escapeInfo": "Các ký tự đặc biệt như ; , : \\ và \" được tự động escape."
     },
     "text": {
       "label": "Văn bản",
@@ -142,7 +143,8 @@
       "logo": "Logo",
       "logoUpload": "Tải logo lên",
       "logoRemove": "Xóa logo",
-      "logoHelp": "PNG, JPG, WebP, GIF hoặc SVG, tối đa 5 MB. Logo được xử lý trên trình duyệt và không bao giờ bị tải lên. Logo được đặt ở giữa với khoảng trống xung quanh và không che ba mắt ở góc.",
+      "logoHelp": "PNG, JPG, WebP, GIF hoặc SVG, tối đa 5 MB. Xử lý trên trình duyệt, không bao giờ tải lên.",
+      "logoInfo": "Logo được đặt ở giữa với khoảng trống xung quanh và không bao giờ che ba mắt ở góc.",
       "logoSize": "Kích thước logo",
       "logoSizes": {
         "small": "Nhỏ",
@@ -156,7 +158,7 @@
       "alt": "Xem trước mã QR",
       "contentHeading": "Nội dung chính xác bên trong mã QR",
       "bytes": "Đã dùng {bytes} / {max} byte",
-      "scanReminder": "Luôn quét thử bằng nhiều điện thoại trước khi in, đặc biệt khi in số lượng lớn.",
+      "scanReminder": "Luôn quét thử bằng nhiều điện thoại trước khi in.",
       "rendering": "Đang cập nhật…"
     },
     "export": {
@@ -205,12 +207,14 @@
       "logoType": "Định dạng tệp không được hỗ trợ. Hãy dùng PNG, JPG, WebP, GIF hoặc SVG.",
       "logoTooLarge": "Tệp logo lớn hơn 5 MB.",
       "logoLoad": "Không đọc được logo. Hãy thử ảnh khác."
-    }
+    },
+    "moreInfo": "Thêm thông tin"
   },
   "history": {
     "heading": "Lịch sử trên thiết bị này",
     "enable": "Lưu 10 mã QR gần nhất trên trình duyệt này",
     "description": "Mặc định tắt. Khi bật, mã QR được lưu khi bạn tải xuống hoặc sao chép. Dữ liệu nằm trong bộ nhớ cục bộ (local storage) của trình duyệt và không bao giờ được gửi cho chúng tôi. Tắt lịch sử sẽ xóa các mục đã lưu.",
+    "descriptionShort": "Mặc định tắt. Chỉ lưu trong trình duyệt này, không bao giờ gửi cho chúng tôi.",
     "sharedWarning": "Bất kỳ ai dùng chung trình duyệt hoặc hồ sơ thiết bị này đều có thể xem các mục đã lưu.",
     "saveSecrets": "Lưu cả mật khẩu Wi-Fi",
     "saveSecretsHelp": "Mặc định tắt. Mật khẩu Wi-Fi được lưu dạng không mã hóa trong bộ nhớ cục bộ. Chỉ bật trên thiết bị cá nhân.",
@@ -337,7 +341,7 @@
       "exampleLabel": "Ví dụ"
     },
     "faq": {
-      "heading": "Câu hỏi thường gặp",
+      "heading": "Câu hỏi thường gặp?",
       "items": [
         {
           "q": "Mã QR tĩnh là gì? Mã có hết hạn không?",

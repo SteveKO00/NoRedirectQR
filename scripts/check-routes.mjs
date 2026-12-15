@@ -57,9 +57,11 @@ for (const l of locales) {
       for (const st of dict.content.testing.steps) if (!text.includes(st.text)) fail(`${url} printing guide step missing`);
       if (/<details[^>]*\sopen[\s>=]/.test(html)) fail(`${url} has a <details> open by default`);
       const detailsCount = [...html.matchAll(/<details[\s>]/g)].length;
-      // hero + comparison + printing guide + one per FAQ item (the generator has a few of its own)
-      if (detailsCount < 3 + dict.content.faq.items.length) fail(`${url} expected at least ${3 + dict.content.faq.items.length} <details>, got ${detailsCount}`);
-      if (!html.includes('data-testid="compare-card-static"')) fail(`${url} mobile comparison cards missing`);
+      // hero + comparison + printing guide + UTM + FAQ block + one per FAQ item (the generator has a few of its own)
+      const minDetails = 5 + dict.content.faq.items.length;
+      if (detailsCount < minDetails) fail(`${url} expected at least ${minDetails} <details>, got ${detailsCount}`);
+      for (const pgh of dict.content.utm.paragraphs) if (!text.replace(/<wbr\/?>/g, "").includes(pgh)) fail(`${url} UTM paragraph missing`);
+      if ((html.match(/<table/g) || []).length !== 1) fail(`${url} expected exactly one comparison table`);
       // PayPal.Me link is on by default (owner's handle in lib/site.ts); "off" hides it.
       const checkout = process.env.NEXT_PUBLIC_DONATIONS_CHECKOUT === "true";
       const donateOn = checkout || process.env.NEXT_PUBLIC_PAYPAL_ME_HANDLE !== "off";

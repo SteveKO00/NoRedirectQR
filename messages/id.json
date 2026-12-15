@@ -55,7 +55,7 @@
     "url": {
       "label": "URL situs web",
       "placeholder": "https://example.com/halaman",
-      "help": "Dienkode persis seperti yang Anda ketik. Jika skema tidak ditulis, https:// akan ditambahkan dan Anda akan melihat pemberitahuan.",
+      "help": "Dikodekan persis seperti yang dimasukkan. https:// ditambahkan jika tidak ada.",
       "utmToggle": "Tambahkan parameter kampanye UTM",
       "utmHelp": "Tag UTM memungkinkan alat analitik di situs web Anda sendiri mengaitkan kunjungan dengan kode QR ini. Tag ini tidak menghitung pemindaian dengan sendirinya.",
       "source": "utm_source",
@@ -79,7 +79,8 @@
       "hidden": "Jaringan tersembunyi",
       "show": "Tampilkan",
       "hide": "Sembunyikan",
-      "help": "Karakter khusus seperti ; , : \\ dan \" di-escape secara otomatis. Kata sandi ditulis di dalam kode QR itu sendiri, jadi siapa pun yang dapat melihat kodenya dapat membacanya."
+      "help": "Kata sandi ditulis langsung di dalam kode QR, jadi siapa pun yang dapat melihat kode bisa membacanya.",
+      "escapeInfo": "Karakter khusus seperti ; , : \\ dan \" di-escape secara otomatis."
     },
     "text": {
       "label": "Teks",
@@ -142,7 +143,8 @@
       "logo": "Logo",
       "logoUpload": "Unggah logo",
       "logoRemove": "Hapus logo",
-      "logoHelp": "PNG, JPG, WebP, GIF, atau SVG, maksimal 5 MB. Logo diproses di browser Anda dan tidak pernah diunggah. Logo ditempatkan di tengah dengan ruang kosong di sekelilingnya dan tidak pernah menutupi tiga mata di sudut.",
+      "logoHelp": "PNG, JPG, WebP, GIF, atau SVG, maks. 5 MB. Diproses di browser Anda, tidak pernah diunggah.",
+      "logoInfo": "Logo ditempatkan di tengah dengan margin kosong dan tidak pernah menutupi tiga mata di sudut.",
       "logoSize": "Ukuran logo",
       "logoSizes": {
         "small": "Kecil",
@@ -156,7 +158,7 @@
       "alt": "Pratinjau kode QR",
       "contentHeading": "Isi persis di dalam kode QR ini",
       "bytes": "{bytes} dari {max} byte terpakai",
-      "scanReminder": "Selalu uji pindai dengan lebih dari satu ponsel sebelum mencetak, terutama dalam jumlah besar.",
+      "scanReminder": "Selalu uji pindai dengan lebih dari satu ponsel sebelum mencetak.",
       "rendering": "Memperbarui…"
     },
     "export": {
@@ -205,12 +207,14 @@
       "logoType": "Jenis file tidak didukung. Gunakan PNG, JPG, WebP, GIF, atau SVG.",
       "logoTooLarge": "File logo lebih besar dari 5 MB.",
       "logoLoad": "Logo tidak dapat dibaca. Coba gambar lain."
-    }
+    },
+    "moreInfo": "Info selengkapnya"
   },
   "history": {
     "heading": "Riwayat di perangkat ini",
     "enable": "Simpan 10 kode QR terakhir saya di browser ini",
     "description": "Nonaktif secara default. Jika diaktifkan, kode QR disimpan saat Anda mengunduh atau menyalinnya. Data tetap berada di penyimpanan lokal browser ini dan tidak pernah dikirim kepada kami. Menonaktifkan riwayat akan menghapus item yang tersimpan.",
+    "descriptionShort": "Nonaktif secara default. Hanya disimpan di browser ini, tidak pernah dikirim ke kami.",
     "sharedWarning": "Siapa pun yang menggunakan browser atau profil perangkat ini dapat melihat item yang tersimpan.",
     "saveSecrets": "Simpan juga kata sandi Wi-Fi",
     "saveSecretsHelp": "Nonaktif secara default. Kata sandi Wi-Fi disimpan tanpa enkripsi di penyimpanan lokal. Aktifkan hanya di perangkat pribadi.",
@@ -337,7 +341,7 @@
       "exampleLabel": "Contoh"
     },
     "faq": {
-      "heading": "Pertanyaan yang sering diajukan",
+      "heading": "Pertanyaan yang sering diajukan?",
       "items": [
         {
           "q": "Apa itu kode QR statis? Apakah bisa kedaluwarsa?",

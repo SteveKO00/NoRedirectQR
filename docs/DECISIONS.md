@@ -2,6 +2,15 @@
 
 Short records of non-obvious choices. Newest first.
 
+## 2026-12-15 — Owner revisions: table everywhere, nested FAQ, info buttons
+- Comparison reverts to one table on all screens with the Static column highlighted (replaces the mobile-cards
+  decision below). Narrow screens scroll the table inside its card.
+- UTM section and the FAQ block are collapsible; FAQ questions stay individually collapsible inside (replaces the
+  "no nested accordion" choice below). FAQ heading gets a "?" in every locale.
+- Long helper texts moved behind "i" disclosure buttons (not tooltips, so touch and keyboard work). Safety/privacy
+  essentials stay visible (logo formats/size and local processing, Wi-Fi password warning, shared-device history
+  warning, scan-test reminder).
+
 ## 2026-12-15 — PayPal.Me link instead of verified checkout; owner's appeal text
 The owner chose the PayPal.Me link (`mrkopaypal`, default in `lib/site.ts`) and an emotional appeal with a neon
 heading. The owner's wording "the site is about to shut down" was phrased as "may have to shut down without more

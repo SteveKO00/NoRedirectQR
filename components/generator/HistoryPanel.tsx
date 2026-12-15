@@ -13,7 +13,9 @@ export function HistoryPanel({
   typeLabels,
   api,
   onLoad,
+  moreInfo,
 }: {
+  moreInfo: string;
   h: Dictionary["history"];
   typeLabels: Dictionary["generator"]["types"];
   api: HistoryApi;
@@ -40,10 +42,11 @@ export function HistoryPanel({
             onChange={api.setEnabled}
             help={
               <>
-                <p>{h.description}</p>
+                <p>{h.descriptionShort}</p>
                 <p className="mt-1 font-medium text-warn">{h.sharedWarning}</p>
               </>
             }
+            info={{ label: `${moreInfo}: ${h.enable}`, content: h.description }}
           />
           {api.enabled ? (
             <Toggle label={h.saveSecrets} checked={api.saveSecrets} onChange={api.setSaveSecrets} help={h.saveSecretsHelp} />

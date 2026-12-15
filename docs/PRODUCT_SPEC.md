@@ -14,6 +14,11 @@ on its own; the UI says so.
 - Types: URL (optional UTM tags, keep/replace existing UTM), Wi-Fi, text, email (`mailto:`), vCard 3.0.
 - Styling: colors with contrast warnings, dot/eye styles, centered logo (forces error correction H).
 - Export: PNG 512/1024/2048, SVG (logo embedded as PNG data URI), copy image.
+- Optional details sit behind small circled "i" buttons next to the relevant label or action (URL mode, SSID
+  escaping, email, logo placement, error correction, SVG, history details). They are real buttons
+  (`aria-expanded`, Enter/Space, Escape closes, tap/click; never hover-only). Always visible: accepted logo formats
+  and 5 MB limit, "processed in your browser, never uploaded", the Wi-Fi password warning, the shared-device history
+  warning, and the scan-test reminder.
 - A small secondary **"Download PNG (N px)" button below the input area**. It appears only when the content is valid
   and is enabled only when the preview was rendered from the current input and style, so it never exports an older
   QR. It reuses the main PNG export and the selected size. The main export buttons remain.
@@ -25,19 +30,22 @@ on its own; the UI says so.
 - Hero: H1 and CTA unchanged. The tagline is a disclosure control (native `<details>/<summary>` with a chevron); the
   three key points are collapsed by default but present in the initial HTML.
 - The tool is never collapsed.
-- "Static vs. dynamic" and "How to create and test a QR code before printing" are separate collapsible sections,
-  closed by default, independent of each other, headings stay `<h2>` (inside `<summary>`), content in initial HTML.
-- Comparison: table on ≥640 px; stacked cards (Static highlighted, Dynamic muted) below 640 px, from the same data.
-  The hidden layout uses `display:none`, so it is also hidden from assistive technology.
+- "Static vs. dynamic", "How to create and test a QR code before printing", "Using UTM parameters" and the FAQ are
+  separate collapsible sections, closed by default, independent of each other; headings stay `<h2>` (inside
+  `<summary>`), content is in the initial HTML.
+- Comparison: one table on all screen sizes (owner's request); the "Static QR code (this tool)" column is
+  highlighted with an accent frame, background and check mark. On narrow screens the table scrolls inside its card;
+  the page itself does not overflow.
 - UTM: paragraphs and the example URL break only after `?` and before `&` (`<wbr>`); the example is a `<pre>` that
   scrolls horizontally if ever needed. No page-wide horizontal overflow at 320/375/390/430 px (e2e).
-- FAQ: one `<details>` per question (closed by default). The FAQ block itself is not wrapped in another accordion,
-  to avoid nested disclosures (see DECISIONS).
+- FAQ: the FAQ block opens to list the questions; each question then opens on its own (nested disclosure, owner's
+  request). The heading ends with "?" (owner's request).
 - Donation section near the bottom (only when configured, see below).
 
 ## Donations
 
-- Heading "Help NoRedirectQR stay alive" (vi: "Giúp NoRedirectQR Sống") with a neon glow in both themes. Text
+- Heading "Help NoRedirectQR stay alive" (vi: "Giúp NoRedirectQR Sống") with a neon glow in both themes; the brand
+  name is colored like the logo ("NoRedirect" in the text color — white in dark mode — and "QR" in the accent). Text
   (owner's request, 2026-12-15): the site lacks funds for running costs and may have to shut down without more
   support. Donating stays optional and unlocks nothing; the tool works the same without donating.
 - **Verified checkout mode** (Implemented, Tested with fakes; **not configured, not live**): PayPal Smart Buttons,

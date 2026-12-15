@@ -145,7 +145,7 @@ await page.addScriptTag({ path: require.resolve("jsqr/dist/jsQR.js") });
 // ---------- 2. Wi-Fi with special characters ----------
 {
   await selectType(page, "Wi-Fi");
-  await page.getByLabel("Network name (SSID)").fill('Café;Net,"5G":\\');
+  await page.getByLabel("Network name (SSID)", { exact: true }).fill('Café;Net,"5G":\\');
   await page.getByLabel("Password", { exact: true }).fill('SECRET-PASS;a,b:c"d\\e');
   await page.getByLabel("Hidden network").check();
   await waitPreview(page);
@@ -165,8 +165,8 @@ await page.addScriptTag({ path: require.resolve("jsqr/dist/jsQR.js") });
   await page.locator('input[type="file"]').setInputFiles(logo);
   await page.getByRole("button", { name: "Remove logo" }).waitFor();
   await waitPreview(page);
-  const ecl = await page.getByLabel("Error correction").inputValue();
-  const disabled = await page.getByLabel("Error correction").isDisabled();
+  const ecl = await page.getByLabel("Error correction", { exact: true }).inputValue();
+  const disabled = await page.getByLabel("Error correction", { exact: true }).isDisabled();
   check("Logo forces error correction H (locked)", ecl === "H" && disabled, `${ecl}, disabled=${disabled}`);
   for (const size of ["Small", "Medium", "Large"]) {
     await page.getByText(size, { exact: true }).click();
@@ -195,7 +195,7 @@ await page.addScriptTag({ path: require.resolve("jsqr/dist/jsQR.js") });
   check("Unicode text (incl. emoji) decodes exactly", !!res && sameBytes(res.binaryData, utf8(text)), res?.data);
 
   await selectType(page, "Email");
-  await page.getByLabel("Recipient email").fill("hello@example.com");
+  await page.getByLabel("Recipient email", { exact: true }).fill("hello@example.com");
   await page.getByLabel("Subject (optional)").fill("Hi & welcome");
   await waitPreview(page);
   file = await download(page, "Download PNG");
@@ -297,6 +297,9 @@ await page.addScriptTag({ path: require.resolve("jsqr/dist/jsQR.js") });
   const heroPoint = p2.getByText("We impose no expiration date", { exact: false });
   const compareSummary = p2.locator("summary").filter({ has: p2.locator("#compare-heading") });
   const guideSummary = p2.locator("summary").filter({ has: p2.locator("#testing-heading") });
+  const utmSummary = p2.locator("summary").filter({ has: p2.locator("#utm-heading") });
+  const faqSummary = p2.locator("summary").filter({ has: p2.locator("#faq-heading") });
+  const firstQ = p2.locator("#faq details details").first();
   const isOpen = (loc) => loc.evaluate((el) => el.parentElement.open);
   check(
     "Hero points, comparison and printing guide are closed by default",
@@ -313,6 +316,13 @@ await page.addScriptTag({ path: require.resolve("jsqr/dist/jsQR.js") });
   await heroSummary.focus();
   await p2.keyboard.press("Enter");
   check("Hero points collapse again", !(await heroPoint.isVisible()));
+  check("UTM section and FAQ block are closed by default", !(await isOpen(utmSummary)) && !(await isOpen(faqSummary)));
+  await faqSummary.click();
+  check("FAQ block opens to show its questions, each still closed", (await isOpen(faqSummary)) && (await firstQ.isVisible()) && !(await firstQ.evaluate((d) => d.open)));
+  await firstQ.locator(":scope > summary").click();
+  check("A FAQ question opens independently", await firstQ.evaluate((d) => d.open));
+  await utmSummary.click();
+  check("UTM section opens", await isOpen(utmSummary));
   await p2.close();
 }
 
@@ -328,15 +338,13 @@ for (const [w, h] of [[320, 720], [375, 812], [390, 844], [430, 932], [1280, 900
       sw: document.documentElement.scrollWidth,
       cw: document.documentElement.clientWidth,
       table: !!document.querySelector("#compare-heading")?.closest("section")?.querySelector("table")?.offsetParent,
-      cards: !!document.querySelector('[data-testid="compare-card-static"]')?.offsetParent,
       pre: (() => {
         const pre = document.querySelector("pre");
         return pre ? pre.scrollWidth <= pre.clientWidth + 1 : false;
       })(),
     }));
-    const mobile = w < 640;
     check(`${loc} @${w}px: no horizontal page overflow`, m.sw <= m.cw, `${m.sw} > ${m.cw}`);
-    check(`${loc} @${w}px: ${mobile ? "cards shown, table hidden" : "table shown, cards hidden"}`, mobile ? m.cards && !m.table : m.table && !m.cards);
+    check(`${loc} @${w}px: comparison table shown`, m.table);
     check(`${loc} @${w}px: UTM example fits without scrolling`, m.pre);
     if (loc === "/" || loc === "/vi") await p3.screenshot({ path: path.join(OUT, `layout-${loc === "/" ? "en" : "vi"}-${w}.png`), fullPage: true });
     await p3.close();
@@ -356,6 +364,28 @@ if (process.env.NEXT_PUBLIC_PAYPAL_ME_HANDLE !== "off" && process.env.NEXT_PUBLI
   await popup.close();
   check("Conditional thank-you after opening PayPal", ((await status.textContent()) ?? "").startsWith("If you donated"), await status.textContent());
   await p4.close();
+}
+
+// ---------- 11. Info ("i") controls: click/tap and keyboard, never hover-only ----------
+{
+  const p5 = await context.newPage();
+  await p5.goto(BASE + "/", { waitUntil: "networkidle" });
+  const svgInfo = p5.getByRole("button", { name: "More information: Download SVG" });
+  const panelId = await svgInfo.getAttribute("aria-controls");
+  const panel = p5.locator(`[id="${panelId}"]`);
+  check("SVG details are hidden behind an info button", (await svgInfo.getAttribute("aria-expanded")) === "false" && !(await panel.isVisible()));
+  await svgInfo.click();
+  check("Info button opens its panel on click", (await svgInfo.getAttribute("aria-expanded")) === "true" && (await panel.textContent())?.includes("SVG is vector"));
+  await svgInfo.press("Escape");
+  check("Escape closes the info panel", !(await panel.isVisible()));
+  const logoInfo = p5.getByRole("button", { name: "More information: Logo" });
+  await logoInfo.focus();
+  await p5.keyboard.press("Enter");
+  check("Info button works with the keyboard", (await logoInfo.getAttribute("aria-expanded")) === "true");
+  check("Logo formats and size limit stay visible", await p5.getByText("PNG, JPG, WebP, GIF or SVG, up to 5 MB").isVisible());
+  check("Scan-test reminder stays visible", await p5.getByText("Always test-scan with more than one phone before printing.").isVisible());
+  check("History shared-device warning stays visible", await p5.getByText("Anyone using this browser or device profile can see saved items.").isVisible());
+  await p5.close();
 }
 
 check("No console errors and no content in network requests", consoleErrors.length === 0, consoleErrors.join(" | "));

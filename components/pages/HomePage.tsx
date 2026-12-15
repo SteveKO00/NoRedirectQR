@@ -28,9 +28,19 @@ function Chevron({ className = "" }: { className?: string }) {
  * The content stays in the server-rendered HTML; the heading lives inside <summary>, so the
  * toggle is keyboard accessible and screen readers announce its expanded/collapsed state.
  */
-function CollapsibleSection({ id, heading, children }: { id: string; heading: string; children: ReactNode }) {
+function CollapsibleSection({
+  id,
+  heading,
+  children,
+  sectionId,
+}: {
+  id: string;
+  heading: string;
+  children: ReactNode;
+  sectionId?: string;
+}) {
   return (
-    <section aria-labelledby={id}>
+    <section id={sectionId} aria-labelledby={id} className={sectionId ? "scroll-mt-20" : undefined}>
       <details className="group">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl py-1 [&::-webkit-details-marker]:hidden">
           <h2 id={id} className="text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -152,53 +162,63 @@ export async function HomePage({ locale }: { locale: Locale }) {
       <AdSlot client={adsense.client} slot={adsense.slotTool} label={dict.ads.label} />
 
       {/* ---------- Guide ---------- */}
-      <div id="guide" className="mx-auto mt-20 max-w-4xl scroll-mt-20 space-y-10 px-4 sm:px-6">
+      <div id="guide" className="mx-auto mt-20 max-w-4xl scroll-mt-20 space-y-6 px-4 sm:px-6">
         <CollapsibleSection id="compare-heading" heading={c.comparison.heading}>
           <p className="mt-3 text-muted">{c.comparison.intro}</p>
-          {/* Desktop/tablet: table. Hidden with display:none on small screens, which also hides it from assistive tech. */}
-          <div className="card mt-6 hidden overflow-x-auto sm:block">
-            <table className="w-full text-start text-sm">
+          {/* One table on every screen size; on narrow screens the card scrolls horizontally. */}
+          <div className="card mt-6 overflow-x-auto" tabIndex={0} role="region" aria-labelledby="compare-heading">
+            <table className="w-full min-w-[560px] text-start text-sm">
               <thead>
                 <tr className="border-b border-line bg-soft">
                   {c.comparison.headers.map((hd, i) => (
-                    <th key={i} scope="col" className="px-4 py-3 text-start font-semibold">
-                      {hd}
+                    <th
+                      key={i}
+                      scope="col"
+                      className={
+                        i === 1
+                          ? "border-x-2 border-t-2 border-accent bg-accent-soft px-4 py-3 text-start font-semibold text-accent"
+                          : "px-4 py-3 text-start font-semibold"
+                      }
+                    >
+                      {i === 1 ? (
+                        <span className="inline-flex items-center gap-1.5">
+                          <svg
+                            aria-hidden="true"
+                            viewBox="0 0 20 20"
+                            className="h-4 w-4 shrink-0"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.4"
+                          >
+                            <path d="m4.5 10.5 3.5 3.5 7.5-8" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                          {hd}
+                        </span>
+                      ) : (
+                        hd
+                      )}
                     </th>
                   ))}
                 </tr>
               </thead>
               <tbody>
-                {c.comparison.rows.map((row) => (
+                {c.comparison.rows.map((row, r) => (
                   <tr key={row[0]} className="border-b border-line last:border-0">
                     <th scope="row" className="px-4 py-3 text-start align-top font-medium">
                       {row[0]}
                     </th>
-                    <td className="px-4 py-3 align-top">{row[1]}</td>
+                    <td
+                      className={`border-x-2 border-accent bg-accent-soft px-4 py-3 align-top font-medium ${
+                        r === c.comparison.rows.length - 1 ? "border-b-2" : ""
+                      }`}
+                    >
+                      {row[1]}
+                    </td>
                     <td className="px-4 py-3 align-top text-muted">{row[2]}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-          </div>
-          {/* Mobile: the same data as stacked cards, one per QR type. */}
-          <div className="mt-6 grid gap-4 sm:hidden">
-            {[1, 2].map((col) => (
-              <div
-                key={col}
-                className={col === 1 ? "card border-accent/50 p-4" : "card p-4"}
-                data-testid={col === 1 ? "compare-card-static" : "compare-card-dynamic"}
-              >
-                <h3 className={col === 1 ? "font-semibold text-accent" : "font-semibold"}>{c.comparison.headers[col]}</h3>
-                <dl className="mt-3 divide-y divide-line text-sm">
-                  {c.comparison.rows.map((row) => (
-                    <div key={row[0]} className="py-2.5">
-                      <dt className="font-medium">{row[0]}</dt>
-                      <dd className={col === 1 ? "mt-1" : "mt-1 text-muted"}>{row[col]}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            ))}
           </div>
           <p className="mt-6">{c.comparison.conclusion}</p>
         </CollapsibleSection>
@@ -225,11 +245,8 @@ export async function HomePage({ locale }: { locale: Locale }) {
 
       <AdSlot client={adsense.client} slot={adsense.slotContent} label={dict.ads.label} />
 
-      <div className="mx-auto mt-20 max-w-4xl space-y-20 px-4 sm:px-6">
-        <section aria-labelledby="utm-heading">
-          <h2 id="utm-heading" className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            {c.utm.heading}
-          </h2>
+      <div className="mx-auto mt-6 max-w-4xl space-y-6 px-4 sm:px-6">
+        <CollapsibleSection id="utm-heading" heading={c.utm.heading}>
           <div className="prose-block mt-4">
             {c.utm.paragraphs.map((p) => (
               <p key={p}>{breakAtSeparators(p)}</p>
@@ -245,18 +262,16 @@ export async function HomePage({ locale }: { locale: Locale }) {
               <code>{breakAtSeparators("https://example.com/menu?utm_source=flyer&utm_medium=qr&utm_campaign=spring_sale")}</code>
             </pre>
           </figure>
-        </section>
+        </CollapsibleSection>
 
-        <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-20">
-          <h2 id="faq-heading" className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            {c.faq.heading}
-          </h2>
+        {/* The FAQ block opens to show its questions; each question then opens on its own (owner's request). */}
+        <CollapsibleSection id="faq-heading" heading={c.faq.heading} sectionId="faq">
           <div className="mt-6 space-y-3">
             {c.faq.items.map((f) => (
-              <details key={f.q} className="card group p-0">
+              <details key={f.q} className="card group/faq p-0">
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-4 rounded-2xl px-5 py-4 font-medium [&::-webkit-details-marker]:hidden">
                   <h3 className="text-base">{f.q}</h3>
-                  <span aria-hidden="true" className="mt-0.5 text-accent transition-transform group-open:rotate-45">
+                  <span aria-hidden="true" className="mt-0.5 text-accent transition-transform group-open/faq:rotate-45">
                     +
                   </span>
                 </summary>
@@ -264,16 +279,18 @@ export async function HomePage({ locale }: { locale: Locale }) {
               </details>
             ))}
           </div>
-        </section>
+        </CollapsibleSection>
 
-        {donations.mode !== "off" && (
-          <DonationSection
-            t={dict.donate}
-            mode={donations.mode}
-            clientId={donations.paypalClientId}
-            paypalMeHandle={donations.paypalMeHandle}
-          />
-        )}
+        <div className="pt-10">
+          {donations.mode !== "off" && (
+            <DonationSection
+              t={dict.donate}
+              mode={donations.mode}
+              clientId={donations.paypalClientId}
+              paypalMeHandle={donations.paypalMeHandle}
+            />
+          )}
+        </div>
       </div>
     </>
   );

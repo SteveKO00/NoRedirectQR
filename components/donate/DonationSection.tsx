@@ -98,6 +98,21 @@ async function readStatus(res: Response): Promise<Phase> {
   return (data?.status && PHASE_FROM_SERVER[data.status]) || "unknown";
 }
 
+/** Colors the brand name like the logo: "NoRedirect" in the text color (white in dark mode), "QR" in the accent. */
+function withBrand(text: string) {
+  const parts = text.split("NoRedirectQR");
+  return parts.map((part, i) => (
+    <span key={i}>
+      {part}
+      {i < parts.length - 1 ? (
+        <span dir="ltr">
+          <span className="text-fg">NoRedirect</span>QR
+        </span>
+      ) : null}
+    </span>
+  ));
+}
+
 export function DonationSection({
   t,
   mode,
@@ -236,7 +251,7 @@ export function DonationSection({
     <section id="support" aria-labelledby={`${id}-h`} className="scroll-mt-20">
       <div className="card neon-card p-5 sm:p-6">
         <h2 id={`${id}-h`} className="neon-title text-2xl font-bold tracking-tight sm:text-3xl">
-          {t.heading}
+          {withBrand(t.heading)}
         </h2>
         <p className="mt-2 text-muted">{t.text}</p>
 

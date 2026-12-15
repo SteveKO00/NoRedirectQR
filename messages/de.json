@@ -55,7 +55,7 @@
     "url": {
       "label": "Website-URL",
       "placeholder": "https://example.com/seite",
-      "help": "Wird genau so codiert, wie Sie es eingeben. Fehlt das Schema, wird https:// ergänzt und ein Hinweis angezeigt.",
+      "help": "Wird genau so kodiert, wie eingegeben. Fehlt https://, wird es ergänzt.",
       "utmToggle": "UTM-Kampagnenparameter hinzufügen",
       "utmHelp": "Mit UTM-Tags können Analysetools auf Ihrer eigenen Website Besuche diesem QR-Code zuordnen. Scans zählen sie selbst nicht.",
       "source": "utm_source",
@@ -79,7 +79,8 @@
       "hidden": "Verstecktes Netzwerk",
       "show": "Anzeigen",
       "hide": "Verbergen",
-      "help": "Sonderzeichen wie ; , : \\ und \" werden automatisch maskiert. Das Passwort steht im QR-Code selbst – wer den Code sieht, kann es auslesen."
+      "help": "Das Passwort steht im QR-Code selbst – wer den Code sehen kann, kann es lesen.",
+      "escapeInfo": "Sonderzeichen wie ; , : \\ und \" werden automatisch maskiert."
     },
     "text": {
       "label": "Text",
@@ -142,7 +143,8 @@
       "logo": "Logo",
       "logoUpload": "Logo hochladen",
       "logoRemove": "Logo entfernen",
-      "logoHelp": "PNG, JPG, WebP, GIF oder SVG, bis 5 MB. Das Logo wird in Ihrem Browser verarbeitet und nie hochgeladen. Es wird mit freiem Rand in der Mitte platziert und verdeckt nie die drei Eckmarkierungen.",
+      "logoHelp": "PNG, JPG, WebP, GIF oder SVG, bis 5 MB. Wird im Browser verarbeitet, nie hochgeladen.",
+      "logoInfo": "Das Logo wird mit freiem Rand mittig platziert und verdeckt nie die drei Eckmarkierungen.",
       "logoSize": "Logogröße",
       "logoSizes": {
         "small": "Klein",
@@ -156,7 +158,7 @@
       "alt": "Vorschau des QR-Codes",
       "contentHeading": "Genauer Inhalt dieses QR-Codes",
       "bytes": "{bytes} von {max} Bytes belegt",
-      "scanReminder": "Testen Sie den Code vor dem Druck immer mit mehr als einem Smartphone, besonders bei großen Auflagen.",
+      "scanReminder": "Vor dem Drucken immer mit mehreren Smartphones testen.",
       "rendering": "Wird aktualisiert…"
     },
     "export": {
@@ -205,12 +207,14 @@
       "logoType": "Dateityp nicht unterstützt. Verwenden Sie PNG, JPG, WebP, GIF oder SVG.",
       "logoTooLarge": "Die Logodatei ist größer als 5 MB.",
       "logoLoad": "Das Logo konnte nicht gelesen werden. Versuchen Sie ein anderes Bild."
-    }
+    },
+    "moreInfo": "Weitere Informationen"
   },
   "history": {
     "heading": "Verlauf auf diesem Gerät",
     "enable": "Meine letzten 10 QR-Codes in diesem Browser speichern",
     "description": "Standardmäßig aus. Wenn aktiviert, wird ein QR-Code gespeichert, sobald Sie ihn herunterladen oder kopieren. Die Daten bleiben im lokalen Speicher dieses Browsers und werden nie an uns gesendet. Beim Ausschalten des Verlaufs werden die gespeicherten Einträge gelöscht.",
+    "descriptionShort": "Standardmäßig aus. Nur in diesem Browser gespeichert, nie an uns gesendet.",
     "sharedWarning": "Jede Person, die diesen Browser oder dieses Geräteprofil nutzt, kann gespeicherte Einträge sehen.",
     "saveSecrets": "Auch WLAN-Passwörter speichern",
     "saveSecretsHelp": "Standardmäßig aus. WLAN-Passwörter werden unverschlüsselt im lokalen Speicher abgelegt. Aktivieren Sie dies nur auf einem privaten Gerät.",
@@ -337,7 +341,7 @@
       "exampleLabel": "Beispiel"
     },
     "faq": {
-      "heading": "Häufige Fragen",
+      "heading": "Häufige Fragen?",
       "items": [
         {
           "q": "Was ist ein statischer QR-Code? Läuft er ab?",

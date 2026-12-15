@@ -55,7 +55,7 @@
     "url": {
       "label": "Website URL",
       "placeholder": "https://example.com/page",
-      "help": "Encoded exactly as entered. If you leave out the scheme, https:// is added and you'll see a notice.",
+      "help": "Encoded exactly as entered. https:// is added if missing.",
       "utmToggle": "Add UTM campaign parameters",
       "utmHelp": "UTM tags let analytics tools on your own website attribute visits to this QR code. They do not count scans by themselves.",
       "source": "utm_source",
@@ -79,7 +79,8 @@
       "hidden": "Hidden network",
       "show": "Show",
       "hide": "Hide",
-      "help": "Special characters such as ; , : \\ and \" are escaped automatically. The password is written into the QR code itself, so anyone who can see the code can read it."
+      "help": "The password is written into the QR code itself, so anyone who can see the code can read it.",
+      "escapeInfo": "Special characters such as ; , : \\ and \" are escaped automatically."
     },
     "text": {
       "label": "Text",
@@ -142,7 +143,8 @@
       "logo": "Logo",
       "logoUpload": "Upload logo",
       "logoRemove": "Remove logo",
-      "logoHelp": "PNG, JPG, WebP, GIF or SVG, up to 5 MB. The logo is processed in your browser and never uploaded. It is placed in the center with a clear margin and never covers the three corner eyes.",
+      "logoHelp": "PNG, JPG, WebP, GIF or SVG, up to 5 MB. Processed in your browser, never uploaded.",
+      "logoInfo": "The logo is placed in the center with a clear margin and never covers the three corner eyes.",
       "logoSize": "Logo size",
       "logoSizes": {
         "small": "Small",
@@ -156,7 +158,7 @@
       "alt": "QR code preview",
       "contentHeading": "Exact content inside this QR code",
       "bytes": "{bytes} of {max} bytes used",
-      "scanReminder": "Always test-scan with more than one phone before printing, especially in large quantities.",
+      "scanReminder": "Always test-scan with more than one phone before printing.",
       "rendering": "Updating…"
     },
     "export": {
@@ -205,12 +207,14 @@
       "logoType": "Unsupported file type. Use PNG, JPG, WebP, GIF or SVG.",
       "logoTooLarge": "The logo file is larger than 5 MB.",
       "logoLoad": "The logo could not be read. Try another image."
-    }
+    },
+    "moreInfo": "More information"
   },
   "history": {
     "heading": "History on this device",
     "enable": "Save my last 10 QR codes in this browser",
     "description": "Off by default. When enabled, a QR code is saved when you download or copy it. Data stays in this browser's local storage and is never sent to us. Turning history off deletes the saved items.",
+    "descriptionShort": "Off by default. Saved only in this browser, never sent to us.",
     "sharedWarning": "Anyone using this browser or device profile can see saved items.",
     "saveSecrets": "Also save Wi-Fi passwords",
     "saveSecretsHelp": "Off by default. Wi-Fi passwords are stored unencrypted in local storage. Only enable this on a private device.",
@@ -337,7 +341,7 @@
       "exampleLabel": "Example"
     },
     "faq": {
-      "heading": "Frequently asked questions",
+      "heading": "Frequently asked questions?",
       "items": [
         {
           "q": "What is a static QR code? Does it expire?",
