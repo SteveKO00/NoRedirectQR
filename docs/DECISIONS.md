@@ -1,0 +1,49 @@
+# Decisions
+
+Short records of non-obvious choices. Newest first.
+
+## 2026-12-15 — Donation verification by merchant ID, not by username
+The owner's PayPal reference is `@mrkopaypal`, but a username/PayPal.Me handle does not identify the REST API
+recipient reliably. Orders set `payee.merchant_id` and the server checks the captured order's payee against
+`PAYPAL_MERCHANT_ID`, set by the owner from their PayPal business settings.
+
+## 2026-12-15 — Server re-fetches the order instead of trusting callbacks or webhook bodies
+Browser callbacks can be forged and webhook payloads differ by event type. After a verified webhook or a capture
+call, the server always calls `GET /v2/checkout/orders/{id}` and compares it with what it stored at creation.
+
+## 2026-12-15 — Postgres (Neon HTTP driver) for idempotency
+Vercel Functions have no durable memory or filesystem. A Postgres row per capture with an atomic claim
+(`UPDATE … RETURNING`) gives exactly one sender. Neon was chosen because its Free plan needs no card and the HTTP
+driver works in serverless functions; `@neondatabase/serverless` is the only new runtime dependency. Any Postgres
+URL works. PGlite (dev dependency) runs the same SQL in tests.
+
+## 2026-12-15 — Telegram delivery is at-least-once
+Exactly-once is impossible if Telegram's response is lost. We accept a rare duplicate over a missed notification
+and cap retries at 8 attempts.
+
+## 2026-12-15 — Donation UI modes and off by default
+Checkout mode needs public build-time flags; the API also requires full server config, so a half-configured
+deployment fails closed (503, error message, never "thank you"). A PayPal.Me link mode exists for owners who do not
+want a database; it never shows a thank-you message because nothing is verified.
+
+## 2026-12-15 — Native `<details>` for collapsible content
+Content stays in the server-rendered HTML (SEO, no-JS), and keyboard/screen-reader behavior is native. Each section
+is independent (no shared accordion). The FAQ keeps one `<details>` per question and is not wrapped in an outer
+disclosure, to avoid nested accordions.
+
+## 2026-12-15 — Responsive comparison via two layouts from one data source
+A 3-column table is unreadable at 320 px. Cards render from the same `content.comparison` data; the inactive
+layout is `display:none`, which also hides it from assistive technology.
+
+## 2026-12-15 — UTM text breaks only at separators
+`<wbr>` after `?` and before `&` instead of `break-all`, so `utm_campaign=spring_sale` is never split mid-word.
+The example is a `<pre>` with horizontal scrolling as a fallback.
+
+## 2026-12-15 — Contact email default in code
+`noredirectqr@gmail.com` was provided by the owner for public use, so it is the default in `lib/site.ts`;
+`NEXT_PUBLIC_CONTACT_EMAIL` still overrides it.
+
+## Earlier (initial build)
+- English at `/`, other locales under `/{code}`; `/en/*` redirects. No automatic language redirects.
+- QR library is given a UTF-8 byte string in byte mode to fix non-Latin encoding.
+- AdSense code paths render nothing until IDs are configured; IDs are never invented.

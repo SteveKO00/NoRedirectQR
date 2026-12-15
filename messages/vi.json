@@ -165,7 +165,8 @@
       "png": "Tải PNG",
       "svg": "Tải SVG",
       "copy": "Sao chép ảnh",
-      "svgNote": "SVG là định dạng vector, phù hợp để in. Khi có logo, logo được nhúng trong SVG dưới dạng ảnh PNG; một số phần mềm chỉnh sửa cũ hoặc máy cắt có thể không hiển thị ảnh nhúng."
+      "svgNote": "SVG là định dạng vector, phù hợp để in. Khi có logo, logo được nhúng trong SVG dưới dạng ảnh PNG; một số phần mềm chỉnh sửa cũ hoặc máy cắt có thể không hiển thị ảnh nhúng.",
+      "quickPng": "Tải PNG ({size} px)"
     },
     "status": {
       "downloaded": "Đã tải {file}.",
@@ -228,31 +229,101 @@
   "ads": {
     "label": "Quảng cáo"
   },
+  "donate": {
+    "heading": "Ủng hộ NoRedirectQR",
+    "text": "Sự ủng hộ của bạn giúp NoRedirectQR tiếp tục miễn phí và hoạt động. Việc ủng hộ hoàn toàn tự nguyện: mọi tính năng vẫn miễn phí, dù bạn có ủng hộ hay không.",
+    "amountLabel": "Số tiền (USD)",
+    "customLabel": "Số tiền khác",
+    "start": "Ủng hộ qua PayPal",
+    "loading": "Đang tải PayPal…",
+    "processing": "Đang xác nhận thanh toán với PayPal…",
+    "completed": "Cảm ơn bạn đã ủng hộ NoRedirectQR.",
+    "pending": "PayPal báo khoản thanh toán này đang chờ xử lý nên chưa được xác nhận. Bạn không cần làm gì thêm trên trang này.",
+    "failed": "Thanh toán chưa hoàn tất nên không có khoản ủng hộ nào được ghi nhận.",
+    "cancelled": "Đã hủy thanh toán. Không có khoản ủng hộ nào được thực hiện.",
+    "unverified": "Chúng tôi không thể xác nhận khoản thanh toán này. Nếu bạn đã bị trừ tiền, vui lòng liên hệ với chúng tôi kèm mã giao dịch PayPal.",
+    "unknown": "Chưa có trạng thái thanh toán. Vui lòng kiểm tra tài khoản PayPal của bạn; trang này chưa xác nhận khoản ủng hộ nào.",
+    "error": "Không tải được PayPal hoặc yêu cầu bị lỗi. Vui lòng thử lại sau.",
+    "invalidAmount": "Nhập số tiền từ {min} đến {max} USD.",
+    "linkButton": "Ủng hộ qua PayPal",
+    "linkNote": "Mở PayPal trong tab mới. Trang này không nhận được xác nhận cho các khoản thanh toán này, nên sẽ không hiện lời cảm ơn tại đây.",
+    "processorNote": "Thanh toán do PayPal xử lý. Mã của PayPal chỉ được tải sau khi bạn bấm nút ủng hộ."
+  },
   "content": {
     "comparison": {
       "heading": "Mã QR tĩnh và mã QR động",
       "intro": "Cả hai loại đều hữu ích. Khác biệt nằm ở nơi lưu thông tin và việc bạn phụ thuộc vào ai sau khi in.",
-      "headers": ["", "Mã QR tĩnh (công cụ này)", "Mã QR động"],
+      "headers": [
+        "",
+        "Mã QR tĩnh (công cụ này)",
+        "Mã QR động"
+      ],
       "rows": [
-        ["Dữ liệu nằm ở đâu", "Ngay bên trong mã", "Trên máy chủ của nhà cung cấp; mã chứa một link rút gọn để chuyển tiếp người quét"],
-        ["Sửa sau khi in", "Không thể — bạn phải in lại", "Thường làm được từ trang quản lý"],
-        ["Phụ thuộc bên thứ ba", "Không phụ thuộc công cụ tạo mã sau khi tải xuống", "Hoạt động khi dịch vụ của nhà cung cấp và tài khoản của bạn còn hoạt động"],
-        ["Thống kê lượt quét", "Không có sẵn; dùng thẻ UTM với công cụ phân tích của bạn", "Thường có sẵn"],
-        ["Chi phí", "Miễn phí tại đây", "Tùy nơi: có nơi có gói miễn phí, có nơi thu phí"],
-        ["Quyền riêng tư", "Người quét đi thẳng đến nội dung của bạn", "Mỗi lượt quét đi qua máy chủ chuyển hướng của nhà cung cấp"],
-        ["Độ phức tạp của mã", "Càng nhiều dữ liệu, mã càng dày", "Link rút gọn giúp mã đơn giản"]
+        [
+          "Dữ liệu nằm ở đâu",
+          "Ngay bên trong mã",
+          "Trên máy chủ của nhà cung cấp; mã chứa một link rút gọn để chuyển tiếp người quét"
+        ],
+        [
+          "Sửa sau khi in",
+          "Không thể — bạn phải in lại",
+          "Thường làm được từ trang quản lý"
+        ],
+        [
+          "Phụ thuộc bên thứ ba",
+          "Không phụ thuộc công cụ tạo mã sau khi tải xuống",
+          "Hoạt động khi dịch vụ của nhà cung cấp và tài khoản của bạn còn hoạt động"
+        ],
+        [
+          "Thống kê lượt quét",
+          "Không có sẵn; dùng thẻ UTM với công cụ phân tích của bạn",
+          "Thường có sẵn"
+        ],
+        [
+          "Chi phí",
+          "Miễn phí tại đây",
+          "Tùy nơi: có nơi có gói miễn phí, có nơi thu phí"
+        ],
+        [
+          "Quyền riêng tư",
+          "Người quét đi thẳng đến nội dung của bạn",
+          "Mỗi lượt quét đi qua máy chủ chuyển hướng của nhà cung cấp"
+        ],
+        [
+          "Độ phức tạp của mã",
+          "Càng nhiều dữ liệu, mã càng dày",
+          "Link rút gọn giúp mã đơn giản"
+        ]
       ],
       "conclusion": "Hãy chọn mã động nếu bạn cần đổi đích đến hoặc muốn có sẵn thống kê lượt quét và tin tưởng nhà cung cấp. Hãy chọn mã tĩnh khi bạn muốn mã hoạt động mà không phụ thuộc dịch vụ QR nào. Mẹo: nếu cần linh hoạt với mã tĩnh, hãy mã hóa một URL trên tên miền bạn kiểm soát — khi đó bạn có thể tự thay đổi trang đó dẫn đến đâu."
     },
     "testing": {
       "heading": "Cách tạo và kiểm tra mã QR trước khi in",
       "steps": [
-        { "title": "Kiểm tra nội dung chính xác", "text": "Bên dưới phần xem trước, hãy đọc nội dung thực sự được mã hóa. Xác nhận liên kết, tên Wi-Fi và mật khẩu đều đúng." },
-        { "title": "Quét bằng nhiều thiết bị", "text": "Thử với ít nhất hai điện thoại, ví dụ camera iPhone và camera Android hoặc Google Lens. Mở liên kết và đảm bảo trang đích tải tốt trên di động." },
-        { "title": "Giữ độ tương phản và vùng trống", "text": "Mã tối trên nền sáng là dễ quét nhất. Giữ viền trắng quanh mã và tránh đặt mã trên hình ảnh rối mắt." },
-        { "title": "Chọn đúng loại tệp", "text": "Dùng SVG cho in ấn chuyên nghiệp và khổ lớn, hoặc PNG 2048 px cho tài liệu và slide." },
-        { "title": "Chọn kích thước theo khoảng cách quét", "text": "Theo quy tắc ước lượng, mã nên rộng ít nhất 2 cm và bằng khoảng một phần mười khoảng cách quét. Nội dung dài cần in lớn hơn." },
-        { "title": "In thử trước", "text": "In một bản mẫu trên chất liệu thật, kiểm tra độ bóng gây lóa và quét trong điều kiện ánh sáng thực tế trước khi in số lượng lớn." }
+        {
+          "title": "Kiểm tra nội dung chính xác",
+          "text": "Bên dưới phần xem trước, hãy đọc nội dung thực sự được mã hóa. Xác nhận liên kết, tên Wi-Fi và mật khẩu đều đúng."
+        },
+        {
+          "title": "Quét bằng nhiều thiết bị",
+          "text": "Thử với ít nhất hai điện thoại, ví dụ camera iPhone và camera Android hoặc Google Lens. Mở liên kết và đảm bảo trang đích tải tốt trên di động."
+        },
+        {
+          "title": "Giữ độ tương phản và vùng trống",
+          "text": "Mã tối trên nền sáng là dễ quét nhất. Giữ viền trắng quanh mã và tránh đặt mã trên hình ảnh rối mắt."
+        },
+        {
+          "title": "Chọn đúng loại tệp",
+          "text": "Dùng SVG cho in ấn chuyên nghiệp và khổ lớn, hoặc PNG 2048 px cho tài liệu và slide."
+        },
+        {
+          "title": "Chọn kích thước theo khoảng cách quét",
+          "text": "Theo quy tắc ước lượng, mã nên rộng ít nhất 2 cm và bằng khoảng một phần mười khoảng cách quét. Nội dung dài cần in lớn hơn."
+        },
+        {
+          "title": "In thử trước",
+          "text": "In một bản mẫu trên chất liệu thật, kiểm tra độ bóng gây lóa và quét trong điều kiện ánh sáng thực tế trước khi in số lượng lớn."
+        }
       ]
     },
     "utm": {
@@ -267,14 +338,38 @@
     "faq": {
       "heading": "Câu hỏi thường gặp",
       "items": [
-        { "q": "Mã QR tĩnh là gì? Mã có hết hạn không?", "a": "Mã QR tĩnh lưu trực tiếp nội dung của bạn trong hoa văn của mã. NoRedirectQR không áp đặt ngày hết hạn và không thể vô hiệu hóa mã. Tuy nhiên, nếu mã chứa liên kết, website đích vẫn có thể bị chủ sở hữu thay đổi, chuyển hướng hoặc gỡ bỏ." },
-        { "q": "NoRedirectQR có lưu nội dung QR hoặc mật khẩu Wi-Fi của tôi không?", "a": "Không. Mã được tạo trên trình duyệt của bạn; nội dung và logo không được gửi tới máy chủ, công cụ phân tích hay hệ thống theo dõi lỗi của chúng tôi. Lịch sử mặc định tắt; nếu bạn bật, các mục chỉ được lưu trong trình duyệt, và mật khẩu Wi-Fi chỉ được lưu khi bạn bật thêm một tùy chọn riêng." },
-        { "q": "Mã QR tĩnh và mã QR động khác nhau thế nào?", "a": "Mã tĩnh chứa chính dữ liệu và không sửa được sau khi in. Mã động chứa một link rút gọn tới máy chủ của nhà cung cấp, nên có thể đổi đích đến và đếm lượt quét, nhưng phụ thuộc vào việc nhà cung cấp còn hoạt động." },
-        { "q": "Vì sao mã QR có logo hoặc màu tùy chỉnh có thể khó quét?", "a": "Ứng dụng quét cần độ tương phản rõ giữa các ô tối và nền sáng. Logo che mất một phần hoa văn, còn màu nhạt, màu đảo ngược hoặc kiểu chấm trang trí làm giảm độ tương phản. Mức sửa lỗi H có ích nhưng không phải là bảo đảm, vì vậy hãy luôn quét thử." },
-        { "q": "Tôi nên kiểm tra và in mã QR thế nào?", "a": "Quét bằng nhiều điện thoại, mở kết quả, dùng màu tối trên nền sáng, giữ viền trắng, xuất SVG hoặc PNG kích thước lớn và quét thử bản in mẫu trước khi in nhiều." },
-        { "q": "Tham số UTM dùng để làm gì? Các bạn có theo dõi lượt quét không?", "a": "Thẻ UTM giúp công cụ phân tích trên website của bạn ghi nhận lượt truy cập theo chiến dịch. NoRedirectQR không theo dõi hay đếm lượt quét." },
-        { "q": "Tôi có thể sửa mã QR tĩnh sau khi in không?", "a": "Không. Nội dung đã cố định trong hoa văn được in. Nếu bạn mã hóa một URL trên tên miền của mình, bạn có thể thay đổi nội dung trang đó hoặc nơi nó dẫn đến." },
-        { "q": "Có miễn phí không? Tôi có thể dùng mã cho mục đích thương mại không?", "a": "Có. Tạo và tải mã hoàn toàn miễn phí, không cần tài khoản, không watermark. Bạn có thể dùng mã cho mục đích cá nhân hoặc thương mại và tự chịu trách nhiệm về nội dung đã mã hóa." }
+        {
+          "q": "Mã QR tĩnh là gì? Mã có hết hạn không?",
+          "a": "Mã QR tĩnh lưu trực tiếp nội dung của bạn trong hoa văn của mã. NoRedirectQR không áp đặt ngày hết hạn và không thể vô hiệu hóa mã. Tuy nhiên, nếu mã chứa liên kết, website đích vẫn có thể bị chủ sở hữu thay đổi, chuyển hướng hoặc gỡ bỏ."
+        },
+        {
+          "q": "NoRedirectQR có lưu nội dung QR hoặc mật khẩu Wi-Fi của tôi không?",
+          "a": "Không. Mã được tạo trên trình duyệt của bạn; nội dung và logo không được gửi tới máy chủ, công cụ phân tích hay hệ thống theo dõi lỗi của chúng tôi. Lịch sử mặc định tắt; nếu bạn bật, các mục chỉ được lưu trong trình duyệt, và mật khẩu Wi-Fi chỉ được lưu khi bạn bật thêm một tùy chọn riêng."
+        },
+        {
+          "q": "Mã QR tĩnh và mã QR động khác nhau thế nào?",
+          "a": "Mã tĩnh chứa chính dữ liệu và không sửa được sau khi in. Mã động chứa một link rút gọn tới máy chủ của nhà cung cấp, nên có thể đổi đích đến và đếm lượt quét, nhưng phụ thuộc vào việc nhà cung cấp còn hoạt động."
+        },
+        {
+          "q": "Vì sao mã QR có logo hoặc màu tùy chỉnh có thể khó quét?",
+          "a": "Ứng dụng quét cần độ tương phản rõ giữa các ô tối và nền sáng. Logo che mất một phần hoa văn, còn màu nhạt, màu đảo ngược hoặc kiểu chấm trang trí làm giảm độ tương phản. Mức sửa lỗi H có ích nhưng không phải là bảo đảm, vì vậy hãy luôn quét thử."
+        },
+        {
+          "q": "Tôi nên kiểm tra và in mã QR thế nào?",
+          "a": "Quét bằng nhiều điện thoại, mở kết quả, dùng màu tối trên nền sáng, giữ viền trắng, xuất SVG hoặc PNG kích thước lớn và quét thử bản in mẫu trước khi in nhiều."
+        },
+        {
+          "q": "Tham số UTM dùng để làm gì? Các bạn có theo dõi lượt quét không?",
+          "a": "Thẻ UTM giúp công cụ phân tích trên website của bạn ghi nhận lượt truy cập theo chiến dịch. NoRedirectQR không theo dõi hay đếm lượt quét."
+        },
+        {
+          "q": "Tôi có thể sửa mã QR tĩnh sau khi in không?",
+          "a": "Không. Nội dung đã cố định trong hoa văn được in. Nếu bạn mã hóa một URL trên tên miền của mình, bạn có thể thay đổi nội dung trang đó hoặc nơi nó dẫn đến."
+        },
+        {
+          "q": "Có miễn phí không? Tôi có thể dùng mã cho mục đích thương mại không?",
+          "a": "Có. Tạo và tải mã hoàn toàn miễn phí, không cần tài khoản, không watermark. Bạn có thể dùng mã cho mục đích cá nhân hoặc thương mại và tự chịu trách nhiệm về nội dung đã mã hóa."
+        }
       ]
     }
   },
@@ -282,11 +377,37 @@
     "heading": "Giới thiệu NoRedirectQR",
     "intro": "NoRedirectQR là công cụ miễn phí để tạo mã QR tĩnh chứa trực tiếp nội dung của bạn, không đi qua dịch vụ chuyển hướng nào.",
     "sections": [
-      { "title": "Công cụ làm được gì", "paragraphs": ["Bạn có thể tạo mã QR cho liên kết website (kèm thẻ UTM tùy chọn), truy cập Wi-Fi, văn bản, thư email nháp và danh thiếp vCard. Bạn có thể chọn màu, kiểu chấm và kiểu mắt, thêm logo, tải tệp PNG (512, 1024 hoặc 2048 px) hoặc SVG, hoặc sao chép ảnh vào bộ nhớ tạm."] },
-      { "title": "Cách hoạt động", "paragraphs": ["Mã QR được tạo bằng JavaScript ngay trên trình duyệt của bạn. Nội dung và logo không được tải lên máy chủ của chúng tôi. Bên dưới phần xem trước, bạn có thể xem chính xác nội dung bên trong mã để xác nhận mã dẫn thẳng đến đích."] },
-      { "title": "Những điều chúng tôi không làm", "paragraphs": ["Chúng tôi không bọc liên kết của bạn bằng link rút gọn, không đặt ngày hết hạn, không thêm watermark và không yêu cầu tài khoản."] },
-      { "title": "Những giới hạn cần biết", "paragraphs": ["Mã tĩnh không sửa được sau khi in và không có sẵn thống kê lượt quét. Website đích vẫn có thể chuyển hướng, thay đổi hoặc biến mất. Logo, màu tùy chỉnh và nội dung dài có thể làm mã khó quét hơn, nên việc quét thử trước khi in là rất cần thiết."] },
-      { "title": "Nguồn kinh phí", "paragraphs": ["Website có thể hiển thị quảng cáo từ Google AdSense để bù chi phí vận hành. Quảng cáo được tách biệt rõ ràng với công cụ tạo mã và các nút tải xuống."] }
+      {
+        "title": "Công cụ làm được gì",
+        "paragraphs": [
+          "Bạn có thể tạo mã QR cho liên kết website (kèm thẻ UTM tùy chọn), truy cập Wi-Fi, văn bản, thư email nháp và danh thiếp vCard. Bạn có thể chọn màu, kiểu chấm và kiểu mắt, thêm logo, tải tệp PNG (512, 1024 hoặc 2048 px) hoặc SVG, hoặc sao chép ảnh vào bộ nhớ tạm."
+        ]
+      },
+      {
+        "title": "Cách hoạt động",
+        "paragraphs": [
+          "Mã QR được tạo bằng JavaScript ngay trên trình duyệt của bạn. Nội dung và logo không được tải lên máy chủ của chúng tôi. Bên dưới phần xem trước, bạn có thể xem chính xác nội dung bên trong mã để xác nhận mã dẫn thẳng đến đích."
+        ]
+      },
+      {
+        "title": "Những điều chúng tôi không làm",
+        "paragraphs": [
+          "Chúng tôi không bọc liên kết của bạn bằng link rút gọn, không đặt ngày hết hạn, không thêm watermark và không yêu cầu tài khoản."
+        ]
+      },
+      {
+        "title": "Những giới hạn cần biết",
+        "paragraphs": [
+          "Mã tĩnh không sửa được sau khi in và không có sẵn thống kê lượt quét. Website đích vẫn có thể chuyển hướng, thay đổi hoặc biến mất. Logo, màu tùy chỉnh và nội dung dài có thể làm mã khó quét hơn, nên việc quét thử trước khi in là rất cần thiết."
+        ]
+      },
+      {
+        "title": "Nguồn kinh phí",
+        "paragraphs": [
+          "Website có thể hiển thị quảng cáo từ Google AdSense để bù chi phí vận hành. Quảng cáo được tách biệt rõ ràng với công cụ tạo mã và các nút tải xuống.",
+          "Các khoản ủng hộ tự nguyện qua PayPal cũng giúp ích. Việc ủng hộ là tùy ý và không mở khóa thêm tính năng nào."
+        ]
+      }
     ]
   },
   "contact": {
@@ -307,32 +428,146 @@
     "heading": "Chính sách quyền riêng tư",
     "intro": "Chính sách này giải thích điều gì xảy ra với thông tin khi bạn sử dụng NoRedirectQR (noredirectqr.com), được vận hành bởi {operator}.",
     "sections": [
-      { "title": "Tóm tắt", "paragraphs": ["Nội dung QR và logo được xử lý trên trình duyệt của bạn và không được gửi tới máy chủ của chúng tôi. Chúng tôi không cung cấp tài khoản và không dùng công cụ phân tích. Nhà cung cấp hosting xử lý dữ liệu kỹ thuật tiêu chuẩn để phân phối website, và nếu quảng cáo được bật, Google có thể xử lý dữ liệu để hiển thị quảng cáo, tùy theo sự đồng ý của bạn khi pháp luật yêu cầu."] },
-      { "title": "Nội dung QR và logo", "paragraphs": ["Văn bản, liên kết, thông tin Wi-Fi, thông tin liên hệ và logo bạn nhập chỉ được dùng bên trong trình duyệt để vẽ mã QR. Website không được cấu hình để gửi nội dung này tới backend, công cụ phân tích, nhật ký hay dịch vụ theo dõi lỗi. Công cụ không đưa nội dung của bạn vào URL của trang, nên nội dung đó không xuất hiện trong các yêu cầu gửi tới nhà cung cấp hosting."] },
-      { "title": "Dữ liệu lưu trên thiết bị của bạn", "paragraphs": ["Chúng tôi dùng bộ nhớ cục bộ (local storage) của trình duyệt cho:"], "items": ["giao diện (tối hoặc sáng), ngôn ngữ bạn chọn và việc bạn đã ẩn gợi ý ngôn ngữ hay chưa;", "lịch sử mã QR — chỉ khi bạn bật. Lịch sử chứa tối đa 10 mục. Mật khẩu Wi-Fi chỉ được lưu khi bạn bật một tùy chọn riêng. Tắt lịch sử sẽ xóa các mục đã lưu, và bạn có thể xóa từng mục hoặc toàn bộ bất cứ lúc nào."], "after": "Dữ liệu này nằm trên thiết bị của bạn và không được gửi cho chúng tôi. Bạn cũng có thể xóa bằng cách xóa dữ liệu trang web trong trình duyệt." },
-      { "title": "Hosting và nhật ký máy chủ", "paragraphs": ["Website được lưu trữ trên Vercel. Khi trình duyệt của bạn yêu cầu một trang, nhà cung cấp hosting xử lý thông tin kỹ thuật như địa chỉ IP, loại trình duyệt, URL được yêu cầu và thời gian để phân phối website và bảo vệ website khỏi lạm dụng. Việc xử lý này tuân theo điều khoản và chính sách quyền riêng tư của chính nhà cung cấp hosting."] },
-      { "title": "Quảng cáo", "paragraphs": ["Khi quảng cáo được bật, website tải Google AdSense. Google và các đối tác có thể dùng cookie hoặc công nghệ tương tự để hiển thị, cá nhân hóa (khi được phép) và đo lường quảng cáo, cũng như ngăn chặn gian lận. Tìm hiểu thêm tại https://policies.google.com/technologies/partner-sites và quản lý cá nhân hóa quảng cáo tại https://myadcenter.google.com.", "Khách truy cập từ Khu vực Kinh tế Châu Âu, Vương quốc Anh và Thụy Sĩ sẽ thấy thông báo xin đồng ý từ một nền tảng quản lý sự đồng ý (CMP) được Google chứng nhận khi pháp luật yêu cầu, và có thể thay đổi lựa chọn sau đó qua thông báo này. Mã quảng cáo là mã của bên thứ ba chạy trên trang theo chính sách riêng của Google."] },
-      { "title": "Công cụ phân tích", "paragraphs": ["Hiện chúng tôi không sử dụng bất kỳ công cụ phân tích hay theo dõi nào. Nếu điều này thay đổi, chúng tôi sẽ cập nhật chính sách này trước."] },
-      { "title": "Quyền của bạn", "paragraphs": ["Tùy nơi bạn sinh sống, các luật như GDPR, UK GDPR hoặc luật quyền riêng tư của California có thể cho bạn quyền truy cập, chỉnh sửa, xóa hoặc phản đối việc xử lý dữ liệu cá nhân. Vì chúng tôi không lưu nội dung QR hay dữ liệu tài khoản của bạn, phần lớn dữ liệu liên quan đến công cụ chỉ tồn tại trên thiết bị của bạn. Với dữ liệu do nhà cung cấp hosting hoặc Google xử lý, bạn cũng có thể dùng công cụ và đầu mối liên hệ của chính họ."] },
-      { "title": "Trẻ em", "paragraphs": ["Website không hướng đến trẻ em dưới 13 tuổi (hoặc độ tuổi tối thiểu theo quy định tại quốc gia của bạn), và chúng tôi không cố ý thu thập dữ liệu cá nhân của trẻ em."] },
-      { "title": "Thay đổi chính sách", "paragraphs": ["Chúng tôi có thể cập nhật chính sách này khi website thay đổi. Ngày ở đầu trang cho biết lần sửa đổi gần nhất."] },
-      { "title": "Liên hệ", "paragraphs": ["{contact}"] }
+      {
+        "title": "Tóm tắt",
+        "paragraphs": [
+          "Nội dung QR và logo được xử lý trên trình duyệt của bạn và không được gửi tới máy chủ của chúng tôi. Chúng tôi không cung cấp tài khoản và không dùng công cụ phân tích. Nhà cung cấp hosting xử lý dữ liệu kỹ thuật tiêu chuẩn để phân phối website, và nếu quảng cáo được bật, Google có thể xử lý dữ liệu để hiển thị quảng cáo, tùy theo sự đồng ý của bạn khi pháp luật yêu cầu."
+        ]
+      },
+      {
+        "title": "Nội dung QR và logo",
+        "paragraphs": [
+          "Văn bản, liên kết, thông tin Wi-Fi, thông tin liên hệ và logo bạn nhập chỉ được dùng bên trong trình duyệt để vẽ mã QR. Website không được cấu hình để gửi nội dung này tới backend, công cụ phân tích, nhật ký hay dịch vụ theo dõi lỗi. Công cụ không đưa nội dung của bạn vào URL của trang, nên nội dung đó không xuất hiện trong các yêu cầu gửi tới nhà cung cấp hosting."
+        ]
+      },
+      {
+        "title": "Dữ liệu lưu trên thiết bị của bạn",
+        "paragraphs": [
+          "Chúng tôi dùng bộ nhớ cục bộ (local storage) của trình duyệt cho:"
+        ],
+        "items": [
+          "giao diện (tối hoặc sáng), ngôn ngữ bạn chọn và việc bạn đã ẩn gợi ý ngôn ngữ hay chưa;",
+          "lịch sử mã QR — chỉ khi bạn bật. Lịch sử chứa tối đa 10 mục. Mật khẩu Wi-Fi chỉ được lưu khi bạn bật một tùy chọn riêng. Tắt lịch sử sẽ xóa các mục đã lưu, và bạn có thể xóa từng mục hoặc toàn bộ bất cứ lúc nào."
+        ],
+        "after": "Dữ liệu này nằm trên thiết bị của bạn và không được gửi cho chúng tôi. Bạn cũng có thể xóa bằng cách xóa dữ liệu trang web trong trình duyệt."
+      },
+      {
+        "title": "Hosting và nhật ký máy chủ",
+        "paragraphs": [
+          "Website được lưu trữ trên Vercel. Khi trình duyệt của bạn yêu cầu một trang, nhà cung cấp hosting xử lý thông tin kỹ thuật như địa chỉ IP, loại trình duyệt, URL được yêu cầu và thời gian để phân phối website và bảo vệ website khỏi lạm dụng. Việc xử lý này tuân theo điều khoản và chính sách quyền riêng tư của chính nhà cung cấp hosting."
+        ]
+      },
+      {
+        "title": "Quảng cáo",
+        "paragraphs": [
+          "Khi quảng cáo được bật, website tải Google AdSense. Google và các đối tác có thể dùng cookie hoặc công nghệ tương tự để hiển thị, cá nhân hóa (khi được phép) và đo lường quảng cáo, cũng như ngăn chặn gian lận. Tìm hiểu thêm tại https://policies.google.com/technologies/partner-sites và quản lý cá nhân hóa quảng cáo tại https://myadcenter.google.com.",
+          "Khách truy cập từ Khu vực Kinh tế Châu Âu, Vương quốc Anh và Thụy Sĩ sẽ thấy thông báo xin đồng ý từ một nền tảng quản lý sự đồng ý (CMP) được Google chứng nhận khi pháp luật yêu cầu, và có thể thay đổi lựa chọn sau đó qua thông báo này. Mã quảng cáo là mã của bên thứ ba chạy trên trang theo chính sách riêng của Google."
+        ]
+      },
+      {
+        "title": "Ủng hộ tự nguyện",
+        "paragraphs": [
+          "Việc ủng hộ là tự nguyện. Nếu bạn ủng hộ, PayPal xử lý khoản thanh toán và thông tin thanh toán của bạn theo tuyên bố quyền riêng tư của PayPal (https://www.paypal.com/myaccount/privacy/privacyhub). Khi phần thanh toán PayPal được hiển thị, mã của PayPal chỉ được tải sau khi bạn bấm nút ủng hộ.",
+          "Để xác nhận thanh toán và tránh trùng lặp, máy chủ của trang lưu mã đơn hàng và mã giao dịch (capture) PayPal, số tiền, loại tiền, trạng thái thanh toán và thời gian vào một cơ sở dữ liệu được lưu trữ trực tuyến, đồng thời gửi cho người vận hành trang một tin nhắn Telegram chỉ gồm số tiền đã xác minh, loại tiền, mã giao dịch và thời gian. Chúng tôi không lưu tên, địa chỉ email hay thông tin thẻ của bạn. Nếu trang hiển thị liên kết PayPal.Me thay vào đó, việc thanh toán diễn ra hoàn toàn trên PayPal và trang này không nhận được dữ liệu thanh toán nào."
+        ]
+      },
+      {
+        "title": "Công cụ phân tích",
+        "paragraphs": [
+          "Hiện chúng tôi không sử dụng bất kỳ công cụ phân tích hay theo dõi nào. Nếu điều này thay đổi, chúng tôi sẽ cập nhật chính sách này trước."
+        ]
+      },
+      {
+        "title": "Quyền của bạn",
+        "paragraphs": [
+          "Tùy nơi bạn sinh sống, các luật như GDPR, UK GDPR hoặc luật quyền riêng tư của California có thể cho bạn quyền truy cập, chỉnh sửa, xóa hoặc phản đối việc xử lý dữ liệu cá nhân. Vì chúng tôi không lưu nội dung QR hay dữ liệu tài khoản của bạn, phần lớn dữ liệu liên quan đến công cụ chỉ tồn tại trên thiết bị của bạn. Với dữ liệu do nhà cung cấp hosting hoặc Google xử lý, bạn cũng có thể dùng công cụ và đầu mối liên hệ của chính họ."
+        ]
+      },
+      {
+        "title": "Trẻ em",
+        "paragraphs": [
+          "Website không hướng đến trẻ em dưới 13 tuổi (hoặc độ tuổi tối thiểu theo quy định tại quốc gia của bạn), và chúng tôi không cố ý thu thập dữ liệu cá nhân của trẻ em."
+        ]
+      },
+      {
+        "title": "Thay đổi chính sách",
+        "paragraphs": [
+          "Chúng tôi có thể cập nhật chính sách này khi website thay đổi. Ngày ở đầu trang cho biết lần sửa đổi gần nhất."
+        ]
+      },
+      {
+        "title": "Liên hệ",
+        "paragraphs": [
+          "{contact}"
+        ]
+      }
     ]
   },
   "terms": {
     "heading": "Điều khoản sử dụng",
     "intro": "Các điều khoản này áp dụng khi bạn sử dụng NoRedirectQR (noredirectqr.com), được vận hành bởi {operator}. Khi sử dụng website, bạn đồng ý với các điều khoản này.",
     "sections": [
-      { "title": "Dịch vụ", "paragraphs": ["NoRedirectQR cho phép bạn tạo mã QR tĩnh ngay trên trình duyệt, miễn phí và không cần tài khoản. Mã chứa trực tiếp nội dung của bạn. Chúng tôi không thêm chuyển hướng, ngày hết hạn hay watermark."] },
-      { "title": "Nội dung và trách nhiệm của bạn", "paragraphs": ["Bạn chịu trách nhiệm về nội dung mình mã hóa và cách sử dụng mã. Không dùng dịch vụ cho nội dung vi phạm pháp luật, lừa đảo (phishing), mã độc hoặc xâm phạm quyền của người khác, bao gồm cả nhãn hiệu mà bạn không được phép dùng làm logo."] },
-      { "title": "Kiểm tra và mức độ phù hợp", "paragraphs": ["Khả năng quét phụ thuộc vào nội dung, màu sắc, logo, kích thước, chất lượng in và thiết bị quét. Chúng tôi không đảm bảo mọi mã đều quét được trong mọi tình huống. Hãy kiểm tra mã trước khi in hoặc phân phối."] },
-      { "title": "Trang đích nằm ngoài tầm kiểm soát của chúng tôi", "paragraphs": ["Chúng tôi không kiểm soát các website hay nội dung khác mà bạn mã hóa. Chúng có thể thay đổi, chuyển hướng hoặc ngừng hoạt động bất cứ lúc nào, điều này có thể ảnh hưởng tới mã đã được in."] },
-      { "title": "Sử dụng mã đã tạo", "paragraphs": ["Bạn có thể dùng mã QR mình tạo cho mục đích cá nhân và thương mại. Chúng tôi không đòi quyền sở hữu đối với các mã đó. Thiết kế, văn bản và mã nguồn của website vẫn thuộc về chủ sở hữu tương ứng."] },
-      { "title": "Không bảo đảm", "paragraphs": ["Dịch vụ được cung cấp \"nguyên trạng\" và \"tùy theo khả năng sẵn có\", không kèm bất kỳ bảo đảm nào, trong phạm vi pháp luật cho phép."] },
-      { "title": "Giới hạn trách nhiệm", "paragraphs": ["Trong phạm vi tối đa mà pháp luật hiện hành cho phép, {operator} không chịu trách nhiệm đối với thiệt hại gián tiếp hoặc hệ quả, hay tổn thất phát sinh từ mã không quét được, nội dung sai hoặc thay đổi của website đích. Không điều khoản nào ở đây hạn chế các quyền bạn có theo luật bảo vệ người tiêu dùng bắt buộc."] },
-      { "title": "Quảng cáo và bên thứ ba", "paragraphs": ["Website có thể hiển thị quảng cáo từ Google AdSense. Quảng cáo và các website bên thứ ba được liên kết tuân theo điều khoản và chính sách riêng của họ."] },
-      { "title": "Thay đổi và tính sẵn có", "paragraphs": ["Chúng tôi có thể thay đổi, tạm dừng hoặc ngừng dịch vụ, và cập nhật các điều khoản này. Ngày ở đầu trang cho biết lần sửa đổi gần nhất. Mã bạn đã tải xuống vẫn tiếp tục hoạt động vì chúng không phụ thuộc vào dịch vụ của chúng tôi."] },
-      { "title": "Liên hệ", "paragraphs": ["{contact}"] }
+      {
+        "title": "Dịch vụ",
+        "paragraphs": [
+          "NoRedirectQR cho phép bạn tạo mã QR tĩnh ngay trên trình duyệt, miễn phí và không cần tài khoản. Mã chứa trực tiếp nội dung của bạn. Chúng tôi không thêm chuyển hướng, ngày hết hạn hay watermark."
+        ]
+      },
+      {
+        "title": "Nội dung và trách nhiệm của bạn",
+        "paragraphs": [
+          "Bạn chịu trách nhiệm về nội dung mình mã hóa và cách sử dụng mã. Không dùng dịch vụ cho nội dung vi phạm pháp luật, lừa đảo (phishing), mã độc hoặc xâm phạm quyền của người khác, bao gồm cả nhãn hiệu mà bạn không được phép dùng làm logo."
+        ]
+      },
+      {
+        "title": "Kiểm tra và mức độ phù hợp",
+        "paragraphs": [
+          "Khả năng quét phụ thuộc vào nội dung, màu sắc, logo, kích thước, chất lượng in và thiết bị quét. Chúng tôi không đảm bảo mọi mã đều quét được trong mọi tình huống. Hãy kiểm tra mã trước khi in hoặc phân phối."
+        ]
+      },
+      {
+        "title": "Trang đích nằm ngoài tầm kiểm soát của chúng tôi",
+        "paragraphs": [
+          "Chúng tôi không kiểm soát các website hay nội dung khác mà bạn mã hóa. Chúng có thể thay đổi, chuyển hướng hoặc ngừng hoạt động bất cứ lúc nào, điều này có thể ảnh hưởng tới mã đã được in."
+        ]
+      },
+      {
+        "title": "Sử dụng mã đã tạo",
+        "paragraphs": [
+          "Bạn có thể dùng mã QR mình tạo cho mục đích cá nhân và thương mại. Chúng tôi không đòi quyền sở hữu đối với các mã đó. Thiết kế, văn bản và mã nguồn của website vẫn thuộc về chủ sở hữu tương ứng."
+        ]
+      },
+      {
+        "title": "Không bảo đảm",
+        "paragraphs": [
+          "Dịch vụ được cung cấp \"nguyên trạng\" và \"tùy theo khả năng sẵn có\", không kèm bất kỳ bảo đảm nào, trong phạm vi pháp luật cho phép."
+        ]
+      },
+      {
+        "title": "Giới hạn trách nhiệm",
+        "paragraphs": [
+          "Trong phạm vi tối đa mà pháp luật hiện hành cho phép, {operator} không chịu trách nhiệm đối với thiệt hại gián tiếp hoặc hệ quả, hay tổn thất phát sinh từ mã không quét được, nội dung sai hoặc thay đổi của website đích. Không điều khoản nào ở đây hạn chế các quyền bạn có theo luật bảo vệ người tiêu dùng bắt buộc."
+        ]
+      },
+      {
+        "title": "Quảng cáo và bên thứ ba",
+        "paragraphs": [
+          "Website có thể hiển thị quảng cáo từ Google AdSense. Quảng cáo và các website bên thứ ba được liên kết tuân theo điều khoản và chính sách riêng của họ.",
+          "Các khoản ủng hộ là tự nguyện. Chúng không phải là việc mua sản phẩm hay dịch vụ nào và không bảo đảm rằng trang web sẽ luôn hoạt động."
+        ]
+      },
+      {
+        "title": "Thay đổi và tính sẵn có",
+        "paragraphs": [
+          "Chúng tôi có thể thay đổi, tạm dừng hoặc ngừng dịch vụ, và cập nhật các điều khoản này. Ngày ở đầu trang cho biết lần sửa đổi gần nhất. Mã bạn đã tải xuống vẫn tiếp tục hoạt động vì chúng không phụ thuộc vào dịch vụ của chúng tôi."
+        ]
+      },
+      {
+        "title": "Liên hệ",
+        "paragraphs": [
+          "{contact}"
+        ]
+      }
     ]
   },
   "footer": {

@@ -165,7 +165,8 @@
       "png": "Unduh PNG",
       "svg": "Unduh SVG",
       "copy": "Salin gambar",
-      "svgNote": "SVG berformat vektor dan ideal untuk cetak. Jika ada logo, logo disematkan di dalam SVG sebagai gambar PNG; beberapa editor lama atau plotter mungkin tidak menampilkan gambar yang disematkan."
+      "svgNote": "SVG berformat vektor dan ideal untuk cetak. Jika ada logo, logo disematkan di dalam SVG sebagai gambar PNG; beberapa editor lama atau plotter mungkin tidak menampilkan gambar yang disematkan.",
+      "quickPng": "Unduh PNG ({size} px)"
     },
     "status": {
       "downloaded": "{file} telah diunduh.",
@@ -228,31 +229,101 @@
   "ads": {
     "label": "Iklan"
   },
+  "donate": {
+    "heading": "Dukung NoRedirectQR",
+    "text": "Dukungan Anda membantu NoRedirectQR tetap gratis dan berjalan. Berdonasi sepenuhnya opsional: semua fitur tetap gratis, dengan atau tanpa donasi.",
+    "amountLabel": "Jumlah (USD)",
+    "customLabel": "Jumlah lain",
+    "start": "Donasi dengan PayPal",
+    "loading": "Memuat PayPal…",
+    "processing": "Mengonfirmasi pembayaran Anda dengan PayPal…",
+    "completed": "Terima kasih telah mendukung NoRedirectQR.",
+    "pending": "PayPal melaporkan pembayaran ini masih tertunda, sehingga belum dikonfirmasi. Anda tidak perlu melakukan apa pun lagi di halaman ini.",
+    "failed": "Pembayaran tidak selesai, sehingga tidak ada donasi yang dicatat.",
+    "cancelled": "Pembayaran dibatalkan. Tidak ada donasi yang dilakukan.",
+    "unverified": "Kami tidak dapat mengonfirmasi pembayaran ini. Jika Anda sudah ditagih, silakan hubungi kami dan sertakan ID transaksi PayPal.",
+    "unknown": "Status pembayaran belum tersedia. Silakan periksa akun PayPal Anda; belum ada donasi yang dikonfirmasi di halaman ini.",
+    "error": "PayPal tidak dapat dimuat atau permintaan gagal. Silakan coba lagi nanti.",
+    "invalidAmount": "Masukkan jumlah antara {min} dan {max} USD.",
+    "linkButton": "Donasi melalui PayPal",
+    "linkNote": "Membuka PayPal di tab baru. Situs ini tidak menerima konfirmasi untuk pembayaran tersebut, sehingga pesan terima kasih tidak ditampilkan di sini.",
+    "processorNote": "Pembayaran diproses oleh PayPal. Skrip PayPal hanya dimuat setelah Anda mengeklik tombol donasi."
+  },
   "content": {
     "comparison": {
       "heading": "Kode QR statis vs. dinamis",
       "intro": "Keduanya berguna. Perbedaannya terletak pada di mana informasi disimpan dan kepada siapa Anda bergantung setelah mencetak.",
-      "headers": ["", "Kode QR statis (alat ini)", "Kode QR dinamis"],
+      "headers": [
+        "",
+        "Kode QR statis (alat ini)",
+        "Kode QR dinamis"
+      ],
       "rows": [
-        ["Lokasi data", "Di dalam kode itu sendiri", "Di server penyedia; kode berisi tautan pendek yang meneruskan pengunjung"],
-        ["Ubah setelah dicetak", "Tidak bisa — harus cetak ulang", "Biasanya bisa dari dasbor"],
-        ["Ketergantungan pada pihak ketiga", "Tidak bergantung pada pembuat kode setelah diunduh", "Berfungsi selama layanan penyedia dan akun Anda tetap aktif"],
-        ["Statistik pemindaian", "Tidak tersedia bawaan; gunakan tag UTM dengan analitik Anda sendiri", "Biasanya tersedia bawaan"],
-        ["Biaya", "Gratis di sini", "Bervariasi: ada yang punya paket gratis, ada yang berbayar"],
-        ["Privasi", "Pemindai langsung menuju konten Anda", "Setiap pemindaian melewati server pengalihan penyedia"],
-        ["Kerapatan kode", "Makin banyak data, makin padat kodenya", "Tautan pendek membuat kode tetap sederhana"]
+        [
+          "Lokasi data",
+          "Di dalam kode itu sendiri",
+          "Di server penyedia; kode berisi tautan pendek yang meneruskan pengunjung"
+        ],
+        [
+          "Ubah setelah dicetak",
+          "Tidak bisa — harus cetak ulang",
+          "Biasanya bisa dari dasbor"
+        ],
+        [
+          "Ketergantungan pada pihak ketiga",
+          "Tidak bergantung pada pembuat kode setelah diunduh",
+          "Berfungsi selama layanan penyedia dan akun Anda tetap aktif"
+        ],
+        [
+          "Statistik pemindaian",
+          "Tidak tersedia bawaan; gunakan tag UTM dengan analitik Anda sendiri",
+          "Biasanya tersedia bawaan"
+        ],
+        [
+          "Biaya",
+          "Gratis di sini",
+          "Bervariasi: ada yang punya paket gratis, ada yang berbayar"
+        ],
+        [
+          "Privasi",
+          "Pemindai langsung menuju konten Anda",
+          "Setiap pemindaian melewati server pengalihan penyedia"
+        ],
+        [
+          "Kerapatan kode",
+          "Makin banyak data, makin padat kodenya",
+          "Tautan pendek membuat kode tetap sederhana"
+        ]
       ],
       "conclusion": "Pilih kode dinamis jika Anda perlu mengubah tujuan atau menginginkan statistik pemindaian bawaan dan memercayai penyedianya. Pilih kode statis jika Anda ingin kode berfungsi tanpa bergantung pada layanan QR mana pun. Tips: jika butuh fleksibilitas dengan kode statis, enkode URL di domain yang Anda kendalikan — Anda bisa mengubah sendiri ke mana halaman itu mengarah."
     },
     "testing": {
       "heading": "Cara membuat dan menguji kode QR sebelum mencetak",
       "steps": [
-        { "title": "Periksa isi yang sebenarnya", "text": "Di bawah pratinjau, baca teks yang benar-benar dienkode. Pastikan tautan, nama Wi-Fi, dan kata sandinya benar." },
-        { "title": "Pindai dengan perangkat berbeda", "text": "Uji dengan setidaknya dua ponsel, misalnya kamera iPhone dan kamera Android atau Google Lens. Buka tautannya dan pastikan halaman tujuan terbuka dengan baik di ponsel." },
-        { "title": "Jaga kontras dan ruang kosong", "text": "Kode gelap di atas latar terang paling mudah dipindai. Pertahankan batas putih di sekeliling kode dan hindari menempatkannya di atas gambar yang ramai." },
-        { "title": "Pilih file yang tepat", "text": "Gunakan SVG untuk cetak profesional dan format besar, atau PNG 2048 px untuk dokumen dan presentasi." },
-        { "title": "Sesuaikan ukuran dengan jarak pindai", "text": "Sebagai patokan kasar, buat kode minimal selebar 2 cm dan sekitar sepersepuluh jarak pemindaian. Isi yang panjang memerlukan cetakan lebih besar." },
-        { "title": "Cetak contoh terlebih dahulu", "text": "Cetak satu contoh pada bahan sebenarnya, periksa pantulan cahaya pada permukaan mengilap, dan pindai dalam pencahayaan nyata sebelum mencetak dalam jumlah banyak." }
+        {
+          "title": "Periksa isi yang sebenarnya",
+          "text": "Di bawah pratinjau, baca teks yang benar-benar dienkode. Pastikan tautan, nama Wi-Fi, dan kata sandinya benar."
+        },
+        {
+          "title": "Pindai dengan perangkat berbeda",
+          "text": "Uji dengan setidaknya dua ponsel, misalnya kamera iPhone dan kamera Android atau Google Lens. Buka tautannya dan pastikan halaman tujuan terbuka dengan baik di ponsel."
+        },
+        {
+          "title": "Jaga kontras dan ruang kosong",
+          "text": "Kode gelap di atas latar terang paling mudah dipindai. Pertahankan batas putih di sekeliling kode dan hindari menempatkannya di atas gambar yang ramai."
+        },
+        {
+          "title": "Pilih file yang tepat",
+          "text": "Gunakan SVG untuk cetak profesional dan format besar, atau PNG 2048 px untuk dokumen dan presentasi."
+        },
+        {
+          "title": "Sesuaikan ukuran dengan jarak pindai",
+          "text": "Sebagai patokan kasar, buat kode minimal selebar 2 cm dan sekitar sepersepuluh jarak pemindaian. Isi yang panjang memerlukan cetakan lebih besar."
+        },
+        {
+          "title": "Cetak contoh terlebih dahulu",
+          "text": "Cetak satu contoh pada bahan sebenarnya, periksa pantulan cahaya pada permukaan mengilap, dan pindai dalam pencahayaan nyata sebelum mencetak dalam jumlah banyak."
+        }
       ]
     },
     "utm": {
@@ -267,14 +338,38 @@
     "faq": {
       "heading": "Pertanyaan yang sering diajukan",
       "items": [
-        { "q": "Apa itu kode QR statis? Apakah bisa kedaluwarsa?", "a": "Kode QR statis menyimpan isi Anda langsung di dalam polanya. NoRedirectQR tidak menetapkan tanggal kedaluwarsa dan tidak dapat menonaktifkannya. Namun, jika kode berisi tautan, situs tujuan tetap dapat diubah, dialihkan, atau dihapus oleh pemiliknya." },
-        { "q": "Apakah NoRedirectQR menyimpan isi QR atau kata sandi Wi-Fi saya?", "a": "Tidak. Kode dibuat di browser Anda, dan isi serta logo tidak dikirim ke server, alat analitik, atau pelacak kesalahan kami. Riwayat nonaktif secara default; jika Anda mengaktifkannya, item hanya disimpan di browser Anda, dan kata sandi Wi-Fi hanya disimpan jika Anda mengaktifkan opsi terpisah." },
-        { "q": "Apa perbedaan kode QR statis dan dinamis?", "a": "Kode statis berisi data itu sendiri dan tidak dapat diubah setelah dicetak. Kode dinamis berisi tautan pendek ke server penyedia, sehingga tujuan dapat diubah dan pemindaian dapat dihitung, tetapi bergantung pada keberlangsungan layanan penyedia tersebut." },
-        { "q": "Mengapa kode QR dengan logo atau warna khusus bisa sulit dipindai?", "a": "Pemindai membutuhkan kontras yang kuat antara modul gelap dan latar terang. Logo menutupi sebagian pola, sedangkan warna terang, warna terbalik, atau titik dekoratif mengurangi kontras. Tingkat koreksi kesalahan H membantu, tetapi bukan jaminan, jadi selalu lakukan pengujian." },
-        { "q": "Bagaimana cara menguji dan mencetak kode QR saya?", "a": "Pindai dengan beberapa ponsel, buka hasilnya, gunakan warna gelap di atas latar terang, pertahankan batas putih, ekspor SVG atau PNG berukuran besar, dan pindai contoh cetakan sebelum memproduksi banyak salinan." },
-        { "q": "Apa fungsi parameter UTM? Apakah Anda melacak pemindaian?", "a": "Tag UTM membantu analitik situs web Anda sendiri mengaitkan kunjungan dengan kampanye. NoRedirectQR tidak melacak atau menghitung pemindaian." },
-        { "q": "Bisakah saya mengubah kode QR statis setelah dicetak?", "a": "Tidak. Isinya sudah tetap dalam pola yang dicetak. Jika Anda mengenkode URL di domain Anda sendiri, Anda dapat mengubah isi halaman tersebut atau ke mana halaman itu mengarah." },
-        { "q": "Apakah gratis? Bolehkah kode digunakan untuk keperluan komersial?", "a": "Ya. Membuat dan mengunduh kode gratis, tanpa akun dan tanpa watermark. Anda boleh menggunakan kode untuk keperluan pribadi maupun komersial, dan Anda bertanggung jawab atas isi yang Anda enkode." }
+        {
+          "q": "Apa itu kode QR statis? Apakah bisa kedaluwarsa?",
+          "a": "Kode QR statis menyimpan isi Anda langsung di dalam polanya. NoRedirectQR tidak menetapkan tanggal kedaluwarsa dan tidak dapat menonaktifkannya. Namun, jika kode berisi tautan, situs tujuan tetap dapat diubah, dialihkan, atau dihapus oleh pemiliknya."
+        },
+        {
+          "q": "Apakah NoRedirectQR menyimpan isi QR atau kata sandi Wi-Fi saya?",
+          "a": "Tidak. Kode dibuat di browser Anda, dan isi serta logo tidak dikirim ke server, alat analitik, atau pelacak kesalahan kami. Riwayat nonaktif secara default; jika Anda mengaktifkannya, item hanya disimpan di browser Anda, dan kata sandi Wi-Fi hanya disimpan jika Anda mengaktifkan opsi terpisah."
+        },
+        {
+          "q": "Apa perbedaan kode QR statis dan dinamis?",
+          "a": "Kode statis berisi data itu sendiri dan tidak dapat diubah setelah dicetak. Kode dinamis berisi tautan pendek ke server penyedia, sehingga tujuan dapat diubah dan pemindaian dapat dihitung, tetapi bergantung pada keberlangsungan layanan penyedia tersebut."
+        },
+        {
+          "q": "Mengapa kode QR dengan logo atau warna khusus bisa sulit dipindai?",
+          "a": "Pemindai membutuhkan kontras yang kuat antara modul gelap dan latar terang. Logo menutupi sebagian pola, sedangkan warna terang, warna terbalik, atau titik dekoratif mengurangi kontras. Tingkat koreksi kesalahan H membantu, tetapi bukan jaminan, jadi selalu lakukan pengujian."
+        },
+        {
+          "q": "Bagaimana cara menguji dan mencetak kode QR saya?",
+          "a": "Pindai dengan beberapa ponsel, buka hasilnya, gunakan warna gelap di atas latar terang, pertahankan batas putih, ekspor SVG atau PNG berukuran besar, dan pindai contoh cetakan sebelum memproduksi banyak salinan."
+        },
+        {
+          "q": "Apa fungsi parameter UTM? Apakah Anda melacak pemindaian?",
+          "a": "Tag UTM membantu analitik situs web Anda sendiri mengaitkan kunjungan dengan kampanye. NoRedirectQR tidak melacak atau menghitung pemindaian."
+        },
+        {
+          "q": "Bisakah saya mengubah kode QR statis setelah dicetak?",
+          "a": "Tidak. Isinya sudah tetap dalam pola yang dicetak. Jika Anda mengenkode URL di domain Anda sendiri, Anda dapat mengubah isi halaman tersebut atau ke mana halaman itu mengarah."
+        },
+        {
+          "q": "Apakah gratis? Bolehkah kode digunakan untuk keperluan komersial?",
+          "a": "Ya. Membuat dan mengunduh kode gratis, tanpa akun dan tanpa watermark. Anda boleh menggunakan kode untuk keperluan pribadi maupun komersial, dan Anda bertanggung jawab atas isi yang Anda enkode."
+        }
       ]
     }
   },
@@ -282,11 +377,37 @@
     "heading": "Tentang NoRedirectQR",
     "intro": "NoRedirectQR adalah alat gratis untuk membuat kode QR statis yang berisi konten Anda secara langsung, tanpa melewati layanan pengalihan.",
     "sections": [
-      { "title": "Apa yang dapat dilakukan", "paragraphs": ["Anda dapat membuat kode QR untuk tautan situs web (dengan tag UTM opsional), akses Wi-Fi, teks biasa, draf email, dan kontak vCard. Anda dapat memilih warna, gaya titik dan mata, menambahkan logo, serta mengunduh file PNG (512, 1024, atau 2048 px) atau SVG, atau menyalin gambar ke papan klip."] },
-      { "title": "Cara kerjanya", "paragraphs": ["Kode QR dibuat oleh JavaScript di browser Anda. Konten dan logo Anda tidak diunggah ke server kami. Di bawah pratinjau, Anda dapat melihat teks persis di dalam kode, sehingga dapat memastikan kode langsung menuju tujuan Anda."] },
-      { "title": "Yang tidak kami lakukan", "paragraphs": ["Kami tidak membungkus tautan Anda dengan tautan pendek, tidak menetapkan tanggal kedaluwarsa, tidak menambahkan watermark, dan tidak mewajibkan akun."] },
-      { "title": "Batasan yang perlu diketahui", "paragraphs": ["Kode statis tidak dapat diubah setelah dicetak dan tidak memiliki statistik pemindaian bawaan. Situs tujuan tetap dapat mengalihkan, berubah, atau hilang. Logo, warna khusus, dan isi yang panjang dapat membuat kode lebih sulit dipindai, jadi pengujian sebelum mencetak sangat penting."] },
-      { "title": "Pendanaan situs", "paragraphs": ["Situs ini dapat menampilkan iklan dari Google AdSense untuk menutup biaya operasional. Iklan dipisahkan secara visual dari pembuat kode dan tombol unduhnya."] }
+      {
+        "title": "Apa yang dapat dilakukan",
+        "paragraphs": [
+          "Anda dapat membuat kode QR untuk tautan situs web (dengan tag UTM opsional), akses Wi-Fi, teks biasa, draf email, dan kontak vCard. Anda dapat memilih warna, gaya titik dan mata, menambahkan logo, serta mengunduh file PNG (512, 1024, atau 2048 px) atau SVG, atau menyalin gambar ke papan klip."
+        ]
+      },
+      {
+        "title": "Cara kerjanya",
+        "paragraphs": [
+          "Kode QR dibuat oleh JavaScript di browser Anda. Konten dan logo Anda tidak diunggah ke server kami. Di bawah pratinjau, Anda dapat melihat teks persis di dalam kode, sehingga dapat memastikan kode langsung menuju tujuan Anda."
+        ]
+      },
+      {
+        "title": "Yang tidak kami lakukan",
+        "paragraphs": [
+          "Kami tidak membungkus tautan Anda dengan tautan pendek, tidak menetapkan tanggal kedaluwarsa, tidak menambahkan watermark, dan tidak mewajibkan akun."
+        ]
+      },
+      {
+        "title": "Batasan yang perlu diketahui",
+        "paragraphs": [
+          "Kode statis tidak dapat diubah setelah dicetak dan tidak memiliki statistik pemindaian bawaan. Situs tujuan tetap dapat mengalihkan, berubah, atau hilang. Logo, warna khusus, dan isi yang panjang dapat membuat kode lebih sulit dipindai, jadi pengujian sebelum mencetak sangat penting."
+        ]
+      },
+      {
+        "title": "Pendanaan situs",
+        "paragraphs": [
+          "Situs ini dapat menampilkan iklan dari Google AdSense untuk menutup biaya operasional. Iklan dipisahkan secara visual dari pembuat kode dan tombol unduhnya.",
+          "Donasi sukarela melalui PayPal juga membantu. Berdonasi bersifat opsional dan tidak membuka fitur apa pun."
+        ]
+      }
     ]
   },
   "contact": {
@@ -307,32 +428,146 @@
     "heading": "Kebijakan Privasi",
     "intro": "Kebijakan ini menjelaskan apa yang terjadi pada informasi saat Anda menggunakan NoRedirectQR (noredirectqr.com), yang dikelola oleh {operator}.",
     "sections": [
-      { "title": "Ringkasan", "paragraphs": ["Isi kode QR dan logo diproses di browser Anda dan tidak dikirim ke server kami. Kami tidak menyediakan akun dan tidak menggunakan alat analitik. Penyedia hosting kami memproses data teknis standar untuk menyajikan situs, dan jika iklan diaktifkan, Google dapat memproses data untuk menampilkan iklan, dengan persetujuan Anda bila diwajibkan."] },
-      { "title": "Isi kode QR dan logo", "paragraphs": ["Teks, tautan, detail Wi-Fi, detail kontak, dan logo yang Anda masukkan hanya digunakan di dalam browser untuk menggambar kode QR. Situs web ini tidak dikonfigurasi untuk mengirim isi tersebut ke backend, alat analitik, log, atau layanan pelacakan kesalahan. Pembuat kode tidak memasukkan isi Anda ke URL halaman, sehingga isi tersebut tidak muncul dalam permintaan ke penyedia hosting kami."] },
-      { "title": "Data yang disimpan di perangkat Anda", "paragraphs": ["Kami menggunakan penyimpanan lokal browser Anda untuk:"], "items": ["tema Anda (gelap atau terang), pilihan bahasa, dan apakah Anda telah menutup saran bahasa;", "riwayat kode QR — hanya jika Anda mengaktifkannya. Riwayat menyimpan hingga 10 item. Kata sandi Wi-Fi hanya disimpan jika Anda mengaktifkan opsi terpisah. Menonaktifkan riwayat akan menghapus item yang tersimpan, dan Anda dapat menghapus satu item atau semuanya kapan saja."], "after": "Data ini tetap berada di perangkat Anda dan tidak dikirim kepada kami. Anda juga dapat menghapusnya dengan membersihkan data situs di browser." },
-      { "title": "Hosting dan log server", "paragraphs": ["Situs ini di-hosting oleh Vercel. Saat browser Anda meminta halaman, penyedia hosting memproses informasi teknis seperti alamat IP, jenis browser, URL yang diminta, dan waktu untuk menyajikan situs dan melindunginya dari penyalahgunaan. Pemrosesan ini tunduk pada ketentuan dan kebijakan privasi penyedia hosting itu sendiri."] },
-      { "title": "Iklan", "paragraphs": ["Jika iklan diaktifkan, situs memuat Google AdSense. Google dan mitranya dapat menggunakan cookie atau teknologi serupa untuk menayangkan, mempersonalisasi (jika diizinkan), dan mengukur iklan, serta mencegah penipuan. Pelajari lebih lanjut di https://policies.google.com/technologies/partner-sites dan kelola personalisasi iklan di https://myadcenter.google.com.", "Pengunjung dari Wilayah Ekonomi Eropa, Inggris, dan Swiss akan melihat pesan persetujuan dari platform pengelolaan persetujuan yang tersertifikasi Google bila diwajibkan, dan dapat mengubah pilihan mereka nanti melalui pesan tersebut. Skrip iklan adalah kode pihak ketiga yang berjalan di halaman berdasarkan kebijakan Google sendiri."] },
-      { "title": "Analitik", "paragraphs": ["Saat ini kami tidak menggunakan alat analitik atau pelacakan apa pun. Jika hal ini berubah, kami akan memperbarui kebijakan ini terlebih dahulu."] },
-      { "title": "Hak Anda", "paragraphs": ["Tergantung tempat tinggal Anda, undang-undang seperti GDPR, UK GDPR, atau undang-undang privasi California dapat memberi Anda hak untuk mengakses, memperbaiki, menghapus, atau menolak pemrosesan data pribadi. Karena kami tidak menyimpan isi kode QR atau data akun Anda, sebagian besar data terkait pembuat kode hanya ada di perangkat Anda. Untuk data yang diproses oleh penyedia hosting kami atau oleh Google, Anda juga dapat menggunakan alat dan kontak mereka sendiri."] },
-      { "title": "Anak-anak", "paragraphs": ["Situs ini tidak ditujukan bagi anak di bawah 13 tahun (atau usia minimum yang berlaku di negara Anda), dan kami tidak secara sengaja mengumpulkan data pribadi mereka."] },
-      { "title": "Perubahan kebijakan ini", "paragraphs": ["Kami dapat memperbarui kebijakan ini ketika situs berubah. Tanggal di bagian atas menunjukkan revisi terbaru."] },
-      { "title": "Kontak", "paragraphs": ["{contact}"] }
+      {
+        "title": "Ringkasan",
+        "paragraphs": [
+          "Isi kode QR dan logo diproses di browser Anda dan tidak dikirim ke server kami. Kami tidak menyediakan akun dan tidak menggunakan alat analitik. Penyedia hosting kami memproses data teknis standar untuk menyajikan situs, dan jika iklan diaktifkan, Google dapat memproses data untuk menampilkan iklan, dengan persetujuan Anda bila diwajibkan."
+        ]
+      },
+      {
+        "title": "Isi kode QR dan logo",
+        "paragraphs": [
+          "Teks, tautan, detail Wi-Fi, detail kontak, dan logo yang Anda masukkan hanya digunakan di dalam browser untuk menggambar kode QR. Situs web ini tidak dikonfigurasi untuk mengirim isi tersebut ke backend, alat analitik, log, atau layanan pelacakan kesalahan. Pembuat kode tidak memasukkan isi Anda ke URL halaman, sehingga isi tersebut tidak muncul dalam permintaan ke penyedia hosting kami."
+        ]
+      },
+      {
+        "title": "Data yang disimpan di perangkat Anda",
+        "paragraphs": [
+          "Kami menggunakan penyimpanan lokal browser Anda untuk:"
+        ],
+        "items": [
+          "tema Anda (gelap atau terang), pilihan bahasa, dan apakah Anda telah menutup saran bahasa;",
+          "riwayat kode QR — hanya jika Anda mengaktifkannya. Riwayat menyimpan hingga 10 item. Kata sandi Wi-Fi hanya disimpan jika Anda mengaktifkan opsi terpisah. Menonaktifkan riwayat akan menghapus item yang tersimpan, dan Anda dapat menghapus satu item atau semuanya kapan saja."
+        ],
+        "after": "Data ini tetap berada di perangkat Anda dan tidak dikirim kepada kami. Anda juga dapat menghapusnya dengan membersihkan data situs di browser."
+      },
+      {
+        "title": "Hosting dan log server",
+        "paragraphs": [
+          "Situs ini di-hosting oleh Vercel. Saat browser Anda meminta halaman, penyedia hosting memproses informasi teknis seperti alamat IP, jenis browser, URL yang diminta, dan waktu untuk menyajikan situs dan melindunginya dari penyalahgunaan. Pemrosesan ini tunduk pada ketentuan dan kebijakan privasi penyedia hosting itu sendiri."
+        ]
+      },
+      {
+        "title": "Iklan",
+        "paragraphs": [
+          "Jika iklan diaktifkan, situs memuat Google AdSense. Google dan mitranya dapat menggunakan cookie atau teknologi serupa untuk menayangkan, mempersonalisasi (jika diizinkan), dan mengukur iklan, serta mencegah penipuan. Pelajari lebih lanjut di https://policies.google.com/technologies/partner-sites dan kelola personalisasi iklan di https://myadcenter.google.com.",
+          "Pengunjung dari Wilayah Ekonomi Eropa, Inggris, dan Swiss akan melihat pesan persetujuan dari platform pengelolaan persetujuan yang tersertifikasi Google bila diwajibkan, dan dapat mengubah pilihan mereka nanti melalui pesan tersebut. Skrip iklan adalah kode pihak ketiga yang berjalan di halaman berdasarkan kebijakan Google sendiri."
+        ]
+      },
+      {
+        "title": "Donasi sukarela",
+        "paragraphs": [
+          "Berdonasi bersifat opsional. Jika Anda berdonasi, PayPal memproses pembayaran dan detail pembayaran Anda berdasarkan pernyataan privasinya sendiri (https://www.paypal.com/myaccount/privacy/privacyhub). Saat checkout PayPal ditampilkan, skrip PayPal hanya dimuat setelah Anda mengeklik tombol donasi.",
+          "Untuk mengonfirmasi pembayaran dan mencegah duplikasi, server situs ini mencatat ID pesanan dan ID capture PayPal, jumlah, mata uang, status pembayaran, dan waktu di database yang di-hosting, serta mengirimkan kepada pengelola situs pesan Telegram yang hanya berisi jumlah terverifikasi, mata uang, ID capture, dan waktu. Kami tidak menyimpan nama, alamat email, atau detail kartu Anda. Jika yang ditampilkan adalah tautan PayPal.Me, pembayaran sepenuhnya terjadi di PayPal dan situs ini tidak menerima data pembayaran apa pun."
+        ]
+      },
+      {
+        "title": "Analitik",
+        "paragraphs": [
+          "Saat ini kami tidak menggunakan alat analitik atau pelacakan apa pun. Jika hal ini berubah, kami akan memperbarui kebijakan ini terlebih dahulu."
+        ]
+      },
+      {
+        "title": "Hak Anda",
+        "paragraphs": [
+          "Tergantung tempat tinggal Anda, undang-undang seperti GDPR, UK GDPR, atau undang-undang privasi California dapat memberi Anda hak untuk mengakses, memperbaiki, menghapus, atau menolak pemrosesan data pribadi. Karena kami tidak menyimpan isi kode QR atau data akun Anda, sebagian besar data terkait pembuat kode hanya ada di perangkat Anda. Untuk data yang diproses oleh penyedia hosting kami atau oleh Google, Anda juga dapat menggunakan alat dan kontak mereka sendiri."
+        ]
+      },
+      {
+        "title": "Anak-anak",
+        "paragraphs": [
+          "Situs ini tidak ditujukan bagi anak di bawah 13 tahun (atau usia minimum yang berlaku di negara Anda), dan kami tidak secara sengaja mengumpulkan data pribadi mereka."
+        ]
+      },
+      {
+        "title": "Perubahan kebijakan ini",
+        "paragraphs": [
+          "Kami dapat memperbarui kebijakan ini ketika situs berubah. Tanggal di bagian atas menunjukkan revisi terbaru."
+        ]
+      },
+      {
+        "title": "Kontak",
+        "paragraphs": [
+          "{contact}"
+        ]
+      }
     ]
   },
   "terms": {
     "heading": "Ketentuan Layanan",
     "intro": "Ketentuan ini berlaku untuk penggunaan NoRedirectQR (noredirectqr.com) yang dikelola oleh {operator}. Dengan menggunakan situs ini, Anda menyetujuinya.",
     "sections": [
-      { "title": "Layanan", "paragraphs": ["NoRedirectQR memungkinkan Anda membuat kode QR statis di browser secara gratis, tanpa akun. Kode berisi konten Anda secara langsung. Kami tidak menambahkan pengalihan, tanggal kedaluwarsa, atau watermark."] },
-      { "title": "Konten dan tanggung jawab Anda", "paragraphs": ["Anda bertanggung jawab atas isi yang Anda enkode dan cara Anda menggunakan kode tersebut. Jangan gunakan layanan ini untuk konten ilegal, phishing, malware, atau untuk melanggar hak orang lain, termasuk merek dagang yang tidak boleh Anda gunakan sebagai logo."] },
-      { "title": "Pengujian dan kesesuaian", "paragraphs": ["Keterbacaan bergantung pada isi, warna, logo, ukuran, kualitas cetak, dan perangkat pemindai. Kami tidak menjamin kode apa pun dapat dipindai dalam setiap situasi. Uji kode Anda sebelum mencetak atau menyebarkannya."] },
-      { "title": "Tujuan di luar kendali kami", "paragraphs": ["Kami tidak mengendalikan situs web atau konten lain yang Anda enkode. Semua itu dapat berubah, mengalihkan, atau tidak tersedia kapan saja, yang dapat memengaruhi kode yang sudah dicetak."] },
-      { "title": "Penggunaan kode yang dibuat", "paragraphs": ["Anda boleh menggunakan kode QR yang Anda buat untuk keperluan pribadi dan komersial. Kami tidak mengklaim kepemilikan atas kode tersebut. Desain, teks, dan kode situs web tetap menjadi milik pemegang haknya masing-masing."] },
-      { "title": "Tanpa jaminan", "paragraphs": ["Layanan disediakan \"sebagaimana adanya\" dan \"sebagaimana tersedia\", tanpa jaminan apa pun, sejauh diizinkan oleh hukum."] },
-      { "title": "Batasan tanggung jawab", "paragraphs": ["Sejauh diizinkan oleh hukum yang berlaku, {operator} tidak bertanggung jawab atas kerugian tidak langsung atau konsekuensial, atau atas kerugian akibat kode yang tidak dapat dipindai, isi yang salah, atau perubahan pada situs tujuan. Tidak ada ketentuan ini yang membatasi hak Anda berdasarkan hukum perlindungan konsumen yang bersifat wajib."] },
-      { "title": "Iklan dan pihak ketiga", "paragraphs": ["Situs ini dapat menampilkan iklan dari Google AdSense. Iklan dan situs pihak ketiga yang ditautkan tunduk pada ketentuan dan kebijakan masing-masing."] },
-      { "title": "Perubahan dan ketersediaan", "paragraphs": ["Kami dapat mengubah, menangguhkan, atau menghentikan layanan, serta memperbarui ketentuan ini. Tanggal di bagian atas menunjukkan revisi terbaru. Kode yang sudah Anda unduh tetap berfungsi karena tidak bergantung pada layanan kami."] },
-      { "title": "Kontak", "paragraphs": ["{contact}"] }
+      {
+        "title": "Layanan",
+        "paragraphs": [
+          "NoRedirectQR memungkinkan Anda membuat kode QR statis di browser secara gratis, tanpa akun. Kode berisi konten Anda secara langsung. Kami tidak menambahkan pengalihan, tanggal kedaluwarsa, atau watermark."
+        ]
+      },
+      {
+        "title": "Konten dan tanggung jawab Anda",
+        "paragraphs": [
+          "Anda bertanggung jawab atas isi yang Anda enkode dan cara Anda menggunakan kode tersebut. Jangan gunakan layanan ini untuk konten ilegal, phishing, malware, atau untuk melanggar hak orang lain, termasuk merek dagang yang tidak boleh Anda gunakan sebagai logo."
+        ]
+      },
+      {
+        "title": "Pengujian dan kesesuaian",
+        "paragraphs": [
+          "Keterbacaan bergantung pada isi, warna, logo, ukuran, kualitas cetak, dan perangkat pemindai. Kami tidak menjamin kode apa pun dapat dipindai dalam setiap situasi. Uji kode Anda sebelum mencetak atau menyebarkannya."
+        ]
+      },
+      {
+        "title": "Tujuan di luar kendali kami",
+        "paragraphs": [
+          "Kami tidak mengendalikan situs web atau konten lain yang Anda enkode. Semua itu dapat berubah, mengalihkan, atau tidak tersedia kapan saja, yang dapat memengaruhi kode yang sudah dicetak."
+        ]
+      },
+      {
+        "title": "Penggunaan kode yang dibuat",
+        "paragraphs": [
+          "Anda boleh menggunakan kode QR yang Anda buat untuk keperluan pribadi dan komersial. Kami tidak mengklaim kepemilikan atas kode tersebut. Desain, teks, dan kode situs web tetap menjadi milik pemegang haknya masing-masing."
+        ]
+      },
+      {
+        "title": "Tanpa jaminan",
+        "paragraphs": [
+          "Layanan disediakan \"sebagaimana adanya\" dan \"sebagaimana tersedia\", tanpa jaminan apa pun, sejauh diizinkan oleh hukum."
+        ]
+      },
+      {
+        "title": "Batasan tanggung jawab",
+        "paragraphs": [
+          "Sejauh diizinkan oleh hukum yang berlaku, {operator} tidak bertanggung jawab atas kerugian tidak langsung atau konsekuensial, atau atas kerugian akibat kode yang tidak dapat dipindai, isi yang salah, atau perubahan pada situs tujuan. Tidak ada ketentuan ini yang membatasi hak Anda berdasarkan hukum perlindungan konsumen yang bersifat wajib."
+        ]
+      },
+      {
+        "title": "Iklan dan pihak ketiga",
+        "paragraphs": [
+          "Situs ini dapat menampilkan iklan dari Google AdSense. Iklan dan situs pihak ketiga yang ditautkan tunduk pada ketentuan dan kebijakan masing-masing.",
+          "Donasi bersifat sukarela. Donasi bukan pembelian produk atau layanan apa pun dan tidak menjamin situs akan tetap tersedia."
+        ]
+      },
+      {
+        "title": "Perubahan dan ketersediaan",
+        "paragraphs": [
+          "Kami dapat mengubah, menangguhkan, atau menghentikan layanan, serta memperbarui ketentuan ini. Tanggal di bagian atas menunjukkan revisi terbaru. Kode yang sudah Anda unduh tetap berfungsi karena tidak bergantung pada layanan kami."
+        ]
+      },
+      {
+        "title": "Kontak",
+        "paragraphs": [
+          "{contact}"
+        ]
+      }
     ]
   },
   "footer": {

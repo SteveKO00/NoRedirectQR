@@ -1,4 +1,4 @@
-# Hướng dẫn triển khai NoRedirectQR: Vercel, tên miền, AdSense, CMP và Google Search Console
+# Hướng dẫn triển khai NoRedirectQR: Vercel, tên miền, AdSense, CMP, Google Search Console và ủng hộ (PayPal)
 
 > **Lưu ý quan trọng về độ chính xác.** Khi viết tài liệu này, môi trường làm việc **không truy cập được**
 > support.google.com và vercel.com (bị chặn mạng), nên các bước dưới đây được viết từ hiểu biết về các trang hướng dẫn
@@ -18,7 +18,7 @@ Code đã chạy được, nhưng các thông tin sau **chỉ bạn mới cung c
 | Việc | Ở đâu | Ghi chú |
 | --- | --- | --- |
 | Tên người/đơn vị vận hành | biến `NEXT_PUBLIC_OPERATOR_NAME` | Hiện trong Chính sách quyền riêng tư và Điều khoản. Để trống thì hiển thị "the operator of noredirectqr.com". |
-| Email liên hệ công khai | biến `NEXT_PUBLIC_CONTACT_EMAIL` | Nên là email thật bạn đọc thường xuyên. AdSense và nhiều luật yêu cầu có cách liên hệ. Để trống thì trang Liên hệ ghi "chưa công bố". |
+| Email liên hệ công khai | `lib/site.ts` (mặc định `noredirectqr@gmail.com`), có thể ghi đè bằng `NEXT_PUBLIC_CONTACT_EMAIL` | Đã đặt theo email bạn cung cấp. Hãy đọc hộp thư này thường xuyên. |
 | Rà soát bản dịch | `messages/*.json` | 14 ngôn ngữ ngoài tiếng Anh được dịch bằng AI. **Cần người thông thạo rà soát**, nhất là trang Privacy và Terms. |
 | Rà soát nội dung pháp lý | `messages/en.json` → `privacy`, `terms` | Đây là bản nháp mô tả đúng tính năng hiện có, **không phải tư vấn pháp lý**. Chưa có điều khoản luật áp dụng/tòa án (governing law) vì phụ thuộc nơi bạn đăng ký. Nếu nhắm người dùng Đức, cân nhắc trang Impressum. Nên hỏi luật sư nếu có điều kiện. |
 | Ngày cập nhật nội dung | `lib/site.ts` → `CONTENT_LAST_UPDATED` | Sửa khi bạn sửa Privacy/Terms. |
@@ -222,6 +222,104 @@ https://search.google.com/test/rich-results và https://validator.schema.org.
 
 ## 6. Những gì cố ý không có
 
-- Không có analytics, không có mạng quảng cáo ngoài AdSense, không có backend lưu nội dung QR.
+- Không có analytics, không có mạng quảng cáo ngoài AdSense, không có backend lưu nội dung QR. Phần server duy nhất là
+  API ủng hộ (mục 7), mặc định tắt.
 - `robots.txt` không chặn crawler nào (kể cả crawler AI). Nếu muốn chặn crawler cụ thể, sửa `app/robots.ts` và
   ghi chú lại lý do.
+
+---
+
+## 7. Ủng hộ qua PayPal và thông báo Telegram
+
+> **Trạng thái hiện tại:** code đã có và đã được kiểm thử tự động (PayPal/Telegram giả lập, Postgres chạy trong bộ
+> nhớ). **Chưa cấu hình, chưa chạy thật, chưa thử với PayPal sandbox thật** (môi trường làm việc không truy cập được
+> PayPal). Trên Vercel, phần ủng hộ đang **tắt**. Chi tiết kỹ thuật: `docs/PAYMENT_FLOW.md`.
+>
+> Các trang hướng dẫn của PayPal, Telegram, Neon và Vercel có thể đổi tên menu. Các bước dưới đây chưa được đối chiếu
+> trực tiếp với giao diện mới nhất. **Không bao giờ gửi token, client secret, mật khẩu hay chuỗi kết nối database vào
+> chat** — chỉ dán chúng vào Vercel (Settings → Environment Variables, đánh dấu *Sensitive*).
+
+Có hai cách:
+
+- **Cách đơn giản — liên kết PayPal.Me:** chỉ cần đặt `NEXT_PUBLIC_PAYPAL_ME_HANDLE` (ví dụ `mrkopaypal`, không có
+  `@`) rồi Redeploy. Không cần database hay Telegram. Nhược điểm: trang web **không** biết ai đã trả tiền, không gửi
+  Telegram, không hiện lời cảm ơn. Hãy tự kiểm tra trên PayPal rằng handle này đúng là tài khoản nhận tiền của bạn.
+- **Cách đầy đủ — thanh toán có xác minh** (các bước 7.1–7.7 bên dưới).
+
+### 7.1 Database (cần bạn duyệt chi phí)
+
+Cần một Postgres. Đề xuất **Neon gói Free**: theo tài liệu Neon lúc viết, không cần thẻ, 1 GB lưu trữ/dự án; khi vượt
+hạn mức thì compute bị tạm dừng (không tự tính tiền). Chưa tạo database nào — chỉ tạo khi bạn đồng ý.
+
+1. Tạo tài khoản và project tại https://console.neon.tech (hoặc qua Vercel → Storage → Marketplace → Neon).
+2. Lấy **connection string** dạng `postgresql://…?sslmode=require`.
+3. Đặt vào Vercel biến `DATABASE_URL` (Sensitive). Bảng được tạo tự động ở lần dùng đầu.
+
+### 7.2 PayPal — ứng dụng REST (bắt đầu với Sandbox)
+
+1. Đăng nhập https://developer.paypal.com bằng tài khoản PayPal nhận tiền (nên là tài khoản Business).
+2. **Apps & Credentials** → chọn **Sandbox** → **Create App** (loại Merchant). Ghi lại **Client ID** và **Secret**.
+3. Trong Sandbox → **Sandbox accounts**: có sẵn một tài khoản business (người nhận) và một tài khoản personal (người
+   trả) để thử.
+4. **Merchant ID**: là mã của tài khoản business sở hữu app (sandbox: xem trong chi tiết sandbox business account;
+   live: PayPal → Account Settings → Business information → *PayPal Merchant ID*). Đây là thứ dùng để xác minh người
+   nhận — tên người dùng `@mrkopaypal` không đủ để chứng minh.
+
+### 7.3 PayPal — webhook
+
+1. Trong app vừa tạo → **Webhooks** → **Add Webhook**.
+2. URL: `https://<tên-miền-của-bạn>/api/paypal/webhook` (ví dụ `https://noredirectqr.com/api/paypal/webhook`). URL phải
+   truy cập công khai: nếu dùng địa chỉ `*.vercel.app` đang bật Vercel Authentication, PayPal sẽ bị chặn — hãy dùng
+   tên miền chính hoặc cấu hình ngoại lệ.
+3. Chọn sự kiện: `Payment capture completed`, `Payment capture pending`, `Payment capture denied`,
+   `Payment capture declined`, `Payment capture refunded`, `Payment capture reversed`, `Checkout order approved`
+   (`PAYMENT.CAPTURE.*`, `CHECKOUT.ORDER.APPROVED`).
+4. Lưu, rồi ghi lại **Webhook ID**.
+
+### 7.4 Telegram bot và chat ID
+
+1. Mở Telegram, nhắn **@BotFather** → `/newbot` (hoặc dùng bot đã có **@NoRedirectQR_Notify_Bot** nếu bạn sở hữu
+   nó: `/mybots` → chọn bot → *API Token*). Token có dạng `123456789:AA…`. Giữ bí mật.
+2. Mở cuộc trò chuyện với bot của bạn và gửi một tin bất kỳ (ví dụ `/start`).
+3. Trên máy của bạn, mở trình duyệt tới `https://api.telegram.org/bot<TOKEN>/getUpdates` (thay `<TOKEN>`). Tìm
+   `"chat":{"id": …}` — số đó là **chat ID**. Đừng chụp màn hình trang này gửi cho ai.
+4. Muốn nhận thông báo trong nhóm: thêm bot vào nhóm, gửi một tin trong nhóm, chat ID của nhóm là số âm.
+
+### 7.5 Biến môi trường trên Vercel (Sandbox)
+
+Project → Settings → Environment Variables. Biến bí mật đánh dấu **Sensitive**. Nên đặt cho **Preview** trước để thử.
+
+| Biến | Giá trị |
+| --- | --- |
+| `NEXT_PUBLIC_DONATIONS_CHECKOUT` | `true` |
+| `NEXT_PUBLIC_PAYPAL_CLIENT_ID` | Client ID sandbox |
+| `DONATIONS_ENABLED` | `true` |
+| `PAYPAL_ENV` | `sandbox` |
+| `PAYPAL_CLIENT_SECRET` | Secret sandbox (Sensitive) |
+| `PAYPAL_WEBHOOK_ID` | Webhook ID sandbox |
+| `PAYPAL_MERCHANT_ID` | Merchant ID của tài khoản business sandbox |
+| `DATABASE_URL` | connection string (Sensitive) |
+| `TELEGRAM_BOT_TOKEN` | token bot (Sensitive) |
+| `TELEGRAM_CHAT_ID` | chat ID |
+
+Sau đó **Redeploy**. Thiếu hoặc sai định dạng bất kỳ biến server nào → API trả 503, trang báo lỗi, không ai bị trừ tiền.
+
+### 7.6 Thử nghiệm Sandbox (bắt buộc trước khi chạy thật)
+
+1. Mở trang, chọn số tiền, bấm nút ủng hộ, đăng nhập bằng tài khoản *personal* sandbox và thanh toán.
+2. Kỳ vọng: trang hiện "Cảm ơn bạn đã ủng hộ NoRedirectQR."; Telegram nhận **một** tin có "SANDBOX TEST", số tiền,
+   mã capture và thời gian.
+3. Thử thêm: bấm hủy trong cửa sổ PayPal (không có lời cảm ơn, không có Telegram); gửi lại webhook từ trang
+   developer (*Webhooks events* → *Resend*) — không được có tin Telegram thứ hai.
+4. Xem log: Vercel → Project → Logs, lọc `donations`. Log không chứa secret.
+
+### 7.7 Chuyển sang Live
+
+1. developer.paypal.com → **Live** → tạo app live, webhook live (cùng URL, cùng sự kiện).
+2. Đổi trên Vercel (Production): `PAYPAL_ENV=live`, Client ID/Secret/Webhook ID/Merchant ID **live**.
+3. Redeploy, tự ủng hộ một khoản nhỏ để kiểm tra, rồi hoàn tiền nếu muốn.
+4. Trước khi công khai rộng: cân nhắc bật giới hạn tần suất (Vercel Firewall → Rate limiting) cho
+   `/api/donations/orders`.
+5. Cập nhật Chính sách quyền riêng tư nếu muốn ghi rõ tên nhà cung cấp database.
+
+Tắt khẩn cấp: đặt `DONATIONS_ENABLED` khác `true` (hoặc xóa) rồi Redeploy — sau khi bản mới chạy, API ngừng xử lý (trả 503).

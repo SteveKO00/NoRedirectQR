@@ -1,9 +1,58 @@
 import { AdSlot } from "@/components/ads/AdSlot";
 import { JsonLd } from "@/components/content/JsonLd";
+import { DonationSection } from "@/components/donate/DonationSection";
 import { QrGenerator } from "@/components/generator/QrGenerator";
 import { localeInfo, localePath, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { adsense, SITE_NAME, SITE_URL } from "@/lib/site";
+import { adsense, donations, SITE_NAME, SITE_URL } from "@/lib/site";
+import type { ReactNode } from "react";
+
+/** Chevron that points down when closed and up when the parent <details> (class "group") is open. */
+function Chevron({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 20 20"
+      className={`h-5 w-5 shrink-0 text-accent transition-transform group-open:rotate-180 ${className}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
+      <path d="m5 7.5 5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/**
+ * Independently collapsible content section (native <details>, closed by default).
+ * The content stays in the server-rendered HTML; the heading lives inside <summary>, so the
+ * toggle is keyboard accessible and screen readers announce its expanded/collapsed state.
+ */
+function CollapsibleSection({ id, heading, children }: { id: string; heading: string; children: ReactNode }) {
+  return (
+    <section aria-labelledby={id}>
+      <details className="group">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl py-1 [&::-webkit-details-marker]:hidden">
+          <h2 id={id} className="text-2xl font-semibold tracking-tight sm:text-3xl">
+            {heading}
+          </h2>
+          <Chevron className="h-6 w-6" />
+        </summary>
+        {children}
+      </details>
+    </section>
+  );
+}
+
+/** Inserts line-break opportunities after "?" and before "&" in URL-like text, without changing the text. */
+function breakAtSeparators(text: string): ReactNode[] {
+  const out: ReactNode[] = [];
+  text.split(/(?=&)|(?<=\?)/).forEach((part, i) => {
+    if (i > 0) out.push(<wbr key={`w${i}`} />);
+    out.push(part);
+  });
+  return out;
+}
 
 export async function HomePage({ locale }: { locale: Locale }) {
   const dict = await getDictionary(locale);
@@ -53,23 +102,43 @@ export async function HomePage({ locale }: { locale: Locale }) {
           <h1 className="mt-4 max-w-3xl text-3xl leading-tight font-bold tracking-tight text-balance sm:text-5xl">
             {dict.hero.title}
           </h1>
-          <p className="mt-4 max-w-2xl text-lg text-balance sm:text-xl">
-            <span className="text-gradient font-semibold">{dict.hero.tagline}</span>
-          </p>
-          <ul className="mt-6 grid max-w-4xl gap-3 sm:grid-cols-3">
-            {dict.hero.points.map((p) => (
-              <li key={p} className="flex gap-2 text-sm text-muted">
-                <svg aria-hidden="true" viewBox="0 0 20 20" className="mt-0.5 h-4 w-4 shrink-0 text-accent" fill="none" stroke="currentColor" strokeWidth="2.2">
-                  <path d="m4.5 10.5 3.5 3.5 7.5-8" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <span>{p}</span>
-              </li>
-            ))}
-          </ul>
+          <details className="group mt-4 max-w-4xl">
+            <summary className="inline-flex max-w-2xl cursor-pointer list-none items-start gap-2 rounded-lg text-lg text-balance sm:text-xl [&::-webkit-details-marker]:hidden">
+              <span className="text-gradient font-semibold">{dict.hero.tagline}</span>
+              <Chevron className="mt-1 sm:mt-1.5" />
+            </summary>
+            <ul className="mt-6 grid max-w-4xl gap-3 sm:grid-cols-3">
+              {dict.hero.points.map((p) => (
+                <li key={p} className="flex gap-2 text-sm text-muted">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 20 20"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                  >
+                    <path d="m4.5 10.5 3.5 3.5 7.5-8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  <span>{p}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
           <div className="mt-7 flex flex-wrap items-center gap-4">
-            <a href="#generator" className="btn-primary inline-flex items-center gap-2 rounded-lg px-5 py-3 font-semibold transition-colors">
+            <a
+              href="#generator"
+              className="btn-primary inline-flex items-center gap-2 rounded-lg px-5 py-3 font-semibold transition-colors"
+            >
               {dict.hero.cta}
-              <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4 rtl:rotate-180" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 20 20"
+                className="h-4 w-4 rtl:rotate-180"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
                 <path d="M4 10h12m0 0-4-4m4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </a>
@@ -83,14 +152,12 @@ export async function HomePage({ locale }: { locale: Locale }) {
       <AdSlot client={adsense.client} slot={adsense.slotTool} label={dict.ads.label} />
 
       {/* ---------- Guide ---------- */}
-      <div id="guide" className="mx-auto mt-20 max-w-4xl scroll-mt-20 space-y-20 px-4 sm:px-6">
-        <section aria-labelledby="compare-heading">
-          <h2 id="compare-heading" className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            {c.comparison.heading}
-          </h2>
+      <div id="guide" className="mx-auto mt-20 max-w-4xl scroll-mt-20 space-y-10 px-4 sm:px-6">
+        <CollapsibleSection id="compare-heading" heading={c.comparison.heading}>
           <p className="mt-3 text-muted">{c.comparison.intro}</p>
-          <div className="card mt-6 overflow-x-auto">
-            <table className="w-full min-w-[560px] text-start text-sm">
+          {/* Desktop/tablet: table. Hidden with display:none on small screens, which also hides it from assistive tech. */}
+          <div className="card mt-6 hidden overflow-x-auto sm:block">
+            <table className="w-full text-start text-sm">
               <thead>
                 <tr className="border-b border-line bg-soft">
                   {c.comparison.headers.map((hd, i) => (
@@ -113,18 +180,38 @@ export async function HomePage({ locale }: { locale: Locale }) {
               </tbody>
             </table>
           </div>
+          {/* Mobile: the same data as stacked cards, one per QR type. */}
+          <div className="mt-6 grid gap-4 sm:hidden">
+            {[1, 2].map((col) => (
+              <div
+                key={col}
+                className={col === 1 ? "card border-accent/50 p-4" : "card p-4"}
+                data-testid={col === 1 ? "compare-card-static" : "compare-card-dynamic"}
+              >
+                <h3 className={col === 1 ? "font-semibold text-accent" : "font-semibold"}>{c.comparison.headers[col]}</h3>
+                <dl className="mt-3 divide-y divide-line text-sm">
+                  {c.comparison.rows.map((row) => (
+                    <div key={row[0]} className="py-2.5">
+                      <dt className="font-medium">{row[0]}</dt>
+                      <dd className={col === 1 ? "mt-1" : "mt-1 text-muted"}>{row[col]}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+          </div>
           <p className="mt-6">{c.comparison.conclusion}</p>
-        </section>
+        </CollapsibleSection>
 
-        <section aria-labelledby="testing-heading">
-          <h2 id="testing-heading" className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            {c.testing.heading}
-          </h2>
+        <CollapsibleSection id="testing-heading" heading={c.testing.heading}>
           <ol className="mt-6 grid gap-4 sm:grid-cols-2">
             {c.testing.steps.map((s, i) => (
               <li key={s.title} className="card p-5">
                 <p className="flex items-center gap-3 font-semibold">
-                  <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-soft text-sm text-accent">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-soft text-sm text-accent"
+                  >
                     {i + 1}
                   </span>
                   {s.title}
@@ -133,7 +220,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
               </li>
             ))}
           </ol>
-        </section>
+        </CollapsibleSection>
       </div>
 
       <AdSlot client={adsense.client} slot={adsense.slotContent} label={dict.ads.label} />
@@ -145,14 +232,18 @@ export async function HomePage({ locale }: { locale: Locale }) {
           </h2>
           <div className="prose-block mt-4">
             {c.utm.paragraphs.map((p) => (
-              <p key={p}>{p}</p>
+              <p key={p}>{breakAtSeparators(p)}</p>
             ))}
           </div>
           <figure className="card mt-6 p-4">
             <figcaption className="text-xs font-medium text-muted">{c.utm.exampleLabel}</figcaption>
-            <code dir="ltr" className="mt-2 block font-mono text-sm break-all">
-              https://example.com/menu?utm_source=flyer&amp;utm_medium=qr&amp;utm_campaign=spring_sale
-            </code>
+            {/* Breaks only after "?" and before "&"; scrolls horizontally instead of splitting a parameter. */}
+            <pre
+              dir="ltr"
+              className="mt-2 overflow-x-auto font-mono text-sm whitespace-pre-wrap [overflow-wrap:normal] [word-break:normal]"
+            >
+              <code>{breakAtSeparators("https://example.com/menu?utm_source=flyer&utm_medium=qr&utm_campaign=spring_sale")}</code>
+            </pre>
           </figure>
         </section>
 
@@ -174,6 +265,15 @@ export async function HomePage({ locale }: { locale: Locale }) {
             ))}
           </div>
         </section>
+
+        {donations.mode !== "off" && (
+          <DonationSection
+            t={dict.donate}
+            mode={donations.mode}
+            clientId={donations.paypalClientId}
+            paypalMeHandle={donations.paypalMeHandle}
+          />
+        )}
       </div>
     </>
   );

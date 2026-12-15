@@ -165,7 +165,8 @@
       "png": "Download PNG",
       "svg": "Download SVG",
       "copy": "Copy image",
-      "svgNote": "SVG is vector and ideal for print. When a logo is added, it is embedded inside the SVG as a PNG image; some older editors or plotters may not display embedded images."
+      "svgNote": "SVG is vector and ideal for print. When a logo is added, it is embedded inside the SVG as a PNG image; some older editors or plotters may not display embedded images.",
+      "quickPng": "Download PNG ({size} px)"
     },
     "status": {
       "downloaded": "Downloaded {file}.",
@@ -228,31 +229,101 @@
   "ads": {
     "label": "Advertisement"
   },
+  "donate": {
+    "heading": "Support NoRedirectQR",
+    "text": "Your support helps keep NoRedirectQR free and running. Donating is completely optional: every feature stays free, with or without a donation.",
+    "amountLabel": "Amount (USD)",
+    "customLabel": "Other amount",
+    "start": "Donate with PayPal",
+    "loading": "Loading PayPal…",
+    "processing": "Confirming your payment with PayPal…",
+    "completed": "Thank you for supporting NoRedirectQR.",
+    "pending": "PayPal reports this payment as pending, so it has not been confirmed yet. You don't need to do anything else on this page.",
+    "failed": "The payment was not completed, so no donation was recorded.",
+    "cancelled": "Payment cancelled. No donation was made.",
+    "unverified": "We could not confirm this payment. If you were charged, please contact us and include your PayPal transaction ID.",
+    "unknown": "The payment status is not available yet. Please check your PayPal account; no donation has been confirmed on this page.",
+    "error": "PayPal could not be loaded or the request failed. Please try again later.",
+    "invalidAmount": "Enter an amount between {min} and {max} USD.",
+    "linkButton": "Donate via PayPal",
+    "linkNote": "Opens PayPal in a new tab. This site does not receive a payment confirmation for these payments, so no thank-you message is shown here.",
+    "processorNote": "Payments are processed by PayPal. PayPal's script only loads after you click the donation button."
+  },
   "content": {
     "comparison": {
       "heading": "Static vs. dynamic QR codes",
       "intro": "Both types are useful. The difference is where the information lives and who you depend on after printing.",
-      "headers": ["", "Static QR code (this tool)", "Dynamic QR code"],
+      "headers": [
+        "",
+        "Static QR code (this tool)",
+        "Dynamic QR code"
+      ],
       "rows": [
-        ["Where the data lives", "Inside the code itself", "On the provider's server; the code holds a short link that forwards visitors"],
-        ["Edit after printing", "Not possible — you reprint", "Usually possible from a dashboard"],
-        ["Depends on a third party", "No dependency on the generator after download", "Works while the provider's service and your account stay active"],
-        ["Scan statistics", "None built in; use UTM tags with your own analytics", "Usually built in"],
-        ["Cost", "Free here", "Varies: some offer free tiers, others charge"],
-        ["Privacy", "Scanners go straight to your content", "Each scan passes through the provider's redirect server"],
-        ["Code size", "More data makes a denser code", "A short link keeps the code simple"]
+        [
+          "Where the data lives",
+          "Inside the code itself",
+          "On the provider's server; the code holds a short link that forwards visitors"
+        ],
+        [
+          "Edit after printing",
+          "Not possible — you reprint",
+          "Usually possible from a dashboard"
+        ],
+        [
+          "Depends on a third party",
+          "No dependency on the generator after download",
+          "Works while the provider's service and your account stay active"
+        ],
+        [
+          "Scan statistics",
+          "None built in; use UTM tags with your own analytics",
+          "Usually built in"
+        ],
+        [
+          "Cost",
+          "Free here",
+          "Varies: some offer free tiers, others charge"
+        ],
+        [
+          "Privacy",
+          "Scanners go straight to your content",
+          "Each scan passes through the provider's redirect server"
+        ],
+        [
+          "Code size",
+          "More data makes a denser code",
+          "A short link keeps the code simple"
+        ]
       ],
       "conclusion": "Choose a dynamic code if you need to change the destination or want built-in scan statistics and you trust the provider. Choose a static code when you want it to work without depending on any QR service. Tip: if you need flexibility with a static code, encode a URL on a domain you control — you can then change where that page leads yourself."
     },
     "testing": {
       "heading": "How to create and test a QR code before printing",
       "steps": [
-        { "title": "Check the exact content", "text": "Under the preview, read the text that is actually encoded. Confirm the link, Wi-Fi name and password are correct." },
-        { "title": "Scan with different devices", "text": "Test with at least two phones, for example an iPhone camera and an Android camera or Google Lens. Open the link and make sure the destination loads on mobile." },
-        { "title": "Keep contrast and quiet zone", "text": "Dark code on a light background scans best. Keep the white border around the code and avoid placing it on busy images." },
-        { "title": "Choose the right file", "text": "Use SVG for professional print and large formats, or a 2048 px PNG for documents and slides." },
-        { "title": "Size for the scanning distance", "text": "As a rough rule, make the code at least 2 cm (0.8 in) wide and about one-tenth of the scanning distance. Long content needs a larger print." },
-        { "title": "Print a proof first", "text": "Print one sample on the real material, check glossy reflections, and scan it in realistic lighting before printing in quantity." }
+        {
+          "title": "Check the exact content",
+          "text": "Under the preview, read the text that is actually encoded. Confirm the link, Wi-Fi name and password are correct."
+        },
+        {
+          "title": "Scan with different devices",
+          "text": "Test with at least two phones, for example an iPhone camera and an Android camera or Google Lens. Open the link and make sure the destination loads on mobile."
+        },
+        {
+          "title": "Keep contrast and quiet zone",
+          "text": "Dark code on a light background scans best. Keep the white border around the code and avoid placing it on busy images."
+        },
+        {
+          "title": "Choose the right file",
+          "text": "Use SVG for professional print and large formats, or a 2048 px PNG for documents and slides."
+        },
+        {
+          "title": "Size for the scanning distance",
+          "text": "As a rough rule, make the code at least 2 cm (0.8 in) wide and about one-tenth of the scanning distance. Long content needs a larger print."
+        },
+        {
+          "title": "Print a proof first",
+          "text": "Print one sample on the real material, check glossy reflections, and scan it in realistic lighting before printing in quantity."
+        }
       ]
     },
     "utm": {
@@ -267,14 +338,38 @@
     "faq": {
       "heading": "Frequently asked questions",
       "items": [
-        { "q": "What is a static QR code? Does it expire?", "a": "A static QR code stores your content directly in its pattern. NoRedirectQR imposes no expiration date and cannot switch it off. However, if the code contains a link, the website it points to can still change, redirect or be taken offline by its owner." },
-        { "q": "Does NoRedirectQR store my QR content or Wi-Fi password?", "a": "No. Codes are generated in your browser, and the content and logos are not sent to our server, analytics or error tracking. History is off by default; if you enable it, items are stored only in your browser, and Wi-Fi passwords are saved only if you turn on a separate option." },
-        { "q": "What is the difference between static and dynamic QR codes?", "a": "A static code contains the data itself and can't be edited after printing. A dynamic code contains a short link to a provider's server, so the destination can be changed and scans counted, but it relies on that provider staying available." },
-        { "q": "Why can a QR code with a logo or custom colors be hard to scan?", "a": "Scanners need strong contrast between dark modules and a light background. A logo hides part of the pattern, and light colors, inverted colors or decorative dots reduce contrast. Error correction level H helps but is not a guarantee, so always test." },
-        { "q": "How should I test and print my QR code?", "a": "Scan it with several phones, open the result, use dark-on-light colors, keep the white border, export SVG or a large PNG and scan a printed proof before producing many copies." },
-        { "q": "What do UTM parameters do? Do you track scans?", "a": "UTM tags help your own website analytics attribute visits to a campaign. NoRedirectQR does not track or count scans." },
-        { "q": "Can I change a static QR code after printing?", "a": "No. The content is fixed in the printed pattern. If you encode a URL on your own domain, you can change what that page shows or where it leads." },
-        { "q": "Is it free? Can I use the codes commercially?", "a": "Yes. Creating and downloading codes is free, with no account and no watermark. You may use the codes for personal or commercial purposes, and you are responsible for the content you encode." }
+        {
+          "q": "What is a static QR code? Does it expire?",
+          "a": "A static QR code stores your content directly in its pattern. NoRedirectQR imposes no expiration date and cannot switch it off. However, if the code contains a link, the website it points to can still change, redirect or be taken offline by its owner."
+        },
+        {
+          "q": "Does NoRedirectQR store my QR content or Wi-Fi password?",
+          "a": "No. Codes are generated in your browser, and the content and logos are not sent to our server, analytics or error tracking. History is off by default; if you enable it, items are stored only in your browser, and Wi-Fi passwords are saved only if you turn on a separate option."
+        },
+        {
+          "q": "What is the difference between static and dynamic QR codes?",
+          "a": "A static code contains the data itself and can't be edited after printing. A dynamic code contains a short link to a provider's server, so the destination can be changed and scans counted, but it relies on that provider staying available."
+        },
+        {
+          "q": "Why can a QR code with a logo or custom colors be hard to scan?",
+          "a": "Scanners need strong contrast between dark modules and a light background. A logo hides part of the pattern, and light colors, inverted colors or decorative dots reduce contrast. Error correction level H helps but is not a guarantee, so always test."
+        },
+        {
+          "q": "How should I test and print my QR code?",
+          "a": "Scan it with several phones, open the result, use dark-on-light colors, keep the white border, export SVG or a large PNG and scan a printed proof before producing many copies."
+        },
+        {
+          "q": "What do UTM parameters do? Do you track scans?",
+          "a": "UTM tags help your own website analytics attribute visits to a campaign. NoRedirectQR does not track or count scans."
+        },
+        {
+          "q": "Can I change a static QR code after printing?",
+          "a": "No. The content is fixed in the printed pattern. If you encode a URL on your own domain, you can change what that page shows or where it leads."
+        },
+        {
+          "q": "Is it free? Can I use the codes commercially?",
+          "a": "Yes. Creating and downloading codes is free, with no account and no watermark. You may use the codes for personal or commercial purposes, and you are responsible for the content you encode."
+        }
       ]
     }
   },
@@ -282,11 +377,37 @@
     "heading": "About NoRedirectQR",
     "intro": "NoRedirectQR is a free tool for creating static QR codes that contain your content directly, without passing through a redirect service.",
     "sections": [
-      { "title": "What it does", "paragraphs": ["You can create QR codes for website links (with optional UTM tags), Wi-Fi access, plain text, email drafts and vCard contacts. You can choose colors, dot and eye styles, add a logo, and download PNG (512, 1024 or 2048 px) or SVG files, or copy the image to the clipboard."] },
-      { "title": "How it works", "paragraphs": ["The QR code is generated by JavaScript in your browser. Your content and logo are not uploaded to our server. Under the preview you can see the exact text inside the code, so you can verify that it points directly to your destination."] },
-      { "title": "What we don't do", "paragraphs": ["We don't wrap your links in a short link, we don't set an expiration date, we don't add a watermark, and we don't require an account."] },
-      { "title": "Limits to be aware of", "paragraphs": ["A static code cannot be edited after printing and has no built-in scan statistics. A destination website can still redirect, change or disappear. Logos, custom colors and long content can make codes harder to scan, so testing before printing is essential."] },
-      { "title": "How the site is funded", "paragraphs": ["The site may show advertising from Google AdSense to cover its costs. Ads are kept visually separate from the generator and its download buttons."] }
+      {
+        "title": "What it does",
+        "paragraphs": [
+          "You can create QR codes for website links (with optional UTM tags), Wi-Fi access, plain text, email drafts and vCard contacts. You can choose colors, dot and eye styles, add a logo, and download PNG (512, 1024 or 2048 px) or SVG files, or copy the image to the clipboard."
+        ]
+      },
+      {
+        "title": "How it works",
+        "paragraphs": [
+          "The QR code is generated by JavaScript in your browser. Your content and logo are not uploaded to our server. Under the preview you can see the exact text inside the code, so you can verify that it points directly to your destination."
+        ]
+      },
+      {
+        "title": "What we don't do",
+        "paragraphs": [
+          "We don't wrap your links in a short link, we don't set an expiration date, we don't add a watermark, and we don't require an account."
+        ]
+      },
+      {
+        "title": "Limits to be aware of",
+        "paragraphs": [
+          "A static code cannot be edited after printing and has no built-in scan statistics. A destination website can still redirect, change or disappear. Logos, custom colors and long content can make codes harder to scan, so testing before printing is essential."
+        ]
+      },
+      {
+        "title": "How the site is funded",
+        "paragraphs": [
+          "The site may show advertising from Google AdSense to cover its costs. Ads are kept visually separate from the generator and its download buttons.",
+          "Voluntary donations through PayPal also help. Donating is optional and does not unlock any features."
+        ]
+      }
     ]
   },
   "contact": {
@@ -307,32 +428,146 @@
     "heading": "Privacy Policy",
     "intro": "This policy explains what happens to information when you use NoRedirectQR (noredirectqr.com), which is operated by {operator}.",
     "sections": [
-      { "title": "Summary", "paragraphs": ["QR content and logos are processed in your browser and are not sent to our server. We do not offer accounts and do not use analytics tools. Our hosting provider processes standard technical data to deliver the site, and, if advertising is enabled, Google may process data to show ads, subject to your consent where required."] },
-      { "title": "QR content and logos", "paragraphs": ["The text, links, Wi-Fi details, contact details and logos you enter are used only inside your browser to draw the QR code. The website is not configured to send this content to a backend, analytics, logs or error-tracking service. The generator does not put your content into page URLs, so it does not appear in requests to our hosting provider."] },
-      { "title": "Data stored on your device", "paragraphs": ["We use your browser's local storage for:"], "items": ["your theme (dark or light) and language choice, and whether you dismissed the language suggestion;", "QR code history — only if you turn it on. It holds up to 10 items. Wi-Fi passwords are saved only if you enable a separate option. Turning history off deletes saved items, and you can delete single items or everything at any time."], "after": "This data stays on your device and is not sent to us. You can also delete it by clearing your browser's site data." },
-      { "title": "Hosting and server logs", "paragraphs": ["The site is hosted by Vercel. When your browser requests a page, the hosting provider processes technical information such as your IP address, browser type, requested URL and time in order to deliver the site and protect it against abuse. This processing is governed by the hosting provider's own terms and privacy policy."] },
-      { "title": "Advertising", "paragraphs": ["When advertising is enabled, the site loads Google AdSense. Google and its partners may use cookies or similar technologies to serve, personalize (where permitted) and measure ads, and to prevent fraud. Learn more at https://policies.google.com/technologies/partner-sites and manage ad personalization at https://myadcenter.google.com.", "Visitors in the European Economic Area, the United Kingdom and Switzerland are shown a consent message from a Google-certified consent management platform where required, and can change their choices later through that message. Advertising scripts are third-party code that runs on the page under Google's own policies."] },
-      { "title": "Analytics", "paragraphs": ["We currently do not use any analytics or tracking tool. If this changes, we will update this policy first."] },
-      { "title": "Your rights", "paragraphs": ["Depending on where you live, laws such as the GDPR, the UK GDPR or California privacy laws may give you rights to access, correct, delete or object to the processing of personal data. Because we do not hold your QR content or account data, most data related to the generator exists only on your device. For data processed by our hosting provider or by Google, you can also use their own tools and contact points."] },
-      { "title": "Children", "paragraphs": ["The site is not directed at children under 13 (or the minimum age required in your country), and we do not knowingly collect their personal data."] },
-      { "title": "Changes to this policy", "paragraphs": ["We may update this policy when the site changes. The date at the top shows the latest revision."] },
-      { "title": "Contact", "paragraphs": ["{contact}"] }
+      {
+        "title": "Summary",
+        "paragraphs": [
+          "QR content and logos are processed in your browser and are not sent to our server. We do not offer accounts and do not use analytics tools. Our hosting provider processes standard technical data to deliver the site, and, if advertising is enabled, Google may process data to show ads, subject to your consent where required."
+        ]
+      },
+      {
+        "title": "QR content and logos",
+        "paragraphs": [
+          "The text, links, Wi-Fi details, contact details and logos you enter are used only inside your browser to draw the QR code. The website is not configured to send this content to a backend, analytics, logs or error-tracking service. The generator does not put your content into page URLs, so it does not appear in requests to our hosting provider."
+        ]
+      },
+      {
+        "title": "Data stored on your device",
+        "paragraphs": [
+          "We use your browser's local storage for:"
+        ],
+        "items": [
+          "your theme (dark or light) and language choice, and whether you dismissed the language suggestion;",
+          "QR code history — only if you turn it on. It holds up to 10 items. Wi-Fi passwords are saved only if you enable a separate option. Turning history off deletes saved items, and you can delete single items or everything at any time."
+        ],
+        "after": "This data stays on your device and is not sent to us. You can also delete it by clearing your browser's site data."
+      },
+      {
+        "title": "Hosting and server logs",
+        "paragraphs": [
+          "The site is hosted by Vercel. When your browser requests a page, the hosting provider processes technical information such as your IP address, browser type, requested URL and time in order to deliver the site and protect it against abuse. This processing is governed by the hosting provider's own terms and privacy policy."
+        ]
+      },
+      {
+        "title": "Advertising",
+        "paragraphs": [
+          "When advertising is enabled, the site loads Google AdSense. Google and its partners may use cookies or similar technologies to serve, personalize (where permitted) and measure ads, and to prevent fraud. Learn more at https://policies.google.com/technologies/partner-sites and manage ad personalization at https://myadcenter.google.com.",
+          "Visitors in the European Economic Area, the United Kingdom and Switzerland are shown a consent message from a Google-certified consent management platform where required, and can change their choices later through that message. Advertising scripts are third-party code that runs on the page under Google's own policies."
+        ]
+      },
+      {
+        "title": "Voluntary donations",
+        "paragraphs": [
+          "Donating is optional. If you donate, PayPal processes the payment and your payment details under its own privacy statement (https://www.paypal.com/myaccount/privacy/privacyhub). When the PayPal checkout is shown, PayPal's script loads only after you click the donation button.",
+          "To confirm a payment and prevent duplicates, this site's server records the PayPal order and capture IDs, amount, currency, payment status and timestamps in a hosted database, and sends the site operator a Telegram message containing only the verified amount, currency, capture ID and time. We do not store your name, email address or card details. If a PayPal.Me link is shown instead, the payment happens entirely on PayPal and this site receives no payment data."
+        ]
+      },
+      {
+        "title": "Analytics",
+        "paragraphs": [
+          "We currently do not use any analytics or tracking tool. If this changes, we will update this policy first."
+        ]
+      },
+      {
+        "title": "Your rights",
+        "paragraphs": [
+          "Depending on where you live, laws such as the GDPR, the UK GDPR or California privacy laws may give you rights to access, correct, delete or object to the processing of personal data. Because we do not hold your QR content or account data, most data related to the generator exists only on your device. For data processed by our hosting provider or by Google, you can also use their own tools and contact points."
+        ]
+      },
+      {
+        "title": "Children",
+        "paragraphs": [
+          "The site is not directed at children under 13 (or the minimum age required in your country), and we do not knowingly collect their personal data."
+        ]
+      },
+      {
+        "title": "Changes to this policy",
+        "paragraphs": [
+          "We may update this policy when the site changes. The date at the top shows the latest revision."
+        ]
+      },
+      {
+        "title": "Contact",
+        "paragraphs": [
+          "{contact}"
+        ]
+      }
     ]
   },
   "terms": {
     "heading": "Terms of Service",
     "intro": "These terms apply to your use of NoRedirectQR (noredirectqr.com), operated by {operator}. By using the site, you agree to them.",
     "sections": [
-      { "title": "The service", "paragraphs": ["NoRedirectQR lets you create static QR codes in your browser free of charge, without an account. The codes contain your content directly. We do not add redirects, expiration dates or watermarks."] },
-      { "title": "Your content and responsibility", "paragraphs": ["You are responsible for the content you encode and for how you use the codes. Do not use the service for illegal content, phishing, malware or to infringe other people's rights, including trademarks you are not allowed to use in a logo."] },
-      { "title": "Testing and suitability", "paragraphs": ["Scannability depends on the content, colors, logo, size, print quality and scanning device. We do not guarantee that any code will scan in every situation. Test your codes before printing or distributing them."] },
-      { "title": "Destinations outside our control", "paragraphs": ["We do not control websites or other content that you encode. They can change, redirect or become unavailable at any time, which may affect a code that has already been printed."] },
-      { "title": "Use of generated codes", "paragraphs": ["You may use the QR codes you create for personal and commercial purposes. We do not claim ownership of them. The website's design, text and code remain the property of their respective owners."] },
-      { "title": "No warranty", "paragraphs": ["The service is provided \"as is\" and \"as available\", without warranties of any kind, to the extent permitted by law."] },
-      { "title": "Limitation of liability", "paragraphs": ["To the maximum extent permitted by applicable law, {operator} is not liable for indirect or consequential damages, or for losses resulting from codes that cannot be scanned, incorrect content or changes to destination websites. Nothing in these terms limits rights you have under mandatory consumer protection law."] },
-      { "title": "Advertising and third parties", "paragraphs": ["The site may display ads from Google AdSense. Ads and linked third-party websites are subject to their own terms and policies."] },
-      { "title": "Changes and availability", "paragraphs": ["We may change, suspend or stop the service, and update these terms. The date at the top shows the latest revision. Codes you have already downloaded keep working because they do not depend on our service."] },
-      { "title": "Contact", "paragraphs": ["{contact}"] }
+      {
+        "title": "The service",
+        "paragraphs": [
+          "NoRedirectQR lets you create static QR codes in your browser free of charge, without an account. The codes contain your content directly. We do not add redirects, expiration dates or watermarks."
+        ]
+      },
+      {
+        "title": "Your content and responsibility",
+        "paragraphs": [
+          "You are responsible for the content you encode and for how you use the codes. Do not use the service for illegal content, phishing, malware or to infringe other people's rights, including trademarks you are not allowed to use in a logo."
+        ]
+      },
+      {
+        "title": "Testing and suitability",
+        "paragraphs": [
+          "Scannability depends on the content, colors, logo, size, print quality and scanning device. We do not guarantee that any code will scan in every situation. Test your codes before printing or distributing them."
+        ]
+      },
+      {
+        "title": "Destinations outside our control",
+        "paragraphs": [
+          "We do not control websites or other content that you encode. They can change, redirect or become unavailable at any time, which may affect a code that has already been printed."
+        ]
+      },
+      {
+        "title": "Use of generated codes",
+        "paragraphs": [
+          "You may use the QR codes you create for personal and commercial purposes. We do not claim ownership of them. The website's design, text and code remain the property of their respective owners."
+        ]
+      },
+      {
+        "title": "No warranty",
+        "paragraphs": [
+          "The service is provided \"as is\" and \"as available\", without warranties of any kind, to the extent permitted by law."
+        ]
+      },
+      {
+        "title": "Limitation of liability",
+        "paragraphs": [
+          "To the maximum extent permitted by applicable law, {operator} is not liable for indirect or consequential damages, or for losses resulting from codes that cannot be scanned, incorrect content or changes to destination websites. Nothing in these terms limits rights you have under mandatory consumer protection law."
+        ]
+      },
+      {
+        "title": "Advertising and third parties",
+        "paragraphs": [
+          "The site may display ads from Google AdSense. Ads and linked third-party websites are subject to their own terms and policies.",
+          "Donations are voluntary. They do not purchase any product or service and do not guarantee that the site will remain available."
+        ]
+      },
+      {
+        "title": "Changes and availability",
+        "paragraphs": [
+          "We may change, suspend or stop the service, and update these terms. The date at the top shows the latest revision. Codes you have already downloaded keep working because they do not depend on our service."
+        ]
+      },
+      {
+        "title": "Contact",
+        "paragraphs": [
+          "{contact}"
+        ]
+      }
     ]
   },
   "footer": {

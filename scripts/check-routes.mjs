@@ -51,6 +51,17 @@ for (const l of locales) {
       if (!text.includes(dict.hero.title)) fail(`${url} hero title not in HTML`);
       for (const item of dict.content.faq.items) if (!text.includes(item.q)) fail(`${url} FAQ q missing: ${item.q}`);
       if (!text.includes(dict.content.comparison.heading)) fail(`${url} comparison missing`);
+      // Collapsed content must still be in the initial HTML, and every <details> must start closed.
+      for (const pt of dict.hero.points) if (!text.includes(pt)) fail(`${url} hero point missing: ${pt}`);
+      for (const row of dict.content.comparison.rows) if (!text.includes(row[1])) fail(`${url} comparison row missing`);
+      for (const st of dict.content.testing.steps) if (!text.includes(st.text)) fail(`${url} printing guide step missing`);
+      if (/<details[^>]*\sopen[\s>=]/.test(html)) fail(`${url} has a <details> open by default`);
+      const detailsCount = [...html.matchAll(/<details[\s>]/g)].length;
+      // hero + comparison + printing guide + one per FAQ item (the generator has a few of its own)
+      if (detailsCount < 3 + dict.content.faq.items.length) fail(`${url} expected at least ${3 + dict.content.faq.items.length} <details>, got ${detailsCount}`);
+      if (!html.includes('data-testid="compare-card-static"')) fail(`${url} mobile comparison cards missing`);
+      const donateOn = process.env.NEXT_PUBLIC_DONATIONS_CHECKOUT === "true" || !!process.env.NEXT_PUBLIC_PAYPAL_ME_HANDLE;
+      if (text.includes(dict.donate.heading) !== donateOn) fail(`${url} donation section visibility != ${donateOn}`);
       const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
       if (ld.length === 0) fail(`${url} no JSON-LD`);
       for (const m of ld) {
@@ -92,6 +103,13 @@ await expectStatus("/en/privacy", 308, "/privacy");
 await expectStatus("/it", 404);
 await expectStatus("/xx/about", 404);
 await expectStatus("/vi/does-not-exist", 404);
+// Without full server configuration the donation API must stay disabled.
+if (process.env.DONATIONS_ENABLED !== "true") {
+  for (const [url, method] of [["/api/donations/orders", "POST"], ["/api/donations/orders/ABCDEFGHIJ12345/capture", "POST"], ["/api/donations/orders/ABCDEFGHIJ12345", "GET"], ["/api/paypal/webhook", "POST"]]) {
+    const res = await fetch(BASE + url, { method, body: method === "POST" ? "{}" : undefined, headers: { "content-type": "application/json" } });
+    if (res.status !== 503) fail(`${method} ${url} expected 503 while disabled, got ${res.status}`);
+  }
+}
 await expectStatus("/ads.txt", process.env.NEXT_PUBLIC_ADSENSE_CLIENT ? 200 : 404);
 
 const sitemap = await (await fetch(BASE + "/sitemap.xml")).text();

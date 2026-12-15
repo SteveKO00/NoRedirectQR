@@ -258,6 +258,91 @@ await page.addScriptTag({ path: require.resolve("jsqr/dist/jsQR.js") });
   check("Turning history off deletes stored items", stored === null);
 }
 
+// ---------- 7. Quick "Download PNG" below the input: uses the current QR and selected size ----------
+{
+  await selectType(page, "Text");
+  const box = page.getByRole("textbox", { name: "Text", exact: true });
+  await page.getByText("1024 px", { exact: true }).click();
+  await box.fill("quick-one");
+  await waitPreview(page);
+  const quick = page.getByTestId("quick-png");
+  check("Quick PNG button is labelled with the selected size", (await quick.textContent())?.includes("1024") ?? false, await quick.textContent());
+  let [dl] = await Promise.all([page.waitForEvent("download"), quick.click()]);
+  let file = path.join(OUT, `quick-1-${dl.suggestedFilename()}`);
+  await dl.saveAs(file);
+  let { res, width } = decodePng(file);
+  check("Quick PNG decodes the current content at the selected size", res?.data === "quick-one" && width === 1024, `${res?.data} ${width}`);
+
+  // Change the content and click immediately: the button must wait for the new render, never export the old one.
+  await box.fill("quick-two");
+  const disabledRightAway = await quick.isDisabled();
+  [dl] = await Promise.all([page.waitForEvent("download"), quick.click()]);
+  file = path.join(OUT, `quick-2-${dl.suggestedFilename()}`);
+  await dl.saveAs(file);
+  ({ res } = decodePng(file));
+  check("Quick PNG never exports a stale QR after an edit", res?.data === "quick-two", `${res?.data} (disabled right after edit: ${disabledRightAway})`);
+
+  await box.fill("");
+  await page.waitForTimeout(300);
+  check("Quick PNG button is hidden when there is no valid content", (await quick.count()) === 0);
+  await box.fill("quick-three");
+  await waitPreview(page);
+}
+
+// ---------- 8. Collapsible hero points and content sections ----------
+{
+  const p2 = await context.newPage();
+  await p2.goto(BASE + "/", { waitUntil: "networkidle" });
+  const heroSummary = p2.locator("details summary").filter({ hasText: "Direct static QR codes" });
+  const heroPoint = p2.getByText("We impose no expiration date", { exact: false });
+  const compareSummary = p2.locator("summary").filter({ has: p2.locator("#compare-heading") });
+  const guideSummary = p2.locator("summary").filter({ has: p2.locator("#testing-heading") });
+  const isOpen = (loc) => loc.evaluate((el) => el.parentElement.open);
+  check(
+    "Hero points, comparison and printing guide are closed by default",
+    !(await heroPoint.isVisible()) && !(await isOpen(compareSummary)) && !(await isOpen(guideSummary)),
+  );
+  await heroSummary.click();
+  check("Hero tagline toggles the points (mouse)", await heroPoint.isVisible());
+  await compareSummary.focus();
+  await p2.keyboard.press("Enter");
+  check("Comparison opens with the keyboard, independently of the printing guide", (await isOpen(compareSummary)) && !(await isOpen(guideSummary)));
+  await guideSummary.focus();
+  await p2.keyboard.press("Space");
+  check("Printing guide opens with Space, comparison stays open", (await isOpen(guideSummary)) && (await isOpen(compareSummary)));
+  await heroSummary.focus();
+  await p2.keyboard.press("Enter");
+  check("Hero points collapse again", !(await heroPoint.isVisible()));
+  await p2.close();
+}
+
+// ---------- 9. Layout: no horizontal overflow; table on desktop, cards on mobile ----------
+for (const [w, h] of [[320, 720], [375, 812], [390, 844], [430, 932], [1280, 900]]) {
+  for (const loc of ["/", "/vi", "/ar", "/de"]) {
+    const p3 = await browser.newPage({ viewport: { width: w, height: h } });
+    await p3.goto(BASE + loc, { waitUntil: "networkidle" });
+    // Open every <details> so their content counts towards overflow.
+    await p3.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
+    await p3.waitForTimeout(150);
+    const m = await p3.evaluate(() => ({
+      sw: document.documentElement.scrollWidth,
+      cw: document.documentElement.clientWidth,
+      table: !!document.querySelector("#compare-heading")?.closest("section")?.querySelector("table")?.offsetParent,
+      cards: !!document.querySelector('[data-testid="compare-card-static"]')?.offsetParent,
+      pre: (() => {
+        const pre = document.querySelector("pre");
+        return pre ? pre.scrollWidth <= pre.clientWidth + 1 : false;
+      })(),
+    }));
+    const mobile = w < 640;
+    check(`${loc} @${w}px: no horizontal page overflow`, m.sw <= m.cw, `${m.sw} > ${m.cw}`);
+    check(`${loc} @${w}px: ${mobile ? "cards shown, table hidden" : "table shown, cards hidden"}`, mobile ? m.cards && !m.table : m.table && !m.cards);
+    check(`${loc} @${w}px: UTM example fits without scrolling`, m.pre);
+    if (loc === "/" || loc === "/vi") await p3.screenshot({ path: path.join(OUT, `layout-${loc === "/" ? "en" : "vi"}-${w}.png`), fullPage: true });
+    await p3.close();
+  }
+}
+
 check("No console errors and no content in network requests", consoleErrors.length === 0, consoleErrors.join(" | "));
 await browser.close();
 

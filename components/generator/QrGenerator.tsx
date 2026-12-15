@@ -44,7 +44,8 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
   const [forms, setForms] = useState<FormState>(emptyForms);
   const [style, setStyle] = useState<StyleState>(defaultStyle);
   const [size, setSize] = useState<number>(1024);
-  const [preview, setPreview] = useState<string | null>(null);
+  // The preview remembers which input it was rendered from, so stale previews are never offered for download.
+  const [preview, setPreview] = useState<{ url: string; for: unknown } | null>(null);
   const [rendering, setRendering] = useState(false);
   const [renderError, setRenderError] = useState(false);
   const [status, setStatus] = useState<Status>(null);
@@ -70,6 +71,8 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
     [result.payload, style],
   );
   const canRender = result.payload !== "" && result.errors.length === 0 && quality.errors.length === 0;
+  const target = useMemo(() => ({ payload: result.payload, style }), [result.payload, style]);
+  const previewReady = canRender && !renderError && preview?.for === target;
 
   // Live preview (debounced). The preview is the same SVG that "Download SVG" produces.
   useEffect(() => {
@@ -83,10 +86,10 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
     setRendering(true);
     const timer = setTimeout(async () => {
       try {
-        const blob = await renderQrBlob(result.payload, style, 640, "svg");
+        const blob = await renderQrBlob(target.payload, target.style, 640, "svg");
         if (cancelled) return;
         url = URL.createObjectURL(blob);
-        setPreview(url);
+        setPreview({ url, for: target });
         setRenderError(false);
       } catch {
         if (!cancelled) {
@@ -102,7 +105,7 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
       clearTimeout(timer);
       if (url) setTimeout(() => URL.revokeObjectURL(url!), 1000);
     };
-  }, [canRender, result.payload, style]);
+  }, [canRender, target]);
 
   function updateForm<K extends QrType>(key: K, patch: Partial<FormState[K]>) {
     setForms((f) => ({ ...f, [key]: { ...f[key], ...patch } }));
@@ -143,6 +146,7 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
 
   async function onDownload(fmt: "png" | "svg") {
     if (!canRender) return setStatus({ tone: "error", text: t.status.nothing });
+    // Renders from the current input and style (never from an older preview).
     setBusy(true);
     try {
       const px = fmt === "svg" ? 1024 : size;
@@ -364,6 +368,23 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
                 </>
               )}
             </div>
+
+            {canRender && (
+              <div className="mt-5 flex justify-end border-t border-line pt-4">
+                <button
+                  type="button"
+                  onClick={() => onDownload("png")}
+                  disabled={!previewReady || busy}
+                  data-testid="quick-png"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong px-3 py-2 text-sm font-medium transition-colors hover:bg-soft disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
+                    <path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  {format(t.export.quickPng, { size })}
+                </button>
+              </div>
+            )}
           </div>
 
           {/* ---------- Customize ---------- */}
@@ -504,7 +525,7 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
             <div className="mx-auto aspect-square w-full max-w-[320px] overflow-hidden rounded-xl border border-line bg-white">
               {preview && canRender ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={preview} alt={t.preview.alt} width={320} height={320} className="h-full w-full" data-testid="qr-preview" />
+                <img src={preview.url} alt={t.preview.alt} width={320} height={320} className="h-full w-full" data-testid="qr-preview" />
               ) : (
                 <div className="flex h-full items-center justify-center p-6 text-center text-sm text-neutral-500">
                   {renderError ? t.status.renderFailed : t.preview.empty}

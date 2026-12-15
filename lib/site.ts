@@ -12,7 +12,7 @@ export const SITE_NAME = "NoRedirectQR";
 export const SITE_URL = (clean(process.env.NEXT_PUBLIC_SITE_URL) || "https://noredirectqr.com").replace(/\/+$/, "");
 
 /** Date the public content and legal pages were last revised (ISO). Update when you edit them. */
-export const CONTENT_LAST_UPDATED = "2026-12-14";
+export const CONTENT_LAST_UPDATED = "2026-12-15";
 
 const adClient = clean(process.env.NEXT_PUBLIC_ADSENSE_CLIENT);
 const slotTool = clean(process.env.NEXT_PUBLIC_ADSENSE_SLOT_TOOL);
@@ -25,10 +25,35 @@ export const adsense = {
   slotContent: /^\d{6,20}$/.test(slotContent) ? slotContent : "",
 };
 
-const email = clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL);
+/** Public contact address provided by the site owner. NEXT_PUBLIC_CONTACT_EMAIL overrides it. */
+export const DEFAULT_CONTACT_EMAIL = "noredirectqr@gmail.com";
+
+const email = clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL) || DEFAULT_CONTACT_EMAIL;
 
 export const owner = {
   /** Person or company operating the site, shown in legal pages when set. */
   name: clean(process.env.NEXT_PUBLIC_OPERATOR_NAME),
   contactEmail: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : "",
+};
+
+const paypalClientId = clean(process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID);
+const paypalMe = clean(process.env.NEXT_PUBLIC_PAYPAL_ME_HANDLE).replace(/^@/, "");
+
+/**
+ * How the donation section is shown (decided at build time, public values only):
+ * - "checkout": PayPal Smart Buttons with server-side order creation, capture and verification.
+ *   Requires NEXT_PUBLIC_DONATIONS_CHECKOUT=true and NEXT_PUBLIC_PAYPAL_CLIENT_ID; the server
+ *   additionally refuses to work until its own configuration is complete (lib/donations/config.ts).
+ * - "link": a plain PayPal.Me link (no verification, no notification, no thank-you message).
+ * - "off": the section is not rendered.
+ */
+export const donations = {
+  mode:
+    clean(process.env.NEXT_PUBLIC_DONATIONS_CHECKOUT) === "true" && /^[A-Za-z0-9_-]{20,200}$/.test(paypalClientId)
+      ? ("checkout" as const)
+      : /^[A-Za-z0-9]{1,20}$/.test(paypalMe)
+        ? ("link" as const)
+        : ("off" as const),
+  paypalClientId,
+  paypalMeHandle: /^[A-Za-z0-9]{1,20}$/.test(paypalMe) ? paypalMe : "",
 };

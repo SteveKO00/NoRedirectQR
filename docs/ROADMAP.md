@@ -1,0 +1,25 @@
+# Roadmap
+
+## Done (in code, on branch `claude/blissful-mendel-jybrug`)
+
+- Static QR generator (5 types, styling, logo, PNG/SVG/copy, local history), 15 locales, SEO, legal pages.
+- AdSense support (off until configured).
+- Compact home page: collapsible hero points, comparison and printing guide; mobile comparison cards; UTM wrapping.
+- Quick "Download PNG" button below the input.
+- Donation section + verified PayPal flow + Telegram notification (tested with fakes, off).
+- Project docs (`CLAUDE.md`, `docs/`).
+
+## Next — needs the owner
+
+1. Merge the branch into `main` (or set Vercel's production branch) and attach `noredirectqr.com`.
+2. Review machine translations (privacy, terms, donation copy first).
+3. Decide on donations: approve a database (e.g. Neon Free), create a PayPal app + webhook (sandbox first) and a
+   Telegram bot, set env vars, run a real sandbox payment end to end, then switch to live.
+   Or use the simpler PayPal.Me link mode.
+4. AdSense application once the site is public and has content.
+
+## Later (ideas, not committed)
+
+- Rate limiting for `POST /api/donations/orders` (Vercel Firewall) before live donations.
+- Scheduled retry for notifications stuck in `failed` when no further webhook arrives.
+- Optional currencies other than USD.
