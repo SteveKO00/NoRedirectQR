@@ -230,8 +230,8 @@
     "label": "광고"
   },
   "donate": {
-    "heading": "NoRedirectQR 후원하기",
-    "text": "여러분의 후원은 NoRedirectQR가 무료로 계속 운영되는 데 도움이 됩니다. 후원은 전적으로 선택 사항이며, 후원 여부와 관계없이 모든 기능은 무료입니다.",
+    "heading": "NoRedirectQR가 계속 살아갈 수 있도록 도와주세요",
+    "text": "NoRedirectQR는 운영 비용을 감당할 자금이 부족합니다. 더 많은 후원이 없으면 사이트 운영을 중단해야 할 수도 있습니다. 사이트가 계속 운영될 수 있도록 도와주세요.",
     "amountLabel": "금액(USD)",
     "customLabel": "다른 금액",
     "start": "PayPal로 후원하기",
@@ -246,7 +246,8 @@
     "error": "PayPal을 불러오지 못했거나 요청이 실패했습니다. 잠시 후 다시 시도해 주세요.",
     "invalidAmount": "{min}~{max} USD 사이의 금액을 입력하세요.",
     "linkButton": "PayPal로 후원하기",
-    "linkNote": "새 탭에서 PayPal이 열립니다. 이 사이트는 이러한 결제의 확인을 받지 않으므로 여기에는 감사 메시지가 표시되지 않습니다.",
+    "linkNote": "새 탭에서 PayPal이 열립니다. 결제는 전적으로 PayPal에서 이루어지며, 이 사이트는 결제 정보를 볼 수 없습니다.",
+    "linkThanks": "후원해 주셨다면: 사이트가 계속 운영될 수 있도록 도와주셨습니다. 기여해 주셔서 감사합니다!",
     "processorNote": "결제는 PayPal이 처리합니다. PayPal 스크립트는 후원 버튼을 클릭한 후에만 로드됩니다."
   },
   "content": {

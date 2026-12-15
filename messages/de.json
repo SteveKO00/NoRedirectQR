@@ -230,8 +230,8 @@
     "label": "Anzeige"
   },
   "donate": {
-    "heading": "NoRedirectQR unterstützen",
-    "text": "Ihre Unterstützung hilft, NoRedirectQR kostenlos und am Laufen zu halten. Spenden ist völlig freiwillig: Alle Funktionen bleiben kostenlos – mit oder ohne Spende.",
+    "heading": "Hilf NoRedirectQR am Leben zu bleiben",
+    "text": "NoRedirectQR fehlen die Mittel, um die laufenden Kosten zu decken. Ohne weitere Unterstützung muss die Website möglicherweise eingestellt werden. Bitte hilf mit, sie am Laufen zu halten.",
     "amountLabel": "Betrag (USD)",
     "customLabel": "Anderer Betrag",
     "start": "Mit PayPal spenden",
@@ -246,7 +246,8 @@
     "error": "PayPal konnte nicht geladen werden oder die Anfrage ist fehlgeschlagen. Bitte versuchen Sie es später erneut.",
     "invalidAmount": "Geben Sie einen Betrag zwischen {min} und {max} USD ein.",
     "linkButton": "Über PayPal spenden",
-    "linkNote": "Öffnet PayPal in einem neuen Tab. Diese Website erhält für diese Zahlungen keine Bestätigung, daher wird hier keine Dankesnachricht angezeigt.",
+    "linkNote": "Öffnet PayPal in einem neuen Tab. Die Zahlung erfolgt vollständig bei PayPal; diese Website sieht deine Zahlungsdaten nicht.",
+    "linkThanks": "Falls du gespendet hast: Du hast geholfen, die Website am Laufen zu halten. Vielen Dank für deinen Beitrag!",
     "processorNote": "Zahlungen werden von PayPal abgewickelt. Das PayPal-Skript wird erst geladen, nachdem Sie auf den Spenden-Button geklickt haben."
   },
   "content": {

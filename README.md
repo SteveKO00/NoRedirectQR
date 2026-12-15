@@ -12,7 +12,8 @@ are processed only in the browser.
 - Light ("warm") and dark ("electric") themes, keyboard accessible, respects reduced motion
 - Google AdSense support that stays completely off until configured
 - Optional voluntary donations via PayPal with server-side verification and a Telegram notification to the owner
-  (implemented and tested with fakes; **off until configured**, see [`docs/PAYMENT_FLOW.md`](docs/PAYMENT_FLOW.md))
+  (implemented and tested with fakes; **off until configured**, see [`docs/PAYMENT_FLOW.md`](docs/PAYMENT_FLOW.md)).
+  Currently the site shows a simple PayPal.Me link (`mrkopaypal`) instead.
 
 > Vietnamese setup guide for deployment, AdSense, CMP, Google Search Console and donations:
 > [`docs/HUONG-DAN-TRIEN-KHAI.md`](docs/HUONG-DAN-TRIEN-KHAI.md)
@@ -73,7 +74,7 @@ Set `BASE_URL` to test another server (default `http://localhost:3000`).
 
 | `NEXT_PUBLIC_DONATIONS_CHECKOUT` | `true` shows the verified PayPal checkout (needs the client ID below) | No checkout |
 | `NEXT_PUBLIC_PAYPAL_CLIENT_ID` | PayPal REST app client ID (public by design) | No checkout |
-| `NEXT_PUBLIC_PAYPAL_ME_HANDLE` | PayPal.Me handle for the simple link mode (no verification) | No link |
+| `NEXT_PUBLIC_PAYPAL_ME_HANDLE` | PayPal.Me handle for the link mode (no verification); `off` hides it | `mrkopaypal` |
 
 Server-only donation variables (secrets; set them in Vercel as *Sensitive*, never commit them):
 `DONATIONS_ENABLED`, `PAYPAL_ENV`, `PAYPAL_CLIENT_SECRET`, `PAYPAL_WEBHOOK_ID`, `PAYPAL_MERCHANT_ID`,

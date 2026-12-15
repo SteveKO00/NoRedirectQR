@@ -230,8 +230,8 @@
     "label": "廣告"
   },
   "donate": {
-    "heading": "支持 NoRedirectQR",
-    "text": "您的支持能幫助 NoRedirectQR 維持免費並持續運作。捐款完全自願：無論是否捐款，所有功能都維持免費。",
+    "heading": "幫助 NoRedirectQR 存活下去",
+    "text": "NoRedirectQR 目前沒有足夠的資金支付營運費用。如果沒有更多支持，本網站可能不得不停止營運。請幫助網站繼續運作。",
     "amountLabel": "金額（USD）",
     "customLabel": "其他金額",
     "start": "透過 PayPal 捐款",
@@ -246,7 +246,8 @@
     "error": "無法載入 PayPal 或請求失敗。請稍後再試。",
     "invalidAmount": "請輸入 {min} 至 {max} USD 之間的金額。",
     "linkButton": "透過 PayPal 捐款",
-    "linkNote": "將在新分頁開啟 PayPal。本網站不會收到這類付款的確認，因此這裡不會顯示感謝訊息。",
+    "linkNote": "將在新分頁中開啟 PayPal。付款完全在 PayPal 上完成，本網站看不到您的付款資訊。",
+    "linkThanks": "如果您已捐助：您已幫助本網站繼續運作。感謝您的貢獻！",
     "processorNote": "付款由 PayPal 處理。只有在您點按捐款按鈕後才會載入 PayPal 的指令碼。"
   },
   "content": {

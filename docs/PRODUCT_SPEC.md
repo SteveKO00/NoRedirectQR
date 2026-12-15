@@ -37,15 +37,18 @@ on its own; the UI says so.
 
 ## Donations
 
-- Message: "Your support helps keep NoRedirectQR free and running." Optional, no urgency, no features unlocked; the
-  tool works the same without donating.
+- Heading "Help NoRedirectQR stay alive" (vi: "Giúp NoRedirectQR Sống") with a neon glow in both themes. Text
+  (owner's request, 2026-12-15): the site lacks funds for running costs and may have to shut down without more
+  support. Donating stays optional and unlocks nothing; the tool works the same without donating.
 - **Verified checkout mode** (Implemented, Tested with fakes; **not configured, not live**): PayPal Smart Buttons,
   server-side order creation and capture, server-side verification, webhook, durable idempotent storage and a
   Telegram notification to the owner. The thank-you message ("Thank you for supporting NoRedirectQR.") is shown only
   for a server-verified completed capture. Pending, failed, cancelled, unverified and unknown states have their own
   neutral messages. Details: `PAYMENT_FLOW.md`.
-- **PayPal.Me link mode** (Implemented, not configured): a plain link; no verification, no thank-you message.
-- Off when neither is configured (current state on Vercel).
+- **PayPal.Me link mode** (Implemented, **active by default** with the owner's handle `mrkopaypal`, Tested: e2e):
+  a link to `https://www.paypal.com/paypalme/mrkopaypal`. Nothing is verified, so after the link is opened the page
+  shows only a conditional thank-you: "If you donated: you have helped keep the site running. Thank you for your
+  contribution!" `NEXT_PUBLIC_PAYPAL_ME_HANDLE=off` hides the section.
 - Contact: `noredirectqr@gmail.com` (default in `lib/site.ts`, overridable by `NEXT_PUBLIC_CONTACT_EMAIL`).
 
 ## Languages and SEO (Implemented, Tested: `test:i18n`, `test:routes`)

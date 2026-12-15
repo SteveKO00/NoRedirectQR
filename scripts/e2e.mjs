@@ -343,6 +343,21 @@ for (const [w, h] of [[320, 720], [375, 812], [390, 844], [430, 932], [1280, 900
   }
 }
 
+// ---------- 10. Donation link (PayPal.Me): conditional thank-you only after the link was opened ----------
+if (process.env.NEXT_PUBLIC_PAYPAL_ME_HANDLE !== "off" && process.env.NEXT_PUBLIC_DONATIONS_CHECKOUT !== "true") {
+  const p4 = await context.newPage();
+  await p4.route("https://www.paypal.com/**", (r) => r.fulfill({ status: 200, body: "stub" }));
+  await p4.goto(BASE + "/", { waitUntil: "networkidle" });
+  const link = p4.getByRole("link", { name: "Donate via PayPal" });
+  const status = p4.locator("#support [role=status]");
+  check("Donation link points to PayPal.Me", (await link.getAttribute("href"))?.startsWith("https://www.paypal.com/paypalme/") ?? false, await link.getAttribute("href"));
+  check("No thank-you before the link is used", ((await status.textContent()) ?? "") === "");
+  const [popup] = await Promise.all([p4.waitForEvent("popup"), link.click()]);
+  await popup.close();
+  check("Conditional thank-you after opening PayPal", ((await status.textContent()) ?? "").startsWith("If you donated"), await status.textContent());
+  await p4.close();
+}
+
 check("No console errors and no content in network requests", consoleErrors.length === 0, consoleErrors.join(" | "));
 await browser.close();
 

@@ -241,9 +241,13 @@ https://search.google.com/test/rich-results và https://validator.schema.org.
 
 Có hai cách:
 
-- **Cách đơn giản — liên kết PayPal.Me:** chỉ cần đặt `NEXT_PUBLIC_PAYPAL_ME_HANDLE` (ví dụ `mrkopaypal`, không có
-  `@`) rồi Redeploy. Không cần database hay Telegram. Nhược điểm: trang web **không** biết ai đã trả tiền, không gửi
-  Telegram, không hiện lời cảm ơn. Hãy tự kiểm tra trên PayPal rằng handle này đúng là tài khoản nhận tiền của bạn.
+- **Cách đơn giản — liên kết PayPal.Me (đang dùng):** mặc định trong code là `mrkopaypal`, nút dẫn tới
+  https://www.paypal.com/paypalme/mrkopaypal. Không cần database hay Telegram. Đổi handle bằng biến
+  `NEXT_PUBLIC_PAYPAL_ME_HANDLE` (không có `@`), hoặc đặt `off` để ẩn, rồi Redeploy. Nhược điểm: trang web **không**
+  biết ai đã trả tiền, nên chỉ hiện lời cảm ơn có điều kiện ("Nếu bạn đã ủng hộ: …") sau khi khách bấm nút. Hãy tự mở
+  link để kiểm tra đúng tài khoản nhận tiền của bạn.
+- **Muốn ghi danh người ủng hộ:** với PayPal.Me, trang không xác minh được ai đã trả. Bạn có thể tự thêm tên (khi
+  người đó đồng ý) vào một file JSON trong repo — không cần database. Chưa làm; nhờ Claude thêm nếu cần.
 - **Cách đầy đủ — thanh toán có xác minh** (các bước 7.1–7.7 bên dưới).
 
 ### 7.1 Database (cần bạn duyệt chi phí)

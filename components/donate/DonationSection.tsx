@@ -113,6 +113,7 @@ export function DonationSection({
   const [preset, setPreset] = useState<number | "custom">(DONATION_PRESETS_MINOR[1]);
   const [custom, setCustom] = useState("");
   const [phase, setPhase] = useState<Phase>("idle");
+  const [linkOpened, setLinkOpened] = useState(false);
   const buttonsRef = useRef<HTMLDivElement>(null);
   const instanceRef = useRef<PayPalButtonsInstance | null>(null);
 
@@ -226,13 +227,15 @@ export function DonationSection({
                       ? t.error
                       : "";
 
+  // Link mode cannot verify a payment, so the thank-you is conditional ("If you donated…").
+  const shown = mode === "link" ? (linkOpened ? t.linkThanks : "") : message;
   const busy = phase === "loading" || phase === "processing";
   const showForm = mode === "checkout" && phase !== "completed";
 
   return (
     <section id="support" aria-labelledby={`${id}-h`} className="scroll-mt-20">
-      <div className="card p-5 sm:p-6">
-        <h2 id={`${id}-h`} className="text-xl font-semibold tracking-tight">
+      <div className="card neon-card p-5 sm:p-6">
+        <h2 id={`${id}-h`} className="neon-title text-2xl font-bold tracking-tight sm:text-3xl">
           {t.heading}
         </h2>
         <p className="mt-2 text-muted">{t.text}</p>
@@ -243,7 +246,8 @@ export function DonationSection({
               href={`https://www.paypal.com/paypalme/${encodeURIComponent(paypalMeHandle)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-line-strong px-4 py-2.5 text-sm font-semibold transition-colors hover:bg-soft"
+              onClick={() => setLinkOpened(true)}
+              className="btn-primary inline-flex items-center gap-2 rounded-lg px-5 py-3 font-semibold transition-colors"
             >
               {t.linkButton}
             </a>
@@ -332,8 +336,8 @@ export function DonationSection({
           </>
         )}
 
-        <p role="status" aria-live="polite" className={message ? "mt-4 text-sm font-medium" : "sr-only"}>
-          {message}
+        <p role="status" aria-live="polite" className={shown ? "mt-4 text-sm font-medium text-accent" : "sr-only"}>
+          {shown}
         </p>
       </div>
     </section>

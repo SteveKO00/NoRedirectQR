@@ -37,7 +37,11 @@ export const owner = {
 };
 
 const paypalClientId = clean(process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID);
-const paypalMe = clean(process.env.NEXT_PUBLIC_PAYPAL_ME_HANDLE).replace(/^@/, "");
+/** PayPal.Me handle provided by the site owner (@mrkopaypal). NEXT_PUBLIC_PAYPAL_ME_HANDLE overrides it. */
+export const DEFAULT_PAYPAL_ME_HANDLE = "mrkopaypal";
+const paypalMeEnv = clean(process.env.NEXT_PUBLIC_PAYPAL_ME_HANDLE);
+// "off" hides the link; empty uses the owner's default handle.
+const paypalMe = paypalMeEnv === "off" ? "" : (paypalMeEnv || DEFAULT_PAYPAL_ME_HANDLE).replace(/^@/, "");
 
 /**
  * How the donation section is shown (decided at build time, public values only):

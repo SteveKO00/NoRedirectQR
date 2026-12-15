@@ -121,6 +121,34 @@ body {
   color: transparent;
 }
 
+/* Donation section: neon glow in the current theme's accent colors (both themes). */
+.neon-title {
+  color: var(--accent);
+  text-shadow:
+    0 0 4px color-mix(in srgb, var(--accent) 55%, transparent),
+    0 0 14px color-mix(in srgb, var(--accent) 45%, transparent),
+    0 0 32px color-mix(in srgb, var(--accent-2) 40%, transparent);
+  animation: neon-pulse 2.8s ease-in-out infinite alternate;
+}
+@keyframes neon-pulse {
+  from {
+    text-shadow:
+      0 0 3px color-mix(in srgb, var(--accent) 45%, transparent),
+      0 0 10px color-mix(in srgb, var(--accent) 30%, transparent),
+      0 0 22px color-mix(in srgb, var(--accent-2) 25%, transparent);
+  }
+  to {
+    text-shadow:
+      0 0 5px color-mix(in srgb, var(--accent) 65%, transparent),
+      0 0 18px color-mix(in srgb, var(--accent) 55%, transparent),
+      0 0 40px color-mix(in srgb, var(--accent-2) 50%, transparent);
+  }
+}
+.neon-card {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  box-shadow: var(--glow);
+}
+
 .card {
   background: var(--bg-elev);
   border: 1px solid var(--border);

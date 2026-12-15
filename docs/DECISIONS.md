@@ -2,6 +2,14 @@
 
 Short records of non-obvious choices. Newest first.
 
+## 2026-12-15 — PayPal.Me link instead of verified checkout; owner's appeal text
+The owner chose the PayPal.Me link (`mrkopaypal`, default in `lib/site.ts`) and an emotional appeal with a neon
+heading. The owner's wording "the site is about to shut down" was phrased as "may have to shut down without more
+support" so the public claim stays accurate; the owner can change it. A link cannot confirm payment, so the page
+shows a conditional thank-you ("If you donated: …") after the link is opened, never an unconditional one. A donor
+wall was discussed but not built: with PayPal.Me nobody can be verified, so names would have to be added manually by
+the owner with each donor's consent (a JSON file is enough; no database needed).
+
 ## 2026-12-15 — Donation verification by merchant ID, not by username
 The owner's PayPal reference is `@mrkopaypal`, but a username/PayPal.Me handle does not identify the REST API
 recipient reliably. Orders set `payee.merchant_id` and the server checks the captured order's payee against

@@ -230,8 +230,8 @@
     "label": "Quảng cáo"
   },
   "donate": {
-    "heading": "Ủng hộ NoRedirectQR",
-    "text": "Sự ủng hộ của bạn giúp NoRedirectQR tiếp tục miễn phí và hoạt động. Việc ủng hộ hoàn toàn tự nguyện: mọi tính năng vẫn miễn phí, dù bạn có ủng hộ hay không.",
+    "heading": "Giúp NoRedirectQR Sống",
+    "text": "NoRedirectQR đang không đủ kinh phí để duy trì. Nếu không có thêm sự ủng hộ, web có thể phải dừng hoạt động. Hãy giúp web tiếp tục duy trì.",
     "amountLabel": "Số tiền (USD)",
     "customLabel": "Số tiền khác",
     "start": "Ủng hộ qua PayPal",
@@ -246,7 +246,8 @@
     "error": "Không tải được PayPal hoặc yêu cầu bị lỗi. Vui lòng thử lại sau.",
     "invalidAmount": "Nhập số tiền từ {min} đến {max} USD.",
     "linkButton": "Ủng hộ qua PayPal",
-    "linkNote": "Mở PayPal trong tab mới. Trang này không nhận được xác nhận cho các khoản thanh toán này, nên sẽ không hiện lời cảm ơn tại đây.",
+    "linkNote": "Mở PayPal trong thẻ mới. Việc thanh toán diễn ra hoàn toàn trên PayPal; trang này không thấy thông tin thanh toán của bạn.",
+    "linkThanks": "Nếu bạn đã ủng hộ: bạn đã giúp web tiếp tục duy trì. Cảm ơn sự đóng góp của bạn!",
     "processorNote": "Thanh toán do PayPal xử lý. Mã của PayPal chỉ được tải sau khi bạn bấm nút ủng hộ."
   },
   "content": {

@@ -60,8 +60,12 @@ for (const l of locales) {
       // hero + comparison + printing guide + one per FAQ item (the generator has a few of its own)
       if (detailsCount < 3 + dict.content.faq.items.length) fail(`${url} expected at least ${3 + dict.content.faq.items.length} <details>, got ${detailsCount}`);
       if (!html.includes('data-testid="compare-card-static"')) fail(`${url} mobile comparison cards missing`);
-      const donateOn = process.env.NEXT_PUBLIC_DONATIONS_CHECKOUT === "true" || !!process.env.NEXT_PUBLIC_PAYPAL_ME_HANDLE;
+      // PayPal.Me link is on by default (owner's handle in lib/site.ts); "off" hides it.
+      const checkout = process.env.NEXT_PUBLIC_DONATIONS_CHECKOUT === "true";
+      const donateOn = checkout || process.env.NEXT_PUBLIC_PAYPAL_ME_HANDLE !== "off";
       if (text.includes(dict.donate.heading) !== donateOn) fail(`${url} donation section visibility != ${donateOn}`);
+      const handle = (process.env.NEXT_PUBLIC_PAYPAL_ME_HANDLE || "mrkopaypal").replace(/^@/, "");
+      if (donateOn && !checkout && !html.includes(`href="https://www.paypal.com/paypalme/${handle}"`)) fail(`${url} PayPal.Me link missing`);
       const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
       if (ld.length === 0) fail(`${url} no JSON-LD`);
       for (const m of ld) {

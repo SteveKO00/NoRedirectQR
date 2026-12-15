@@ -230,8 +230,8 @@
     "label": "広告"
   },
   "donate": {
-    "heading": "NoRedirectQRを支援する",
-    "text": "皆さまのご支援は、NoRedirectQRを無料で運営し続ける助けになります。寄付は完全に任意です。寄付の有無にかかわらず、すべての機能は無料のままです。",
+    "heading": "NoRedirectQR の存続にご協力を",
+    "text": "NoRedirectQR は運営費をまかなう資金が不足しています。支援が集まらなければ、サイトを閉鎖しなければならない可能性があります。サイトの継続にご協力ください。",
     "amountLabel": "金額（USD）",
     "customLabel": "その他の金額",
     "start": "PayPalで寄付する",
@@ -246,7 +246,8 @@
     "error": "PayPalを読み込めないか、リクエストに失敗しました。しばらくしてからもう一度お試しください。",
     "invalidAmount": "{min}〜{max} USDの金額を入力してください。",
     "linkButton": "PayPalで寄付する",
-    "linkNote": "新しいタブでPayPalが開きます。このサイトにはこれらのお支払いの確認が届かないため、ここにお礼のメッセージは表示されません。",
+    "linkNote": "新しいタブで PayPal が開きます。支払いはすべて PayPal 上で行われ、このサイトがお支払い情報を見ることはありません。",
+    "linkThanks": "ご寄付いただいた方へ：サイトの継続を支えていただきました。ご協力ありがとうございます！",
     "processorNote": "お支払いはPayPalが処理します。PayPalのスクリプトは寄付ボタンをクリックした後にのみ読み込まれます。"
   },
   "content": {

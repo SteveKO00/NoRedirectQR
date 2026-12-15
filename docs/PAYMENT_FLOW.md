@@ -3,14 +3,15 @@
 **Status (2026-12-15):** Implemented in code and tested with automated tests that fake PayPal and Telegram and use
 an in-memory Postgres (PGlite). **Not configured and not live**: no PayPal app, merchant ID, webhook, database or
 Telegram bot has been connected, and no PayPal sandbox call has been made (the build environment cannot reach
-PayPal). Donations are off on Vercel. Setup steps: `docs/HUONG-DAN-TRIEN-KHAI.md` §7.
+PayPal). The owner chose the **PayPal.Me link mode** (2026-12-15); the verified checkout below stays in the code, disabled.
+Setup steps: `docs/HUONG-DAN-TRIEN-KHAI.md` §7.
 
 ## Modes (build-time, `lib/site.ts → donations.mode`)
 
 | Mode | Enabled by | Behavior |
 | --- | --- | --- |
-| `off` | nothing set | Section not rendered (current state). |
-| `link` | `NEXT_PUBLIC_PAYPAL_ME_HANDLE` | PayPal.Me link. No verification, no notification, no thank-you message. |
+| `off` | `NEXT_PUBLIC_PAYPAL_ME_HANDLE=off` | Section not rendered. |
+| `link` (default) | handle `mrkopaypal` in `lib/site.ts`, or `NEXT_PUBLIC_PAYPAL_ME_HANDLE` | PayPal.Me link. No verification, no notification; only a conditional "If you donated: … thank you" after the link is opened. |
 | `checkout` | `NEXT_PUBLIC_DONATIONS_CHECKOUT=true` + `NEXT_PUBLIC_PAYPAL_CLIENT_ID` | Verified flow below. The API additionally needs the full server config (`DONATIONS_ENABLED=true` etc.), otherwise it answers 503 and the UI shows an error. |
 
 The PayPal account reference `@mrkopaypal` is **not** used as proof of the recipient. Verification uses the

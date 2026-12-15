@@ -230,8 +230,8 @@
     "label": "Iklan"
   },
   "donate": {
-    "heading": "Dukung NoRedirectQR",
-    "text": "Dukungan Anda membantu NoRedirectQR tetap gratis dan berjalan. Berdonasi sepenuhnya opsional: semua fitur tetap gratis, dengan atau tanpa donasi.",
+    "heading": "Bantu NoRedirectQR tetap hidup",
+    "text": "NoRedirectQR tidak memiliki cukup dana untuk menutup biaya operasional. Tanpa dukungan lebih, situs ini mungkin harus berhenti beroperasi. Mohon bantu agar situs tetap berjalan.",
     "amountLabel": "Jumlah (USD)",
     "customLabel": "Jumlah lain",
     "start": "Donasi dengan PayPal",
@@ -246,7 +246,8 @@
     "error": "PayPal tidak dapat dimuat atau permintaan gagal. Silakan coba lagi nanti.",
     "invalidAmount": "Masukkan jumlah antara {min} dan {max} USD.",
     "linkButton": "Donasi melalui PayPal",
-    "linkNote": "Membuka PayPal di tab baru. Situs ini tidak menerima konfirmasi untuk pembayaran tersebut, sehingga pesan terima kasih tidak ditampilkan di sini.",
+    "linkNote": "Membuka PayPal di tab baru. Pembayaran sepenuhnya dilakukan di PayPal; situs ini tidak melihat detail pembayaran Anda.",
+    "linkThanks": "Jika Anda sudah berdonasi: Anda telah membantu situs ini tetap berjalan. Terima kasih atas kontribusi Anda!",
     "processorNote": "Pembayaran diproses oleh PayPal. Skrip PayPal hanya dimuat setelah Anda mengeklik tombol donasi."
   },
   "content": {

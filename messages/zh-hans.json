@@ -230,8 +230,8 @@
     "label": "广告"
   },
   "donate": {
-    "heading": "支持 NoRedirectQR",
-    "text": "您的支持有助于 NoRedirectQR 保持免费并持续运行。捐助完全自愿：无论是否捐助，所有功能都保持免费。",
+    "heading": "帮助 NoRedirectQR 存活下去",
+    "text": "NoRedirectQR 目前没有足够的资金支付运营费用。如果没有更多支持，本网站可能不得不停止运营。请帮助网站继续运行。",
     "amountLabel": "金额（USD）",
     "customLabel": "其他金额",
     "start": "通过 PayPal 捐助",
@@ -246,7 +246,8 @@
     "error": "无法加载 PayPal 或请求失败。请稍后再试。",
     "invalidAmount": "请输入 {min} 至 {max} USD 之间的金额。",
     "linkButton": "通过 PayPal 捐助",
-    "linkNote": "将在新标签页中打开 PayPal。本网站不会收到这类付款的确认，因此这里不会显示感谢信息。",
+    "linkNote": "将在新标签页中打开 PayPal。付款完全在 PayPal 上完成，本网站看不到您的付款信息。",
+    "linkThanks": "如果您已捐助：您已帮助本网站继续运行。感谢您的贡献！",
     "processorNote": "付款由 PayPal 处理。只有在您点击捐助按钮后才会加载 PayPal 的脚本。"
   },
   "content": {
