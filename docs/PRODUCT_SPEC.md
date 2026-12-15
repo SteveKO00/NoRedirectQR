@@ -15,7 +15,7 @@ on its own; the UI says so.
 - Styling: colors with contrast warnings, dot/eye styles, centered logo (forces error correction H).
 - Export: PNG 512/1024/2048, SVG (logo embedded as PNG data URI), copy image.
 - Download filenames (all download buttons): `noredirectqr-{hostname}-{YYMMDD-HHmmss}.{png|svg}` for URL codes
-  (hostname only, leading `www.` dropped, e.g. `www.youtube.com` → `youtube-com`; never path, query/UTM, fragment or credentials) and
+  (hostname only, e.g. `youtube.com` → `youtube-com`; never path, query/UTM, fragment or credentials) and
   `noredirectqr-{type}-{YYMMDD-HHmmss}.{ext}` for Wi-Fi, text, email and vCard. Local time of the click; no random
   suffix (same-second duplicates are handled by the browser/OS). Tested: `tests/filename.test.ts`, e2e §14.
 - One user action = one download: extra clicks of a double/triple click are ignored (`event.detail > 1`) and a

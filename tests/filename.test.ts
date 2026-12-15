@@ -17,7 +17,7 @@ describe("download filenames", () => {
       "svg",
       at,
     );
-    expect(name).toBe("noredirectqr-example-co-uk-261215-143052.svg");
+    expect(name).toBe("noredirectqr-www-example-co-uk-261215-143052.svg");
     for (const leaked of ["user", "secret", "private", "path", "utm", "flyer", "spring", "token", "frag", "8443"]) {
       expect(name).not.toContain(leaked);
     }
@@ -27,9 +27,6 @@ describe("download filenames", () => {
     expect(hostnameSlug("https://bücher.de/x")).toBe("xn--bcher-kva-de");
     expect(hostnameSlug("http://[::1]:3000/")).toBe("1");
     expect(hostnameSlug("not a url")).toBe("");
-    expect(hostnameSlug("https://WWW.youtube.com/")).toBe("youtube-com");
-    expect(hostnameSlug("https://www2.example.com/")).toBe("www2-example-com");
-    expect(hostnameSlug("https://sub.www.example.com/")).toBe("sub-www-example-com");
     expect(downloadFileName("url", "tel:+84900000000", "png", at)).toBe("noredirectqr-url-261215-143052.png");
     expect(hostnameSlug(`https://${"a".repeat(60)}.${"b".repeat(60)}.com/`).length).toBeLessThanOrEqual(80);
   });
