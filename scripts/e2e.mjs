@@ -507,7 +507,7 @@ if (process.env.NEXT_PUBLIC_PAYPAL_ME_HANDLE !== "off" && process.env.NEXT_PUBLI
   const ts = (d) => `${pad(d.getFullYear() % 100)}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
   check(
     "URL filename: noredirectqr-{hostname}-{YYMMDD-HHmmss}.png with click time",
-    !!m && m[1] === "www-youtube-com" && stamp.test(m[2]) && m[2] >= ts(new Date(before.getTime() - 1000)) && m[2] <= ts(new Date()),
+    !!m && m[1] === "youtube-com" && stamp.test(m[2]) && m[2] >= ts(new Date(before.getTime() - 1000)) && m[2] <= ts(new Date()),
     n,
   );
   check("URL filename has no path, query, UTM, fragment or credentials", !/watch|abc|utm|secret|campaign|user|pw|#|\?/.test(n), n);

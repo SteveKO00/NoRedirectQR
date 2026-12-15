@@ -11,7 +11,8 @@ export function fileTimestamp(now: Date): string {
 }
 
 /**
- * Hostname of a URL payload as a safe filename part ("youtube.com" -> "youtube-com").
+ * Hostname of a URL payload as a safe filename part ("www.youtube.com" -> "youtube-com").
+ * A leading "www." is dropped.
  * Only the hostname is used: never the path, query (UTM), fragment, username or password.
  * Internationalized names come out as their ASCII (punycode) form. Returns "" if there is none.
  */
@@ -24,6 +25,7 @@ export function hostnameSlug(payload: string): string {
   }
   return host
     .toLowerCase()
+    .replace(/^www\./, "")
     .replace(/[^a-z0-9-]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 80)

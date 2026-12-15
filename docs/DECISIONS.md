@@ -4,7 +4,8 @@ Short records of non-obvious choices. Newest first.
 
 ## 2026-12-15 — Download filenames and duplicate downloads
 Filenames carry the hostname (URL codes) or the QR type plus a local timestamp, so users can tell files apart and
-no encoded data leaks into file names (`lib/qr/filename.ts`). Investigation showed the site itself started several
+no encoded data leaks into file names (`lib/qr/filename.ts`). A leading `www.` is dropped at the owner's request
+(`www.youtube.com` → `youtube-com`); other subdomains are kept. Investigation showed the site itself started several
 downloads on a fast double/triple click (old code: double-click SVG → 2 files, triple-click PNG → 3 files with the
 same name). Fixed by ignoring `event.detail > 1` clicks plus a re-entry ref. Browser confirmation prompts
 (e.g. Chrome's "multiple downloads" permission, Android's "download again?" for an existing filename, iOS Safari's
