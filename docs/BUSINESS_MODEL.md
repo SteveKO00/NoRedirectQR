@@ -24,7 +24,9 @@ the owner and updates to the Privacy Policy and these docs.
 ## Principles
 
 - The tool always stays usable without paying, donating or seeing a payment prompt first.
-- The donation text says the site lacks funds and may have to shut down without support. This is the owner's
-  statement (2026-12-15); it must stay true — update `messages/*.json → donate.text` if funding changes.
+- The donation text describes an independent, free project with no accounts and no paid tier (owner's request,
+  2026-12-16). Keep it true: update `messages/*.json → donate.text` if a paid tier, accounts or ads change that. The
+  copy deliberately does not say "ad-free" (AdSense is implemented, only not configured) or "open source" (no
+  license in the repo).
 - Public contact: noredirectqr@gmail.com. No company name, address or financial details are published unless the
   owner provides them.

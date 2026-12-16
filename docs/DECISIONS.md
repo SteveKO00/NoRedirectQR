@@ -2,6 +2,16 @@
 
 Short records of non-obvious choices. Newest first.
 
+## 2026-12-16 — US English copy rewrite, SEO titles, positive donation appeal
+English home copy rewritten for US/EU readers (owner's request): keyword-led title and H1 ("Free static QR code
+generator. No redirects."), labeled hero points, answer-first FAQ (Yes/No + reason in the first sentence, for search
+snippets and AI answers), FAQ heading without "?", donation appeal changed from "may have to shut down" to
+"independent, optional, every feature stays free" (replaces the 2026-12-15 wording). Not claimed: "ad-free"
+(AdSense can still be enabled) and "open source" (no license). The 14 other locales were re-translated with AI for
+the changed meaning (meta, hero, UTM heading, FAQ, donation); strings where only English style changed keep their
+earlier translations. Planned, not built: landing pages /no-expiration, /no-sign-up, /safe-private-qr and
+/guide/qr-code-not-working-after-printing.
+
 ## 2026-12-15 — Download filenames and duplicate downloads
 Filenames carry the hostname (URL codes) or the QR type plus a local timestamp, so users can tell files apart and
 no encoded data leaks into file names (`lib/qr/filename.ts`). Investigation showed the site itself started several

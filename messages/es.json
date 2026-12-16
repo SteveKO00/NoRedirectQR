@@ -1,7 +1,7 @@
 {
   "meta": {
-    "homeTitle": "NoRedirectQR — Generador de códigos QR estáticos gratis, sin redirecciones",
-    "homeDescription": "Crea gratis códigos QR estáticos para enlaces, Wi-Fi, texto, correo y vCard. Tus datos se codifican directamente: sin redirección de la plataforma, sin caducidad impuesta por nosotros y sin marca de agua. Funciona en tu navegador.",
+    "homeTitle": "Generador de QR estáticos gratis y sin redirección | NoRedirectQR",
+    "homeDescription": "Crea códigos QR estáticos que llevan directo a tu enlace. Sin redirecciones, sin caducidad, sin registro. Gratis, sin marca de agua, 100 % en tu navegador.",
     "aboutTitle": "Acerca de NoRedirectQR",
     "aboutDescription": "Qué hace NoRedirectQR, cómo genera los códigos QR en tu navegador y cuáles son los límites de los códigos QR estáticos.",
     "contactTitle": "Contacto",
@@ -31,13 +31,13 @@
     "dismiss": "Cerrar"
   },
   "hero": {
-    "eyebrow": "Generador gratuito de códigos QR estáticos",
-    "title": "Códigos QR que llevan directamente a tu contenido",
-    "tagline": "Códigos QR estáticos y directos: sin redirecciones de plataforma, sin caducidad y sin marcas de agua.",
+    "eyebrow": "Gratis · Sin registro · Funciona en tu navegador",
+    "title": "Generador de códigos QR estáticos gratis. Sin redirecciones.",
+    "tagline": "Tu enlace se codifica directamente en el código: sin enlaces cortos de por medio, sin fecha de caducidad y sin cuenta.",
     "points": [
-      "Tu enlace, los datos de tu Wi-Fi o tu texto se codifican directamente en el código, nunca dentro de un enlace corto de NoRedirectQR.",
-      "No imponemos fecha de caducidad. El código funciona mientras su contenido siga siendo válido.",
-      "Se genera en tu navegador. Sin registro, sin marca de agua y sin coste."
+      "Codificación directa. Tu URL, los datos de Wi-Fi o el texto van dentro del propio código, nunca detrás de un enlace corto de NoRedirectQR.",
+      "Sin caducidad. No fijamos fecha de fin, y no hay ningún servicio detrás del código que se pueda apagar.",
+      "Privado por diseño. Los códigos se generan en tu navegador. Sin registro, sin marca de agua, sin coste."
     ],
     "cta": "Crear un código QR",
     "caveat": "Nota: el sitio web que codifiques puede redirigir, cambiar o dejar de funcionar por su cuenta. Solo garantizamos que no añadimos ninguna redirección propia."
@@ -234,8 +234,8 @@
     "label": "Publicidad"
   },
   "donate": {
-    "heading": "Ayuda a que NoRedirectQR siga con vida",
-    "text": "NoRedirectQR no tiene fondos suficientes para cubrir sus costes de funcionamiento. Sin más apoyo, es posible que el sitio tenga que cerrar. Ayúdanos a mantenerlo en marcha.",
+    "heading": "Apoya a NoRedirectQR",
+    "text": "NoRedirectQR es un proyecto independiente: gratis, sin cuentas y sin plan de pago. Si te ha ahorrado tiempo, una pequeña donación ayuda a cubrir el alojamiento y las próximas mejoras. Es totalmente opcional, y todas las funciones siguen siendo gratuitas de todos modos.",
     "amountLabel": "Importe (USD)",
     "customLabel": "Otro importe",
     "start": "Donar con PayPal",
@@ -251,7 +251,7 @@
     "invalidAmount": "Introduce un importe entre {min} y {max} USD.",
     "linkButton": "Donar con PayPal",
     "linkNote": "Abre PayPal en una pestaña nueva. El pago se realiza íntegramente en PayPal; este sitio no ve tus datos de pago.",
-    "linkThanks": "Si has donado: has ayudado a que el sitio siga funcionando. ¡Gracias por tu contribución!",
+    "linkThanks": "Si has aportado algo, gracias. Estás ayudando a que NoRedirectQR siga siendo gratis para todos.",
     "processorNote": "Los pagos los procesa PayPal. El script de PayPal solo se carga después de que hagas clic en el botón de donación."
   },
   "content": {
@@ -332,7 +332,7 @@
       ]
     },
     "utm": {
-      "heading": "Uso de parámetros UTM con códigos QR",
+      "heading": "Mide tus campañas con códigos QR y parámetros UTM",
       "paragraphs": [
         "Los parámetros UTM son etiquetas que se añaden a una URL, como utm_source=flyer&utm_medium=qr&utm_campaign=spring_sale. Las herramientas de analítica instaladas en tu propio sitio web (por ejemplo, Google Analytics) las leen para mostrar qué campaña trajo a cada visitante.",
         "Un código QR estático no ofrece estadísticas de escaneo por sí mismo y NoRedirectQR no cuenta escaneos. Las etiquetas UTM solo miden las visitas en las que tu web carga y tu analítica se ejecuta; no pueden contar a quienes escanean pero no abren la página.",
@@ -341,39 +341,39 @@
       "exampleLabel": "Ejemplo"
     },
     "faq": {
-      "heading": "Preguntas frecuentes?",
+      "heading": "Preguntas frecuentes",
       "items": [
         {
-          "q": "¿Qué es un código QR estático? ¿Caduca?",
-          "a": "Un código QR estático guarda tu contenido directamente en su patrón. NoRedirectQR no impone fecha de caducidad ni puede desactivarlo. Sin embargo, si el código contiene un enlace, su propietario puede cambiar, redirigir o retirar el sitio web de destino."
+          "q": "¿Caducan los códigos QR estáticos?",
+          "a": "No. Un código QR estático no tiene fecha de caducidad porque tu contenido se guarda en el propio patrón, sin ningún servidor ni suscripción detrás. NoRedirectQR no puede desactivarlo. Lo único que puede dejarlo inservible es el destino: si el código contiene un enlace, el propietario del sitio web puede cambiar, redirigir o eliminar esa página."
         },
         {
           "q": "¿NoRedirectQR guarda el contenido de mis QR o mi contraseña Wi-Fi?",
-          "a": "No. Los códigos se generan en tu navegador y el contenido y los logotipos no se envían a nuestro servidor, a analítica ni a seguimiento de errores. El historial está desactivado por defecto; si lo activas, los elementos se guardan solo en tu navegador y las contraseñas Wi-Fi solo si activas una opción aparte."
+          "a": "No. Todos los códigos se generan en tu navegador, y tu contenido y tus logotipos nunca se envían a nuestros servidores, herramientas de analítica ni de seguimiento de errores. El historial está desactivado por defecto. Si lo activas, los códigos se guardan solo en tu navegador, y las contraseñas de Wi-Fi solo si activas una opción aparte."
         },
         {
           "q": "¿Qué diferencia hay entre códigos QR estáticos y dinámicos?",
-          "a": "Un código estático contiene los datos en sí y no se puede editar tras imprimirlo. Un código dinámico contiene un enlace corto al servidor de un proveedor, por lo que se puede cambiar el destino y contar escaneos, pero depende de que ese proveedor siga disponible."
+          "a": "Un código estático contiene tus datos directamente. Un código dinámico contiene un enlace corto al servidor de un proveedor. Eso permite cambiar el destino y contar escaneos, pero el código solo funciona mientras el servicio del proveedor siga activo. Los códigos estáticos no se pueden editar después de imprimirlos, pero no dependen de nadie."
         },
         {
-          "q": "¿Por qué un código QR con logotipo o colores personalizados puede ser difícil de escanear?",
-          "a": "Los lectores necesitan un contraste fuerte entre los módulos oscuros y un fondo claro. Un logotipo oculta parte del patrón, y los colores claros, invertidos o los puntos decorativos reducen el contraste. El nivel de corrección H ayuda, pero no es una garantía: pruébalo siempre."
+          "q": "¿Por qué no se escanea mi código QR con logotipo o colores personalizados?",
+          "a": "Normalmente por falta de contraste o porque se tapa demasiado el patrón. Los lectores necesitan módulos oscuros sobre un fondo claro. Un logotipo oculta parte del código, y los colores claros, invertidos o los estilos decorativos reducen el contraste. El nivel de corrección de errores H ayuda, pero no garantiza la lectura, así que prueba siempre antes de imprimir."
         },
         {
           "q": "¿Cómo debo probar e imprimir mi código QR?",
-          "a": "Escanéalo con varios teléfonos, abre el resultado, usa colores oscuros sobre fondo claro, conserva el borde blanco, exporta en SVG o PNG grande y escanea una prueba impresa antes de producir muchas copias."
+          "a": "Escanéalo con al menos dos teléfonos y abre el resultado. Usa colores oscuros sobre fondo claro, conserva el borde blanco, exporta en SVG o en PNG grande y escanea una prueba impresa antes de encargar la tirada completa."
         },
         {
-          "q": "¿Para qué sirven los parámetros UTM? ¿Hacéis seguimiento de los escaneos?",
-          "a": "Las etiquetas UTM ayudan a la analítica de tu propio sitio web a atribuir las visitas a una campaña. NoRedirectQR no rastrea ni cuenta escaneos."
+          "q": "¿NoRedirectQR rastrea los escaneos?",
+          "a": "No. No contamos ni registramos escaneos, porque los códigos estáticos llevan a la gente directamente a tu contenido sin pasar por nosotros. Para medir visitas, añade parámetros UTM y consulta la analítica de tu propio sitio web."
         },
         {
           "q": "¿Puedo cambiar un código QR estático después de imprimirlo?",
-          "a": "No. El contenido queda fijado en el patrón impreso. Si codificas una URL de tu propio dominio, puedes cambiar lo que muestra esa página o adónde lleva."
+          "a": "No. El contenido queda fijo en el patrón impreso. Para tener algo de flexibilidad, codifica una URL de un dominio que controles. Así podrás cambiar lo que muestra esa página o adónde lleva, sin reimprimir."
         },
         {
-          "q": "¿Es gratis? ¿Puedo usar los códigos con fines comerciales?",
-          "a": "Sí. Crear y descargar códigos es gratis, sin cuenta y sin marca de agua. Puedes usar los códigos con fines personales o comerciales, y eres responsable del contenido que codificas."
+          "q": "¿NoRedirectQR es gratis para uso comercial?",
+          "a": "Sí. Crear y descargar códigos es gratis, sin cuenta y sin marca de agua, y puedes usarlos en proyectos personales o comerciales. Eres responsable del contenido que codificas."
         }
       ]
     }

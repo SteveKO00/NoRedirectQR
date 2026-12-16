@@ -293,8 +293,8 @@ await page.addScriptTag({ path: require.resolve("jsqr/dist/jsQR.js") });
 {
   const p2 = await context.newPage();
   await p2.goto(BASE + "/", { waitUntil: "networkidle" });
-  const heroSummary = p2.locator("details summary").filter({ hasText: "Direct static QR codes" });
-  const heroPoint = p2.getByText("We impose no expiration date", { exact: false });
+  const heroSummary = p2.locator("details summary").filter({ hasText: "Your link is encoded directly into the code" });
+  const heroPoint = p2.getByText("No expiration. We don't set an end date", { exact: false });
   const compareSummary = p2.locator("summary").filter({ has: p2.locator("#compare-heading") });
   const guideSummary = p2.locator("summary").filter({ has: p2.locator("#testing-heading") });
   const utmSummary = p2.locator("summary").filter({ has: p2.locator("#utm-heading") });
@@ -362,7 +362,7 @@ if (process.env.NEXT_PUBLIC_PAYPAL_ME_HANDLE !== "off" && process.env.NEXT_PUBLI
   check("No thank-you before the link is used", ((await status.textContent()) ?? "") === "");
   const [popup] = await Promise.all([p4.waitForEvent("popup"), link.click()]);
   await popup.close();
-  check("Conditional thank-you after opening PayPal", ((await status.textContent()) ?? "").startsWith("If you donated"), await status.textContent());
+  check("Conditional thank-you after opening PayPal", ((await status.textContent()) ?? "").startsWith("If you chipped in, thank you"), await status.textContent());
   await p4.close();
 }
 
@@ -375,7 +375,7 @@ if (process.env.NEXT_PUBLIC_PAYPAL_ME_HANDLE !== "off" && process.env.NEXT_PUBLI
   const panel = p5.locator(`[id="${panelId}"]`);
   check("SVG details are hidden behind an info button", (await svgInfo.getAttribute("aria-expanded")) === "false" && !(await panel.isVisible()));
   await svgInfo.click();
-  check("Info button opens its panel on click", (await svgInfo.getAttribute("aria-expanded")) === "true" && (await panel.textContent())?.includes("SVG is vector"));
+  check("Info button opens its panel on click", (await svgInfo.getAttribute("aria-expanded")) === "true" && (await panel.textContent())?.includes("SVG is a vector format"));
   await svgInfo.press("Escape");
   check("Escape closes the info panel", !(await panel.isVisible()));
   const logoInfo = p5.getByRole("button", { name: "More information: Logo" });
@@ -383,8 +383,8 @@ if (process.env.NEXT_PUBLIC_PAYPAL_ME_HANDLE !== "off" && process.env.NEXT_PUBLI
   await p5.keyboard.press("Enter");
   check("Info button works with the keyboard", (await logoInfo.getAttribute("aria-expanded")) === "true");
   check("Logo formats and size limit stay visible", await p5.getByText("PNG, JPG, WebP, GIF or SVG, up to 5 MB").isVisible());
-  check("Scan-test reminder stays visible", await p5.getByText("Always test-scan with more than one phone before printing.").isVisible());
-  check("History shared-device warning stays visible", await p5.getByText("Anyone using this browser or device profile can see saved items.").isVisible());
+  check("Scan-test reminder stays visible", await p5.getByText("Before you print, test-scan with at least two phones.").isVisible());
+  check("History shared-device warning stays visible", await p5.getByText("Anyone who uses this browser profile can see saved codes.").isVisible());
   await p5.close();
 }
 

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "homeTitle": "NoRedirectQR — Kostenloser Generator für statische QR-Codes ohne Weiterleitung",
-    "homeDescription": "Erstellen Sie kostenlos statische QR-Codes für Links, WLAN, Text, E-Mail und vCards. Ihre Daten werden direkt codiert – ohne Weiterleitung über unsere Plattform, ohne von uns auferlegtes Ablaufdatum und ohne Wasserzeichen. Läuft in Ihrem Browser.",
+    "homeTitle": "Statische QR-Codes kostenlos, ohne Weiterleitung | NoRedirectQR",
+    "homeDescription": "Statische QR-Codes, die direkt zu Ihrem Link führen. Keine Weiterleitung, kein Ablaufdatum, keine Anmeldung. Kostenlos, ohne Wasserzeichen, im Browser.",
     "aboutTitle": "Über NoRedirectQR",
     "aboutDescription": "Was NoRedirectQR macht, wie QR-Codes in Ihrem Browser erzeugt werden und welche Grenzen statische QR-Codes haben.",
     "contactTitle": "Kontakt",
@@ -31,13 +31,13 @@
     "dismiss": "Schließen"
   },
   "hero": {
-    "eyebrow": "Kostenloser Generator für statische QR-Codes",
-    "title": "QR-Codes, die direkt zu Ihren Inhalten führen",
-    "tagline": "Direkte statische QR-Codes – keine Plattform-Weiterleitung, kein Ablaufdatum, kein Wasserzeichen.",
+    "eyebrow": "Kostenlos · Ohne Anmeldung · Läuft im Browser",
+    "title": "Kostenloser statischer QR-Code-Generator. Ohne Weiterleitung.",
+    "tagline": "Ihr Link wird direkt in den Code geschrieben: kein Kurzlink dazwischen, kein Ablaufdatum, kein Konto.",
     "points": [
-      "Ihr Link, Ihre WLAN-Daten oder Ihr Text werden direkt im Code gespeichert – nie in einem Kurzlink von NoRedirectQR.",
-      "Wir legen kein Ablaufdatum fest. Der Code funktioniert, solange sein Inhalt gültig ist.",
-      "Erzeugt in Ihrem Browser. Ohne Anmeldung, ohne Wasserzeichen, ohne Kosten."
+      "Direkte Kodierung. Ihre URL, Ihre WLAN-Daten oder Ihr Text stehen im Code selbst, nie hinter einem NoRedirectQR-Kurzlink.",
+      "Kein Ablaufdatum. Wir legen kein Enddatum fest, und hinter dem Code steht kein Dienst, der abgeschaltet werden könnte.",
+      "Datenschutz von Grund auf. Codes werden in Ihrem Browser erzeugt. Ohne Anmeldung, ohne Wasserzeichen, ohne Kosten."
     ],
     "cta": "QR-Code erstellen",
     "caveat": "Hinweis: Eine Website, die Sie codieren, kann selbst weiterleiten, sich ändern oder offline gehen. Wir versprechen nur, dass wir keine eigene Weiterleitung hinzufügen."
@@ -234,8 +234,8 @@
     "label": "Anzeige"
   },
   "donate": {
-    "heading": "Hilf NoRedirectQR am Leben zu bleiben",
-    "text": "NoRedirectQR fehlen die Mittel, um die laufenden Kosten zu decken. Ohne weitere Unterstützung muss die Website möglicherweise eingestellt werden. Bitte hilf mit, sie am Laufen zu halten.",
+    "heading": "NoRedirectQR unterstützen",
+    "text": "NoRedirectQR ist ein unabhängiges Projekt: kostenlos, ohne Konto und ohne Bezahlversion. Wenn es Ihnen Zeit gespart hat, hilft eine kleine Spende, Hosting und weitere Verbesserungen zu finanzieren. Sie ist völlig freiwillig, und alle Funktionen bleiben so oder so kostenlos.",
     "amountLabel": "Betrag (USD)",
     "customLabel": "Anderer Betrag",
     "start": "Mit PayPal spenden",
@@ -251,7 +251,7 @@
     "invalidAmount": "Geben Sie einen Betrag zwischen {min} und {max} USD ein.",
     "linkButton": "Über PayPal spenden",
     "linkNote": "Öffnet PayPal in einem neuen Tab. Die Zahlung erfolgt vollständig bei PayPal; diese Website sieht deine Zahlungsdaten nicht.",
-    "linkThanks": "Falls du gespendet hast: Du hast geholfen, die Website am Laufen zu halten. Vielen Dank für deinen Beitrag!",
+    "linkThanks": "Falls Sie gespendet haben: vielen Dank. Sie helfen dabei, NoRedirectQR für alle kostenlos zu halten.",
     "processorNote": "Zahlungen werden von PayPal abgewickelt. Das PayPal-Skript wird erst geladen, nachdem Sie auf den Spenden-Button geklickt haben."
   },
   "content": {
@@ -332,7 +332,7 @@
       ]
     },
     "utm": {
-      "heading": "UTM-Parameter mit QR-Codes nutzen",
+      "heading": "QR-Code-Kampagnen mit UTM-Parametern messen",
       "paragraphs": [
         "UTM-Parameter sind Tags, die an eine URL angehängt werden, etwa utm_source=flyer&utm_medium=qr&utm_campaign=spring_sale. Analysetools auf Ihrer eigenen Website (zum Beispiel Google Analytics) lesen sie aus, um zu zeigen, welche Kampagne einen Besuch gebracht hat.",
         "Ein statischer QR-Code liefert selbst keine Scan-Statistiken, und NoRedirectQR zählt keine Scans. UTM-Tags erfassen nur Besuche, bei denen Ihre Website lädt und Ihre Analyse ausgeführt wird; Personen, die scannen, die Seite aber nicht öffnen, werden nicht gezählt.",
@@ -341,39 +341,39 @@
       "exampleLabel": "Beispiel"
     },
     "faq": {
-      "heading": "Häufige Fragen?",
+      "heading": "Häufige Fragen",
       "items": [
         {
-          "q": "Was ist ein statischer QR-Code? Läuft er ab?",
-          "a": "Ein statischer QR-Code speichert Ihren Inhalt direkt in seinem Muster. NoRedirectQR legt kein Ablaufdatum fest und kann den Code nicht deaktivieren. Enthält der Code jedoch einen Link, kann die Zielwebsite von ihrem Betreiber geändert, umgeleitet oder offline genommen werden."
+          "q": "Laufen statische QR-Codes ab?",
+          "a": "Nein. Ein statischer QR-Code hat kein Ablaufdatum, weil der Inhalt im Muster selbst gespeichert ist, ohne Server oder Abo dahinter. NoRedirectQR kann ihn nicht abschalten. Unbrauchbar machen kann ihn nur das Ziel: Enthält der Code einen Link, kann der Betreiber der Website diese Seite weiterhin ändern, umleiten oder entfernen."
         },
         {
           "q": "Speichert NoRedirectQR meine QR-Inhalte oder mein WLAN-Passwort?",
-          "a": "Nein. Die Codes werden in Ihrem Browser erzeugt; Inhalte und Logos werden weder an unseren Server noch an Analyse- oder Fehlerüberwachungsdienste gesendet. Der Verlauf ist standardmäßig aus; wenn Sie ihn aktivieren, werden Einträge nur in Ihrem Browser gespeichert, WLAN-Passwörter nur mit einer separaten Option."
+          "a": "Nein. Jeder Code wird in Ihrem Browser erzeugt, und Inhalte und Logos werden nie an unsere Server, Analyse- oder Fehlertracking-Dienste gesendet. Der Verlauf ist standardmäßig aus. Wenn Sie ihn einschalten, werden Codes nur in Ihrem Browser gespeichert, WLAN-Passwörter nur, wenn Sie eine separate Option aktivieren."
         },
         {
           "q": "Was ist der Unterschied zwischen statischen und dynamischen QR-Codes?",
-          "a": "Ein statischer Code enthält die Daten selbst und kann nach dem Druck nicht geändert werden. Ein dynamischer Code enthält einen Kurzlink zum Server eines Anbieters, sodass das Ziel geändert und Scans gezählt werden können – er ist aber davon abhängig, dass dieser Anbieter verfügbar bleibt."
+          "a": "Ein statischer Code enthält Ihre Daten direkt. Ein dynamischer Code enthält einen Kurzlink auf den Server eines Anbieters. Damit lässt sich das Ziel ändern und Scans zählen, aber der Code funktioniert nur, solange der Dienst des Anbieters aktiv bleibt. Statische Codes lassen sich nach dem Druck nicht ändern, hängen aber von niemandem ab."
         },
         {
-          "q": "Warum lassen sich QR-Codes mit Logo oder eigenen Farben manchmal schwer scannen?",
-          "a": "Scanner brauchen einen starken Kontrast zwischen dunklen Modulen und hellem Hintergrund. Ein Logo verdeckt einen Teil des Musters, und helle oder invertierte Farben sowie dekorative Punkte verringern den Kontrast. Die Fehlerkorrekturstufe H hilft, ist aber keine Garantie – testen Sie also immer."
+          "q": "Warum lässt sich mein QR-Code mit Logo oder eigenen Farben nicht scannen?",
+          "a": "Meist wegen zu geringem Kontrast oder weil zu viel vom Muster verdeckt ist. Scanner brauchen dunkle Module auf hellem Hintergrund. Ein Logo verdeckt einen Teil des Codes, und helle, invertierte oder dekorative Stile senken den Kontrast. Fehlerkorrekturstufe H hilft, garantiert aber keinen Scan – testen Sie daher immer vor dem Druck."
         },
         {
           "q": "Wie sollte ich meinen QR-Code testen und drucken?",
-          "a": "Scannen Sie ihn mit mehreren Smartphones, öffnen Sie das Ergebnis, verwenden Sie dunkle Farben auf hellem Grund, behalten Sie den weißen Rand bei, exportieren Sie SVG oder ein großes PNG und scannen Sie einen Probedruck, bevor Sie viele Exemplare herstellen."
+          "a": "Scannen Sie ihn mit mindestens zwei Smartphones und öffnen Sie das Ergebnis. Verwenden Sie Dunkel auf Hell, lassen Sie den weißen Rand stehen, exportieren Sie als SVG oder großes PNG und scannen Sie einen Probedruck, bevor Sie die ganze Auflage drucken."
         },
         {
-          "q": "Wozu dienen UTM-Parameter? Erfassen Sie Scans?",
-          "a": "UTM-Tags helfen der Webanalyse Ihrer eigenen Website, Besuche einer Kampagne zuzuordnen. NoRedirectQR erfasst oder zählt keine Scans."
+          "q": "Verfolgt NoRedirectQR Scans?",
+          "a": "Nein. Wir zählen und protokollieren keine Scans, denn statische Codes führen Menschen direkt zu Ihrem Inhalt, ohne über uns zu laufen. Um Besuche zu messen, fügen Sie UTM-Parameter hinzu und nutzen die Analyse Ihrer eigenen Website."
         },
         {
           "q": "Kann ich einen statischen QR-Code nach dem Druck ändern?",
-          "a": "Nein. Der Inhalt ist im gedruckten Muster festgelegt. Wenn Sie eine URL auf Ihrer eigenen Domain codieren, können Sie ändern, was diese Seite anzeigt oder wohin sie führt."
+          "a": "Nein. Der Inhalt ist im gedruckten Muster festgelegt. Für etwas Flexibilität kodieren Sie eine URL auf einer Domain, die Sie selbst verwalten. Dann können Sie ändern, was diese Seite zeigt oder wohin sie führt, ohne neu zu drucken."
         },
         {
-          "q": "Ist es kostenlos? Darf ich die Codes kommerziell nutzen?",
-          "a": "Ja. Codes zu erstellen und herunterzuladen ist kostenlos, ohne Konto und ohne Wasserzeichen. Sie dürfen die Codes privat oder kommerziell nutzen und sind für die codierten Inhalte selbst verantwortlich."
+          "q": "Ist NoRedirectQR auch für kommerzielle Nutzung kostenlos?",
+          "a": "Ja. Codes erstellen und herunterladen ist kostenlos, ohne Konto und ohne Wasserzeichen, und Sie dürfen sie privat oder kommerziell nutzen. Für den kodierten Inhalt sind Sie selbst verantwortlich."
         }
       ]
     }

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "homeTitle": "NoRedirectQR — Free Static QR Code Generator, No Redirects",
-    "homeDescription": "Create free static QR codes for links, Wi-Fi, text, email and vCards. Your data is encoded directly, with no platform redirect, no expiration imposed by us and no watermark. Runs in your browser.",
+    "homeTitle": "Free Static QR Code Generator, No Redirects | NoRedirectQR",
+    "homeDescription": "Create static QR codes that go straight to your link. No redirects, no expiration, no sign-up. Free, no watermark, made 100% in your browser.",
     "aboutTitle": "About NoRedirectQR",
     "aboutDescription": "What NoRedirectQR does, how it generates QR codes in your browser, and the limits of static QR codes.",
     "contactTitle": "Contact",
@@ -31,20 +31,20 @@
     "dismiss": "Dismiss"
   },
   "hero": {
-    "eyebrow": "Free static QR code generator",
-    "title": "QR codes that point straight to your content",
-    "tagline": "Direct static QR codes — no platform redirects, no expiration, no watermarks.",
+    "eyebrow": "Free · No sign-up · Runs in your browser",
+    "title": "Free static QR code generator. No redirects.",
+    "tagline": "Your link is encoded directly into the code: no short link in between, no expiration date, no account.",
     "points": [
-      "Your link, Wi-Fi details or text is encoded directly in the code — never wrapped in a NoRedirectQR short link.",
-      "We impose no expiration date. The code keeps working as long as its content is still valid.",
-      "Generated in your browser. No sign-up, no watermark, no fee."
+      "Direct encoding. Your URL, Wi-Fi details or text goes into the code itself, never behind a NoRedirectQR short link.",
+      "No expiration. We don't set an end date, and there's no service behind the code that can be switched off.",
+      "Private by design. Codes are generated in your browser. No sign-up, no watermark, no fee."
     ],
-    "cta": "Create a QR code",
-    "caveat": "Note: a website you encode can still redirect, change or go offline on its own. We only promise that we don't add a redirect of our own."
+    "cta": "Create your QR code",
+    "caveat": "One caveat: the website you link to can still redirect, change or go offline. We only guarantee that we never add a redirect of our own."
   },
   "generator": {
     "heading": "Create your QR code",
-    "typeLabel": "What should the QR code contain?",
+    "typeLabel": "What do you want to encode?",
     "types": {
       "url": "URL / Link",
       "wifi": "Wi-Fi",
@@ -55,19 +55,19 @@
     "url": {
       "label": "Website URL",
       "placeholder": "https://example.com/page",
-      "help": "Encoded exactly as entered. https:// is added if missing.",
+      "help": "Encoded exactly as you enter it. We add https:// if it's missing.",
       "utmToggle": "Add UTM campaign parameters",
-      "utmHelp": "UTM tags let analytics tools on your own website attribute visits to this QR code. They do not count scans by themselves.",
+      "utmHelp": "UTM tags let the analytics on your own website attribute visits to this code. They don't count scans on their own.",
       "source": "utm_source",
       "sourcePlaceholder": "e.g. flyer",
       "medium": "utm_medium",
       "mediumPlaceholder": "e.g. qr",
       "campaign": "utm_campaign",
       "campaignPlaceholder": "e.g. spring_sale",
-      "modeLabel": "If the URL already has this parameter",
+      "modeLabel": "If your URL already has this parameter",
       "modeKeep": "Keep the existing value",
       "modeReplace": "Replace it with mine",
-      "modeHelp": "Only the query string is edited. Other parameters, the #fragment and non-Latin characters are left as you typed them."
+      "modeHelp": "We only edit the query string. Other parameters, the #fragment and non-Latin characters stay exactly as you typed them."
     },
     "wifi": {
       "ssid": "Network name (SSID)",
@@ -79,8 +79,8 @@
       "hidden": "Hidden network",
       "show": "Show",
       "hide": "Hide",
-      "help": "The password is written into the QR code itself, so anyone who can see the code can read it.",
-      "escapeInfo": "Special characters such as ; , : \\ and \" are escaped automatically."
+      "help": "The password is stored in the QR code itself. Anyone who can see the code can read it.",
+      "escapeInfo": "Special characters like ; , : \\ and \" are escaped for you."
     },
     "text": {
       "label": "Text",
@@ -90,7 +90,7 @@
       "to": "Recipient email",
       "subject": "Subject (optional)",
       "body": "Message (optional)",
-      "help": "Creates a mailto: link that opens a new email draft. Nothing is sent automatically."
+      "help": "Creates a mailto: link that opens a new draft. Nothing is sent automatically."
     },
     "vcard": {
       "firstName": "First name",
@@ -102,7 +102,7 @@
       "website": "Website",
       "address": "Address",
       "note": "Note",
-      "help": "Creates a vCard 3.0 contact. Fewer fields make a simpler code that is easier to scan."
+      "help": "Creates a vCard 3.0 contact. Fewer fields mean a simpler code that's easier to scan."
     },
     "customize": {
       "heading": "Customize",
@@ -138,13 +138,13 @@
         "Q": "Q — about 25%",
         "H": "H — about 30%"
       },
-      "eclHelp": "Higher levels tolerate more damage but make the code denser.",
-      "eclLocked": "Level H is selected automatically while a logo is added. It improves tolerance but does not guarantee the code will scan.",
+      "eclHelp": "Higher levels survive more damage but make the code denser.",
+      "eclLocked": "Level H is turned on automatically while a logo is added. It helps, but it doesn't guarantee the code will scan.",
       "logo": "Logo",
       "logoUpload": "Upload logo",
       "logoRemove": "Remove logo",
       "logoHelp": "PNG, JPG, WebP, GIF or SVG, up to 5 MB. Processed in your browser, never uploaded.",
-      "logoInfo": "The logo is placed in the center with a clear margin and never covers the three corner eyes.",
+      "logoInfo": "The logo sits in the center with a clear margin and never covers the three corner squares.",
       "logoSize": "Logo size",
       "logoSizes": {
         "small": "Small",
@@ -154,11 +154,11 @@
     },
     "preview": {
       "heading": "Preview",
-      "empty": "Enter content to generate your QR code.",
+      "empty": "Enter something above to generate your QR code.",
       "alt": "QR code preview",
-      "contentHeading": "Exact content inside this QR code",
+      "contentHeading": "Exactly what this QR code contains",
       "bytes": "{bytes} of {max} bytes used",
-      "scanReminder": "Always test-scan with more than one phone before printing.",
+      "scanReminder": "Before you print, test-scan with at least two phones.",
       "rendering": "Updating…"
     },
     "export": {
@@ -167,16 +167,16 @@
       "png": "Download PNG",
       "svg": "Download SVG",
       "copy": "Copy image",
-      "svgNote": "SVG is vector and ideal for print. When a logo is added, it is embedded inside the SVG as a PNG image; some older editors or plotters may not display embedded images.",
+      "svgNote": "SVG is a vector format, best for print. If you add a logo, it's embedded in the SVG as a PNG image, and some older editors or plotters may not show it.",
       "quickPng": "Download PNG ({size} px)"
     },
     "status": {
       "downloaded": "Downloaded {file}.",
       "copied": "QR image copied to the clipboard.",
-      "copyUnsupported": "Your browser doesn't allow copying images. Please use Download PNG instead.",
-      "copyFailed": "Copy failed. Your browser may have blocked clipboard access — try Download PNG instead.",
-      "downloadFailed": "The file could not be created. Please try again or choose a smaller size.",
-      "renderFailed": "The QR code could not be drawn. Try shorter content or remove the logo.",
+      "copyUnsupported": "Your browser doesn't support copying images. Use Download PNG instead.",
+      "copyFailed": "Couldn't copy. Your browser may have blocked clipboard access, so try Download PNG instead.",
+      "downloadFailed": "Couldn't create the file. Try again or pick a smaller size.",
+      "renderFailed": "Couldn't draw the QR code. Try shorter content or remove the logo.",
       "nothing": "Enter valid content first."
     },
     "messages": {
@@ -184,8 +184,8 @@
       "urlBlockedScheme": "Links starting with \"{scheme}:\" are not allowed for safety reasons.",
       "urlSchemeAdded": "https:// was added in front of your address. Check that the site supports HTTPS.",
       "urlInvalid": "This doesn't look like a valid URL.",
-      "urlNoDot": "The address has no domain ending (like .com). Check it for typos.",
-      "urlHttp": "This link uses http://, not https://. Some browsers show warnings for non-secure sites.",
+      "urlNoDot": "This address has no domain ending (like .com). Check for typos.",
+      "urlHttp": "This link uses http://, not https://. Some browsers warn visitors about non-secure sites.",
       "urlNonHttp": "This is a \"{scheme}:\" link, not a web page. Not every scanner app supports it.",
       "utmNotApplied": "UTM parameters can only be added to http:// or https:// links, so they were not added.",
       "utmKept": "{param} already exists in your URL. The existing value was kept.",
@@ -194,12 +194,12 @@
       "wifiPasswordRequired": "Enter the Wi-Fi password, or choose \"None\" for an open network.",
       "wifiWpaLength": "WPA passwords are normally 8–63 characters. Check the password.",
       "wifiWep": "WEP is outdated and insecure. Use WPA2 or WPA3 if your router supports it.",
-      "wifiWhitespace": "The network name or password starts or ends with a space. That is kept as typed — make sure it is intentional.",
+      "wifiWhitespace": "The network name or password starts or ends with a space. We kept it as typed, so make sure that's intentional.",
       "emailInvalid": "Enter a valid recipient email address.",
       "vcardNameRequired": "Enter a name or an organization.",
       "vcardEmailInvalid": "The email address looks invalid. It is still included as typed.",
-      "tooLong": "Too much content: {bytes} bytes, but the maximum at this error correction level is {max}. Shorten the content or choose a lower level.",
-      "dense": "This content is long ({bytes} bytes), so the code is dense. Print it larger and test carefully.",
+      "tooLong": "Too much content: {bytes} bytes, but this error correction level allows {max}. Shorten it or choose a lower level.",
+      "dense": "This content is long ({bytes} bytes), so the code is dense. Print it larger and test it carefully.",
       "contrastVeryLow": "Contrast is very low ({ratio}:1). Many phones will not be able to scan this code.",
       "contrastLow": "Contrast is low ({ratio}:1). A darker code color or lighter background scans more reliably.",
       "inverted": "The code is lighter than its background. Some scanners can't read inverted codes — dark on light is safest.",
@@ -213,11 +213,11 @@
   "history": {
     "heading": "History on this device",
     "enable": "Save my last 10 QR codes in this browser",
-    "description": "Off by default. When enabled, a QR code is saved when you download or copy it. Data stays in this browser's local storage and is never sent to us. Turning history off deletes the saved items.",
-    "descriptionShort": "Off by default. Saved only in this browser, never sent to us.",
-    "sharedWarning": "Anyone using this browser or device profile can see saved items.",
+    "description": "Off by default. When it's on, a code is saved each time you download or copy it. Everything stays in this browser's local storage and is never sent to us. Turning history off deletes saved items.",
+    "descriptionShort": "Off by default. Stored only in this browser, never sent to us.",
+    "sharedWarning": "Anyone who uses this browser profile can see saved codes.",
     "saveSecrets": "Also save Wi-Fi passwords",
-    "saveSecretsHelp": "Off by default. Wi-Fi passwords are stored unencrypted in local storage. Only enable this on a private device.",
+    "saveSecretsHelp": "Off by default. Wi-Fi passwords are stored unencrypted in local storage, so only turn this on for a private device.",
     "empty": "No saved QR codes yet.",
     "load": "Load",
     "delete": "Delete",
@@ -234,8 +234,8 @@
     "label": "Advertisement"
   },
   "donate": {
-    "heading": "Help NoRedirectQR stay alive",
-    "text": "NoRedirectQR does not have enough funds to cover its running costs. Without more support, the site may have to shut down. Please help keep it running.",
+    "heading": "Support NoRedirectQR",
+    "text": "NoRedirectQR is an independent project: free to use, no accounts, no paid tier. If it saved you time, a small donation helps cover hosting and future improvements. It's completely optional, and every feature stays free either way.",
     "amountLabel": "Amount (USD)",
     "customLabel": "Other amount",
     "start": "Donate with PayPal",
@@ -250,14 +250,14 @@
     "error": "PayPal could not be loaded or the request failed. Please try again later.",
     "invalidAmount": "Enter an amount between {min} and {max} USD.",
     "linkButton": "Donate via PayPal",
-    "linkNote": "Opens PayPal in a new tab. The payment happens entirely on PayPal; this site does not see your payment details.",
-    "linkThanks": "If you donated: you have helped keep the site running. Thank you for your contribution!",
+    "linkNote": "Opens PayPal in a new tab. Payment happens on PayPal; we never see your payment details.",
+    "linkThanks": "If you chipped in, thank you. You're helping keep NoRedirectQR free for everyone.",
     "processorNote": "Payments are processed by PayPal. PayPal's script only loads after you click the donation button."
   },
   "content": {
     "comparison": {
       "heading": "Static vs. dynamic QR codes",
-      "intro": "Both types are useful. The difference is where the information lives and who you depend on after printing.",
+      "intro": "Both have their place. The real difference is where your data lives and who you depend on once the code is printed.",
       "headers": [
         "",
         "Static QR code (this tool)",
@@ -265,115 +265,115 @@
       ],
       "rows": [
         [
-          "Where the data lives",
+          "Where your data lives",
           "Inside the code itself",
-          "On the provider's server; the code holds a short link that forwards visitors"
+          "On the provider's server. The code holds a short link that forwards each scan."
         ],
         [
           "Edit after printing",
-          "Not possible — you reprint",
-          "Usually possible from a dashboard"
+          "No. You print a new code.",
+          "Usually, from the provider's dashboard"
         ],
         [
           "Depends on a third party",
-          "No dependency on the generator after download",
-          "Works while the provider's service and your account stay active"
+          "No. Once downloaded, it works without us.",
+          "Only works while the provider's service and your account stay active"
         ],
         [
-          "Scan statistics",
-          "None built in; use UTM tags with your own analytics",
+          "Scan analytics",
+          "Not built in. Add UTM tags and use your own analytics.",
           "Usually built in"
         ],
         [
           "Cost",
-          "Free here",
-          "Varies: some offer free tiers, others charge"
+          "Free",
+          "Varies: some have free plans, others charge"
         ],
         [
           "Privacy",
-          "Scanners go straight to your content",
-          "Each scan passes through the provider's redirect server"
+          "Scans go straight to your content",
+          "Every scan passes through the provider's servers"
         ],
         [
-          "Code size",
-          "More data makes a denser code",
+          "Code density",
+          "More data means a denser code",
           "A short link keeps the code simple"
         ]
       ],
-      "conclusion": "Choose a dynamic code if you need to change the destination or want built-in scan statistics and you trust the provider. Choose a static code when you want it to work without depending on any QR service. Tip: if you need flexibility with a static code, encode a URL on a domain you control — you can then change where that page leads yourself."
+      "conclusion": "Choose dynamic if you need to change the destination later or want built-in scan stats, and you trust the provider to stay around. Choose static if you want a code that keeps working without any QR service. Tip: encode a URL on a domain you own, and you can change where it leads without reprinting."
     },
     "testing": {
-      "heading": "How to create and test a QR code before printing",
+      "heading": "How to test a QR code before you print it",
       "steps": [
         {
-          "title": "Check the exact content",
-          "text": "Under the preview, read the text that is actually encoded. Confirm the link, Wi-Fi name and password are correct."
+          "title": "Check what's encoded",
+          "text": "Read the text under the preview. That's exactly what's in the code. Double-check the link, network name and password."
         },
         {
-          "title": "Scan with different devices",
-          "text": "Test with at least two phones, for example an iPhone camera and an Android camera or Google Lens. Open the link and make sure the destination loads on mobile."
+          "title": "Scan with more than one phone",
+          "text": "Test with at least two devices, such as an iPhone camera and an Android camera or Google Lens. Open the link and make sure the page loads on mobile."
         },
         {
-          "title": "Keep contrast and quiet zone",
-          "text": "Dark code on a light background scans best. Keep the white border around the code and avoid placing it on busy images."
+          "title": "Keep contrast high and margins clear",
+          "text": "Dark on light scans best. Keep the white border (the \"quiet zone\") around the code and don't place it over busy photos."
         },
         {
-          "title": "Choose the right file",
-          "text": "Use SVG for professional print and large formats, or a 2048 px PNG for documents and slides."
+          "title": "Pick the right file format",
+          "text": "Use SVG for professional printing and large formats. Use a 2048 px PNG for documents and slides."
         },
         {
-          "title": "Size for the scanning distance",
-          "text": "As a rough rule, make the code at least 2 cm (0.8 in) wide and about one-tenth of the scanning distance. Long content needs a larger print."
+          "title": "Size it for the scanning distance",
+          "text": "As a rule of thumb, make the code at least 0.8 in (2 cm) wide and about one-tenth of the scanning distance. Longer content needs a bigger print."
         },
         {
-          "title": "Print a proof first",
-          "text": "Print one sample on the real material, check glossy reflections, and scan it in realistic lighting before printing in quantity."
+          "title": "Print a test copy first",
+          "text": "Print one copy on the actual material, check for glare on glossy finishes and scan it in real lighting before you print in bulk."
         }
       ]
     },
     "utm": {
-      "heading": "Using UTM parameters with QR codes",
+      "heading": "Track QR code campaigns with UTM parameters",
       "paragraphs": [
-        "UTM parameters are tags added to a URL, such as utm_source=flyer&utm_medium=qr&utm_campaign=spring_sale. Analytics tools installed on your own website (for example Google Analytics) read them to show which campaign brought a visitor.",
-        "A static QR code does not provide scan statistics on its own, and NoRedirectQR does not count scans. UTM tags only measure visits where your website loads and your analytics runs; they cannot count people who scan but don't open the page.",
-        "If your URL already contains a UTM parameter, choose whether to keep the existing value or replace it. We only edit the query string and show a notice whenever something changes. Use consistent, lowercase values so reports group correctly, and remember that anyone can see the tags in the URL."
+        "UTM parameters are tags you add to a URL, like utm_source=flyer&utm_medium=qr&utm_campaign=spring_sale. Analytics on your own site, such as Google Analytics, reads them to show which campaign sent each visitor.",
+        "Static QR codes don't track scans, and NoRedirectQR doesn't count them either. UTM tags only measure visits where your page actually loads and your analytics runs. Someone who scans but doesn't open the page isn't counted.",
+        "If your URL already has a UTM parameter, choose whether to keep it or replace it. We only touch the query string and show a notice whenever something changes. Use consistent lowercase values so your reports group correctly, and remember that anyone can see these tags in the URL."
       ],
       "exampleLabel": "Example"
     },
     "faq": {
-      "heading": "Frequently asked questions?",
+      "heading": "Frequently asked questions",
       "items": [
         {
-          "q": "What is a static QR code? Does it expire?",
-          "a": "A static QR code stores your content directly in its pattern. NoRedirectQR imposes no expiration date and cannot switch it off. However, if the code contains a link, the website it points to can still change, redirect or be taken offline by its owner."
+          "q": "Do static QR codes expire?",
+          "a": "No. A static QR code has no expiration date because your content is stored in the pattern itself, with no server or subscription behind it. NoRedirectQR can't switch it off. The only thing that can break it is the destination: if the code holds a link, the website's owner can still change, redirect or remove that page."
         },
         {
           "q": "Does NoRedirectQR store my QR content or Wi-Fi password?",
-          "a": "No. Codes are generated in your browser, and the content and logos are not sent to our server, analytics or error tracking. History is off by default; if you enable it, items are stored only in your browser, and Wi-Fi passwords are saved only if you turn on a separate option."
+          "a": "No. Every code is generated in your browser, and your content and logos are never sent to our servers, analytics or error tracking. History is off by default. If you turn it on, codes are saved only in your browser, and Wi-Fi passwords are saved only if you enable a separate option."
         },
         {
-          "q": "What is the difference between static and dynamic QR codes?",
-          "a": "A static code contains the data itself and can't be edited after printing. A dynamic code contains a short link to a provider's server, so the destination can be changed and scans counted, but it relies on that provider staying available."
+          "q": "What's the difference between static and dynamic QR codes?",
+          "a": "A static code contains your data directly. A dynamic code contains a short link to a provider's server. That lets you edit the destination and count scans, but the code only works while the provider's service stays active. Static codes can't be edited after printing, but they don't depend on anyone."
         },
         {
-          "q": "Why can a QR code with a logo or custom colors be hard to scan?",
-          "a": "Scanners need strong contrast between dark modules and a light background. A logo hides part of the pattern, and light colors, inverted colors or decorative dots reduce contrast. Error correction level H helps but is not a guarantee, so always test."
+          "q": "Why won't my QR code with a logo or custom colors scan?",
+          "a": "Usually because of low contrast or too much of the pattern being covered. Scanners need dark modules on a light background. A logo hides part of the code, and light, inverted or decorative styles lower contrast. Error correction level H helps but doesn't guarantee a scan, so always test before printing."
         },
         {
-          "q": "How should I test and print my QR code?",
-          "a": "Scan it with several phones, open the result, use dark-on-light colors, keep the white border, export SVG or a large PNG and scan a printed proof before producing many copies."
+          "q": "How should I test a QR code before printing?",
+          "a": "Scan it with at least two phones and open the result. Use dark-on-light colors, keep the white border, export as SVG or a large PNG, and scan a printed test copy before ordering a full run."
         },
         {
-          "q": "What do UTM parameters do? Do you track scans?",
-          "a": "UTM tags help your own website analytics attribute visits to a campaign. NoRedirectQR does not track or count scans."
+          "q": "Does NoRedirectQR track scans?",
+          "a": "No. We don't count or log scans, because static codes send people straight to your content without passing through us. To measure visits, add UTM parameters and check the analytics on your own website."
         },
         {
-          "q": "Can I change a static QR code after printing?",
-          "a": "No. The content is fixed in the printed pattern. If you encode a URL on your own domain, you can change what that page shows or where it leads."
+          "q": "Can I edit a static QR code after printing?",
+          "a": "No. The content is fixed in the printed pattern. To keep some flexibility, encode a URL on a domain you control. You can then change what that page shows or where it leads, without reprinting."
         },
         {
-          "q": "Is it free? Can I use the codes commercially?",
-          "a": "Yes. Creating and downloading codes is free, with no account and no watermark. You may use the codes for personal or commercial purposes, and you are responsible for the content you encode."
+          "q": "Is NoRedirectQR free for commercial use?",
+          "a": "Yes. Creating and downloading codes is free, with no account and no watermark, and you can use them for personal or commercial projects. You're responsible for the content you encode."
         }
       ]
     }
@@ -576,7 +576,7 @@
     ]
   },
   "footer": {
-    "tagline": "Free static QR codes generated in your browser.",
+    "tagline": "Free static QR codes, generated in your browser.",
     "info": "Information",
     "languages": "Languages",
     "rights": "© {year} NoRedirectQR. All rights reserved.",

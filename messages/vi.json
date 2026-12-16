@@ -1,7 +1,7 @@
 {
   "meta": {
-    "homeTitle": "NoRedirectQR — Tạo mã QR tĩnh miễn phí, không chuyển hướng",
-    "homeDescription": "Tạo mã QR tĩnh miễn phí cho liên kết, Wi-Fi, văn bản, email và vCard. Dữ liệu được mã hóa trực tiếp, không chuyển hướng qua nền tảng, không áp đặt thời hạn, không watermark. Chạy ngay trên trình duyệt của bạn.",
+    "homeTitle": "Tạo mã QR tĩnh miễn phí, không chuyển hướng | NoRedirectQR",
+    "homeDescription": "Tạo mã QR tĩnh dẫn thẳng đến liên kết của bạn. Không chuyển hướng, không hết hạn, không cần đăng ký. Miễn phí, không watermark, tạo 100% trong trình duyệt.",
     "aboutTitle": "Giới thiệu NoRedirectQR",
     "aboutDescription": "NoRedirectQR làm được gì, cách tạo mã QR ngay trên trình duyệt và những giới hạn của mã QR tĩnh.",
     "contactTitle": "Liên hệ",
@@ -31,13 +31,13 @@
     "dismiss": "Bỏ qua"
   },
   "hero": {
-    "eyebrow": "Công cụ tạo mã QR tĩnh miễn phí",
-    "title": "Mã QR dẫn thẳng đến nội dung của bạn",
-    "tagline": "Tạo mã QR trực tiếp — không chuyển hướng qua nền tảng, không áp đặt thời hạn, không watermark.",
+    "eyebrow": "Miễn phí · Không cần đăng ký · Chạy trong trình duyệt",
+    "title": "Tạo mã QR tĩnh miễn phí. Không chuyển hướng.",
+    "tagline": "Liên kết của bạn được mã hóa trực tiếp vào mã: không có link rút gọn ở giữa, không có ngày hết hạn, không cần tài khoản.",
     "points": [
-      "Liên kết, thông tin Wi-Fi hay văn bản được mã hóa trực tiếp trong mã — không bao giờ bị bọc qua link rút gọn của NoRedirectQR.",
-      "Chúng tôi không đặt ngày hết hạn. Mã vẫn dùng được miễn là nội dung bên trong còn hợp lệ.",
-      "Tạo ngay trên trình duyệt. Không cần đăng ký, không watermark, không mất phí."
+      "Mã hóa trực tiếp. URL, thông tin Wi-Fi hoặc văn bản của bạn nằm ngay trong mã, không bao giờ nằm sau một link rút gọn của NoRedirectQR.",
+      "Không hết hạn. Chúng tôi không đặt ngày hết hạn, và không có dịch vụ nào đứng sau mã có thể bị tắt.",
+      "Riêng tư ngay từ thiết kế. Mã được tạo trong trình duyệt của bạn. Không đăng ký, không watermark, không mất phí."
     ],
     "cta": "Tạo mã QR",
     "caveat": "Lưu ý: website bạn mã hóa vẫn có thể tự chuyển hướng, thay đổi hoặc ngừng hoạt động. Chúng tôi chỉ cam kết không thêm bước chuyển hướng nào của riêng mình."
@@ -234,8 +234,8 @@
     "label": "Quảng cáo"
   },
   "donate": {
-    "heading": "Giúp NoRedirectQR Sống",
-    "text": "NoRedirectQR đang không đủ kinh phí để duy trì. Nếu không có thêm sự ủng hộ, web có thể phải dừng hoạt động. Hãy giúp web tiếp tục duy trì.",
+    "heading": "Ủng hộ NoRedirectQR",
+    "text": "NoRedirectQR là một dự án độc lập: miễn phí, không cần tài khoản, không có gói trả phí. Nếu công cụ giúp bạn tiết kiệm thời gian, một khoản ủng hộ nhỏ sẽ giúp trang trải chi phí hosting và những cải tiến tiếp theo. Việc ủng hộ hoàn toàn tùy ý, và mọi tính năng vẫn miễn phí dù bạn có ủng hộ hay không.",
     "amountLabel": "Số tiền (USD)",
     "customLabel": "Số tiền khác",
     "start": "Ủng hộ qua PayPal",
@@ -251,7 +251,7 @@
     "invalidAmount": "Nhập số tiền từ {min} đến {max} USD.",
     "linkButton": "Ủng hộ qua PayPal",
     "linkNote": "Mở PayPal trong thẻ mới. Việc thanh toán diễn ra hoàn toàn trên PayPal; trang này không thấy thông tin thanh toán của bạn.",
-    "linkThanks": "Nếu bạn đã ủng hộ: bạn đã giúp web tiếp tục duy trì. Cảm ơn sự đóng góp của bạn!",
+    "linkThanks": "Nếu bạn đã ủng hộ, xin cảm ơn bạn. Bạn đang giúp NoRedirectQR tiếp tục miễn phí cho mọi người.",
     "processorNote": "Thanh toán do PayPal xử lý. Mã của PayPal chỉ được tải sau khi bạn bấm nút ủng hộ."
   },
   "content": {
@@ -332,7 +332,7 @@
       ]
     },
     "utm": {
-      "heading": "Dùng tham số UTM với mã QR",
+      "heading": "Theo dõi chiến dịch mã QR bằng tham số UTM",
       "paragraphs": [
         "Tham số UTM là các thẻ được thêm vào URL, ví dụ utm_source=flyer&utm_medium=qr&utm_campaign=spring_sale. Công cụ phân tích cài trên website của bạn (ví dụ Google Analytics) đọc các thẻ này để biết chiến dịch nào mang lại lượt truy cập.",
         "Bản thân mã QR tĩnh không cung cấp thống kê lượt quét, và NoRedirectQR không đếm lượt quét. Thẻ UTM chỉ đo được những lượt truy cập mà website của bạn tải xong và công cụ phân tích chạy; chúng không đếm được người quét nhưng không mở trang.",
@@ -341,39 +341,39 @@
       "exampleLabel": "Ví dụ"
     },
     "faq": {
-      "heading": "Câu hỏi thường gặp?",
+      "heading": "Câu hỏi thường gặp",
       "items": [
         {
-          "q": "Mã QR tĩnh là gì? Mã có hết hạn không?",
-          "a": "Mã QR tĩnh lưu trực tiếp nội dung của bạn trong hoa văn của mã. NoRedirectQR không áp đặt ngày hết hạn và không thể vô hiệu hóa mã. Tuy nhiên, nếu mã chứa liên kết, website đích vẫn có thể bị chủ sở hữu thay đổi, chuyển hướng hoặc gỡ bỏ."
+          "q": "Mã QR tĩnh có hết hạn không?",
+          "a": "Không. Mã QR tĩnh không có ngày hết hạn vì nội dung được lưu ngay trong hoa văn của mã, không có máy chủ hay gói thuê bao nào đứng sau. NoRedirectQR không thể tắt nó. Thứ duy nhất có thể làm mã ngừng hoạt động là trang đích: nếu mã chứa liên kết, chủ website vẫn có thể thay đổi, chuyển hướng hoặc gỡ trang đó."
         },
         {
           "q": "NoRedirectQR có lưu nội dung QR hoặc mật khẩu Wi-Fi của tôi không?",
-          "a": "Không. Mã được tạo trên trình duyệt của bạn; nội dung và logo không được gửi tới máy chủ, công cụ phân tích hay hệ thống theo dõi lỗi của chúng tôi. Lịch sử mặc định tắt; nếu bạn bật, các mục chỉ được lưu trong trình duyệt, và mật khẩu Wi-Fi chỉ được lưu khi bạn bật thêm một tùy chọn riêng."
+          "a": "Không. Mọi mã đều được tạo trong trình duyệt của bạn; nội dung và logo không bao giờ được gửi đến máy chủ, công cụ phân tích hay hệ thống theo dõi lỗi của chúng tôi. Lịch sử mặc định tắt. Nếu bạn bật, mã chỉ được lưu trong trình duyệt của bạn, và mật khẩu Wi-Fi chỉ được lưu khi bạn bật thêm một tùy chọn riêng."
         },
         {
           "q": "Mã QR tĩnh và mã QR động khác nhau thế nào?",
-          "a": "Mã tĩnh chứa chính dữ liệu và không sửa được sau khi in. Mã động chứa một link rút gọn tới máy chủ của nhà cung cấp, nên có thể đổi đích đến và đếm lượt quét, nhưng phụ thuộc vào việc nhà cung cấp còn hoạt động."
+          "a": "Mã tĩnh chứa trực tiếp dữ liệu của bạn. Mã động chứa một link rút gọn trỏ đến máy chủ của nhà cung cấp. Nhờ vậy bạn có thể sửa trang đích và đếm lượt quét, nhưng mã chỉ hoạt động khi dịch vụ của nhà cung cấp còn hoạt động. Mã tĩnh không sửa được sau khi in, nhưng không phụ thuộc vào ai."
         },
         {
-          "q": "Vì sao mã QR có logo hoặc màu tùy chỉnh có thể khó quét?",
-          "a": "Ứng dụng quét cần độ tương phản rõ giữa các ô tối và nền sáng. Logo che mất một phần hoa văn, còn màu nhạt, màu đảo ngược hoặc kiểu chấm trang trí làm giảm độ tương phản. Mức sửa lỗi H có ích nhưng không phải là bảo đảm, vì vậy hãy luôn quét thử."
+          "q": "Vì sao mã QR có logo hoặc màu tùy chỉnh không quét được?",
+          "a": "Thường là do độ tương phản thấp hoặc hoa văn bị che quá nhiều. Máy quét cần các điểm tối trên nền sáng. Logo che một phần mã, còn màu nhạt, màu đảo ngược hoặc kiểu trang trí làm giảm độ tương phản. Mức sửa lỗi H có ích nhưng không đảm bảo quét được, vì vậy hãy luôn quét thử trước khi in."
         },
         {
           "q": "Tôi nên kiểm tra và in mã QR thế nào?",
-          "a": "Quét bằng nhiều điện thoại, mở kết quả, dùng màu tối trên nền sáng, giữ viền trắng, xuất SVG hoặc PNG kích thước lớn và quét thử bản in mẫu trước khi in nhiều."
+          "a": "Quét thử bằng ít nhất hai điện thoại và mở kết quả. Dùng màu tối trên nền sáng, giữ viền trắng, xuất SVG hoặc PNG kích thước lớn, và quét thử một bản in mẫu trước khi in số lượng lớn."
         },
         {
-          "q": "Tham số UTM dùng để làm gì? Các bạn có theo dõi lượt quét không?",
-          "a": "Thẻ UTM giúp công cụ phân tích trên website của bạn ghi nhận lượt truy cập theo chiến dịch. NoRedirectQR không theo dõi hay đếm lượt quét."
+          "q": "NoRedirectQR có theo dõi lượt quét không?",
+          "a": "Không. Chúng tôi không đếm hay ghi lại lượt quét, vì mã tĩnh đưa người quét thẳng đến nội dung của bạn mà không đi qua chúng tôi. Để đo lượt truy cập, hãy thêm tham số UTM và xem công cụ phân tích trên website của chính bạn."
         },
         {
           "q": "Tôi có thể sửa mã QR tĩnh sau khi in không?",
-          "a": "Không. Nội dung đã cố định trong hoa văn được in. Nếu bạn mã hóa một URL trên tên miền của mình, bạn có thể thay đổi nội dung trang đó hoặc nơi nó dẫn đến."
+          "a": "Không. Nội dung đã cố định trong hoa văn được in. Để giữ sự linh hoạt, hãy mã hóa một URL trên tên miền bạn quản lý. Khi đó bạn có thể thay đổi nội dung trang hoặc nơi nó dẫn đến mà không cần in lại."
         },
         {
-          "q": "Có miễn phí không? Tôi có thể dùng mã cho mục đích thương mại không?",
-          "a": "Có. Tạo và tải mã hoàn toàn miễn phí, không cần tài khoản, không watermark. Bạn có thể dùng mã cho mục đích cá nhân hoặc thương mại và tự chịu trách nhiệm về nội dung đã mã hóa."
+          "q": "NoRedirectQR có miễn phí cho mục đích thương mại không?",
+          "a": "Có. Tạo và tải mã hoàn toàn miễn phí, không cần tài khoản, không watermark, và bạn có thể dùng mã cho dự án cá nhân hoặc thương mại. Bạn chịu trách nhiệm về nội dung mình mã hóa."
         }
       ]
     }

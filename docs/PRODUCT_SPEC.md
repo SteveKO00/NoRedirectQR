@@ -46,15 +46,15 @@ on its own; the UI says so.
 - UTM: paragraphs and the example URL break only after `?` and before `&` (`<wbr>`); the example is a `<pre>` that
   scrolls horizontally if ever needed. No page-wide horizontal overflow at 320/375/390/430 px (e2e).
 - FAQ: the FAQ block opens to list the questions; each question then opens on its own (nested disclosure, owner's
-  request). The heading ends with "?" (owner's request).
+  request). The heading has no "?" ("Frequently asked questions"; owner's request, 2026-12-16).
 - Donation section near the bottom (only when configured, see below).
 
 ## Donations
 
-- Heading "Help NoRedirectQR stay alive" (vi: "Giúp NoRedirectQR Sống") with a neon glow in both themes; the brand
-  name is colored like the logo ("NoRedirect" in the text color — white in dark mode — and "QR" in the accent). Text
-  (owner's request, 2026-12-15): the site lacks funds for running costs and may have to shut down without more
-  support. Donating stays optional and unlocks nothing; the tool works the same without donating.
+- Heading "Support NoRedirectQR" (vi: "Ủng hộ NoRedirectQR") with a neon glow in both themes; the brand name is
+  colored like the logo ("NoRedirect" in the text color — white in dark mode — and "QR" in the accent). Text
+  (owner's request, 2026-12-16): an independent, free project with no accounts and no paid tier; a small donation
+  helps cover hosting and improvements; fully optional, every feature stays free. Donating unlocks nothing.
 - **Verified checkout mode** (Implemented, Tested with fakes; **not configured, not live**): PayPal Smart Buttons,
   server-side order creation and capture, server-side verification, webhook, durable idempotent storage and a
   Telegram notification to the owner. The thank-you message ("Thank you for supporting NoRedirectQR.") is shown only

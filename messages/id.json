@@ -1,7 +1,7 @@
 {
   "meta": {
-    "homeTitle": "NoRedirectQR — Pembuat Kode QR Statis Gratis, Tanpa Pengalihan",
-    "homeDescription": "Buat kode QR statis gratis untuk tautan, Wi-Fi, teks, email, dan vCard. Data Anda dienkode langsung: tanpa pengalihan platform, tanpa masa berlaku dari kami, dan tanpa watermark. Berjalan di browser Anda.",
+    "homeTitle": "Generator QR Statis Gratis, Tanpa Pengalihan | NoRedirectQR",
+    "homeDescription": "Buat kode QR statis yang langsung menuju tautan Anda. Tanpa pengalihan, tanpa kedaluwarsa, tanpa daftar. Gratis, tanpa watermark, 100% di browser.",
     "aboutTitle": "Tentang NoRedirectQR",
     "aboutDescription": "Apa yang dilakukan NoRedirectQR, bagaimana kode QR dibuat di browser Anda, dan batasan kode QR statis.",
     "contactTitle": "Kontak",
@@ -31,13 +31,13 @@
     "dismiss": "Tutup"
   },
   "hero": {
-    "eyebrow": "Pembuat kode QR statis gratis",
-    "title": "Kode QR yang langsung menuju konten Anda",
-    "tagline": "Kode QR statis yang langsung — tanpa pengalihan platform, tanpa kedaluwarsa, tanpa watermark.",
+    "eyebrow": "Gratis · Tanpa daftar · Berjalan di browser Anda",
+    "title": "Generator kode QR statis gratis. Tanpa pengalihan.",
+    "tagline": "Tautan Anda dikodekan langsung ke dalam kode: tanpa tautan pendek di tengah, tanpa tanggal kedaluwarsa, tanpa akun.",
     "points": [
-      "Tautan, detail Wi-Fi, atau teks Anda dienkode langsung di dalam kode — tidak pernah dibungkus tautan pendek NoRedirectQR.",
-      "Kami tidak menetapkan tanggal kedaluwarsa. Kode tetap berfungsi selama isinya masih valid.",
-      "Dibuat di browser Anda. Tanpa daftar, tanpa watermark, tanpa biaya."
+      "Pengodean langsung. URL, detail Wi-Fi, atau teks Anda masuk ke dalam kode itu sendiri, tidak pernah di balik tautan pendek NoRedirectQR.",
+      "Tanpa kedaluwarsa. Kami tidak menetapkan tanggal berakhir, dan tidak ada layanan di balik kode yang bisa dimatikan.",
+      "Privat sejak awal. Kode dibuat di browser Anda. Tanpa daftar, tanpa watermark, tanpa biaya."
     ],
     "cta": "Buat kode QR",
     "caveat": "Catatan: situs web yang Anda enkode tetap bisa mengalihkan, berubah, atau offline dengan sendirinya. Kami hanya menjamin tidak menambahkan pengalihan dari pihak kami."
@@ -234,8 +234,8 @@
     "label": "Iklan"
   },
   "donate": {
-    "heading": "Bantu NoRedirectQR tetap hidup",
-    "text": "NoRedirectQR tidak memiliki cukup dana untuk menutup biaya operasional. Tanpa dukungan lebih, situs ini mungkin harus berhenti beroperasi. Mohon bantu agar situs tetap berjalan.",
+    "heading": "Dukung NoRedirectQR",
+    "text": "NoRedirectQR adalah proyek independen: gratis, tanpa akun, tanpa paket berbayar. Jika alat ini menghemat waktu Anda, donasi kecil membantu menutup biaya hosting dan pengembangan berikutnya. Donasi sepenuhnya opsional, dan semua fitur tetap gratis apa pun pilihan Anda.",
     "amountLabel": "Jumlah (USD)",
     "customLabel": "Jumlah lain",
     "start": "Donasi dengan PayPal",
@@ -251,7 +251,7 @@
     "invalidAmount": "Masukkan jumlah antara {min} dan {max} USD.",
     "linkButton": "Donasi melalui PayPal",
     "linkNote": "Membuka PayPal di tab baru. Pembayaran sepenuhnya dilakukan di PayPal; situs ini tidak melihat detail pembayaran Anda.",
-    "linkThanks": "Jika Anda sudah berdonasi: Anda telah membantu situs ini tetap berjalan. Terima kasih atas kontribusi Anda!",
+    "linkThanks": "Jika Anda sudah berdonasi, terima kasih. Anda membantu NoRedirectQR tetap gratis untuk semua orang.",
     "processorNote": "Pembayaran diproses oleh PayPal. Skrip PayPal hanya dimuat setelah Anda mengeklik tombol donasi."
   },
   "content": {
@@ -332,7 +332,7 @@
       ]
     },
     "utm": {
-      "heading": "Menggunakan parameter UTM dengan kode QR",
+      "heading": "Lacak kampanye kode QR dengan parameter UTM",
       "paragraphs": [
         "Parameter UTM adalah tag yang ditambahkan ke URL, seperti utm_source=flyer&utm_medium=qr&utm_campaign=spring_sale. Alat analitik yang terpasang di situs web Anda sendiri (misalnya Google Analytics) membacanya untuk menunjukkan kampanye mana yang mendatangkan pengunjung.",
         "Kode QR statis tidak menyediakan statistik pemindaian dengan sendirinya, dan NoRedirectQR tidak menghitung pemindaian. Tag UTM hanya mengukur kunjungan saat situs Anda dimuat dan analitik Anda berjalan; tag ini tidak dapat menghitung orang yang memindai tetapi tidak membuka halaman.",
@@ -341,39 +341,39 @@
       "exampleLabel": "Contoh"
     },
     "faq": {
-      "heading": "Pertanyaan yang sering diajukan?",
+      "heading": "Pertanyaan umum",
       "items": [
         {
-          "q": "Apa itu kode QR statis? Apakah bisa kedaluwarsa?",
-          "a": "Kode QR statis menyimpan isi Anda langsung di dalam polanya. NoRedirectQR tidak menetapkan tanggal kedaluwarsa dan tidak dapat menonaktifkannya. Namun, jika kode berisi tautan, situs tujuan tetap dapat diubah, dialihkan, atau dihapus oleh pemiliknya."
+          "q": "Apakah kode QR statis bisa kedaluwarsa?",
+          "a": "Tidak. Kode QR statis tidak punya tanggal kedaluwarsa karena konten Anda tersimpan di dalam polanya sendiri, tanpa server atau langganan di baliknya. NoRedirectQR tidak bisa mematikannya. Satu-satunya yang bisa membuatnya tidak berfungsi adalah tujuannya: jika kode berisi tautan, pemilik situs masih bisa mengubah, mengalihkan, atau menghapus halaman itu."
         },
         {
           "q": "Apakah NoRedirectQR menyimpan isi QR atau kata sandi Wi-Fi saya?",
-          "a": "Tidak. Kode dibuat di browser Anda, dan isi serta logo tidak dikirim ke server, alat analitik, atau pelacak kesalahan kami. Riwayat nonaktif secara default; jika Anda mengaktifkannya, item hanya disimpan di browser Anda, dan kata sandi Wi-Fi hanya disimpan jika Anda mengaktifkan opsi terpisah."
+          "a": "Tidak. Setiap kode dibuat di browser Anda, dan konten serta logo Anda tidak pernah dikirim ke server, analitik, atau pelacakan error kami. Riwayat nonaktif secara default. Jika Anda mengaktifkannya, kode hanya disimpan di browser Anda, dan kata sandi Wi-Fi hanya disimpan jika Anda mengaktifkan opsi terpisah."
         },
         {
           "q": "Apa perbedaan kode QR statis dan dinamis?",
-          "a": "Kode statis berisi data itu sendiri dan tidak dapat diubah setelah dicetak. Kode dinamis berisi tautan pendek ke server penyedia, sehingga tujuan dapat diubah dan pemindaian dapat dihitung, tetapi bergantung pada keberlangsungan layanan penyedia tersebut."
+          "a": "Kode statis berisi data Anda secara langsung. Kode dinamis berisi tautan pendek ke server penyedia. Dengan begitu tujuan bisa diubah dan pemindaian bisa dihitung, tetapi kode hanya berfungsi selama layanan penyedia masih aktif. Kode statis tidak bisa diubah setelah dicetak, tetapi tidak bergantung pada siapa pun."
         },
         {
-          "q": "Mengapa kode QR dengan logo atau warna khusus bisa sulit dipindai?",
-          "a": "Pemindai membutuhkan kontras yang kuat antara modul gelap dan latar terang. Logo menutupi sebagian pola, sedangkan warna terang, warna terbalik, atau titik dekoratif mengurangi kontras. Tingkat koreksi kesalahan H membantu, tetapi bukan jaminan, jadi selalu lakukan pengujian."
+          "q": "Mengapa kode QR saya yang memakai logo atau warna khusus tidak bisa dipindai?",
+          "a": "Biasanya karena kontras rendah atau terlalu banyak pola yang tertutup. Pemindai membutuhkan modul gelap di atas latar terang. Logo menutupi sebagian kode, dan warna terang, warna terbalik, atau gaya dekoratif menurunkan kontras. Tingkat koreksi kesalahan H membantu tetapi tidak menjamin bisa dipindai, jadi selalu uji sebelum mencetak."
         },
         {
           "q": "Bagaimana cara menguji dan mencetak kode QR saya?",
-          "a": "Pindai dengan beberapa ponsel, buka hasilnya, gunakan warna gelap di atas latar terang, pertahankan batas putih, ekspor SVG atau PNG berukuran besar, dan pindai contoh cetakan sebelum memproduksi banyak salinan."
+          "a": "Pindai dengan setidaknya dua ponsel dan buka hasilnya. Gunakan warna gelap di atas latar terang, pertahankan tepi putih, ekspor sebagai SVG atau PNG besar, dan pindai satu hasil cetak percobaan sebelum mencetak dalam jumlah banyak."
         },
         {
-          "q": "Apa fungsi parameter UTM? Apakah Anda melacak pemindaian?",
-          "a": "Tag UTM membantu analitik situs web Anda sendiri mengaitkan kunjungan dengan kampanye. NoRedirectQR tidak melacak atau menghitung pemindaian."
+          "q": "Apakah NoRedirectQR melacak pemindaian?",
+          "a": "Tidak. Kami tidak menghitung atau mencatat pemindaian, karena kode statis membawa orang langsung ke konten Anda tanpa melewati kami. Untuk mengukur kunjungan, tambahkan parameter UTM dan periksa analitik di situs web Anda sendiri."
         },
         {
           "q": "Bisakah saya mengubah kode QR statis setelah dicetak?",
-          "a": "Tidak. Isinya sudah tetap dalam pola yang dicetak. Jika Anda mengenkode URL di domain Anda sendiri, Anda dapat mengubah isi halaman tersebut atau ke mana halaman itu mengarah."
+          "a": "Tidak. Konten sudah tetap di pola yang dicetak. Agar tetap fleksibel, kodekan URL di domain yang Anda kelola. Dengan begitu Anda bisa mengubah isi halaman itu atau tujuannya tanpa mencetak ulang."
         },
         {
-          "q": "Apakah gratis? Bolehkah kode digunakan untuk keperluan komersial?",
-          "a": "Ya. Membuat dan mengunduh kode gratis, tanpa akun dan tanpa watermark. Anda boleh menggunakan kode untuk keperluan pribadi maupun komersial, dan Anda bertanggung jawab atas isi yang Anda enkode."
+          "q": "Apakah NoRedirectQR gratis untuk penggunaan komersial?",
+          "a": "Ya. Membuat dan mengunduh kode gratis, tanpa akun dan tanpa watermark, dan Anda boleh menggunakannya untuk proyek pribadi maupun komersial. Anda bertanggung jawab atas konten yang Anda kodekan."
         }
       ]
     }
