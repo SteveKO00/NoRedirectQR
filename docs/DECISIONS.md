@@ -2,6 +2,13 @@
 
 Short records of non-obvious choices. Newest first.
 
+## 2026-12-16 — English-only landing pages outside messages/
+Owner chose English first for /no-expiration, /no-sign-up, /safe-private-qr and
+/guide/qr-code-not-working-after-printing. Their content lives in `lib/landing/pages.ts` instead of the 15 message
+files, so the i18n parity rule doesn't force 14 untranslated copies; no hreflang alternates are emitted, so no
+alternate points to a missing page. Each page embeds the generator to serve search intent directly and has its own
+article and FAQ to avoid thin or doorway pages. The guide puts the troubleshooting article before the generator.
+
 ## 2026-12-16 — US English copy rewrite, SEO titles, positive donation appeal
 English home copy rewritten for US/EU readers (owner's request): keyword-led title and H1 ("Free static QR code
 generator. No redirects."), labeled hero points, answer-first FAQ (Yes/No + reason in the first sentence, for search

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { defaultLocale, localeInfo, localePath, locales, type Locale, type PageKey } from "./i18n/config";
 import { getDictionary } from "./i18n/dictionaries";
+import type { LandingPage } from "./landing/pages";
 import { adsense, SITE_NAME, SITE_URL } from "./site";
 
 export function alternates(locale: Locale, page: PageKey): Metadata["alternates"] {
@@ -42,6 +43,30 @@ export async function pageMetadata(locale: Locale, page: PageKey): Promise<Metad
       images: [{ url: "/og.png", width: 1200, height: 630, alt: SITE_NAME }],
     },
     twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
+    robots: { index: true, follow: true },
+    other: adsense.client ? { "google-adsense-account": adsense.client } : undefined,
+  };
+}
+
+/** Metadata for an English-only landing page: canonical only, no hreflang alternates (no translations exist). */
+export function landingMetadata(page: LandingPage): Metadata {
+  const url = `${SITE_URL}/${page.slug}`;
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { absolute: page.title },
+    description: page.description,
+    alternates: { canonical: url },
+    applicationName: SITE_NAME,
+    openGraph: {
+      type: page.kind === "guide" ? "article" : "website",
+      siteName: SITE_NAME,
+      title: page.title,
+      description: page.description,
+      url,
+      locale: localeInfo.en.og,
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: SITE_NAME }],
+    },
+    twitter: { card: "summary_large_image", title: page.title, description: page.description, images: ["/og.png"] },
     robots: { index: true, follow: true },
     other: adsense.client ? { "google-adsense-account": adsense.client } : undefined,
   };

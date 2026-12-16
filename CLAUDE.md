@@ -39,6 +39,7 @@ optional AdSense, optional PayPal donations with server-side verification.
 - The donation success message may only be shown for a status that the server verified with PayPal
   (see `docs/PAYMENT_FLOW.md`). Donating must never be required or implied to be required.
 - Every new UI string goes into **all 15** `messages/*.json` files (`npm run test:i18n` enforces parity).
+  Exception: the English-only landing pages in `lib/landing/pages.ts` (see `docs/ARCHITECTURE.md` → i18n).
   Non-English text is machine-assisted unless the owner says otherwise; flag it for review.
 - Keep the current structure (`app/`, `components/`, `lib/`; no `src/`). Avoid new dependencies and unrelated
   refactors. No model identifiers in the repo.

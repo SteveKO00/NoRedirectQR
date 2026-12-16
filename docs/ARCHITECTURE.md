@@ -14,6 +14,7 @@
 
 ```
 app/(en)/…                    English pages at /, /about, /contact, /privacy, /terms
+app/(en)/no-expiration … guide/qr-code-not-working-after-printing/  English-only landing pages
 app/(i18n)/[locale]/…         Other locales, generateStaticParams + dynamicParams=false
 app/api/donations/orders/route.ts               POST create order
 app/api/donations/orders/[id]/capture/route.ts  POST capture + verify
@@ -21,6 +22,7 @@ app/api/donations/orders/[id]/route.ts          GET re-verify status (pending po
 app/api/paypal/webhook/route.ts                 POST PayPal webhook
 app/sitemap.ts robots.ts ads.txt/ llms.txt/     SEO and ads files
 components/pages/HomePage.tsx  Home page (server component): hero, generator, guide, UTM, FAQ, donation
+components/pages/LandingPage.tsx  Landing/guide template: breadcrumb, hero, embedded generator, article, FAQ, related
 components/generator/          QR tool (client), history
 components/donate/DonationSection.tsx  Donation UI (client)
 components/layout/ ads/ content/
@@ -28,9 +30,10 @@ lib/qr/                        Payload builders, escaping, quality checks, rende
 lib/i18n/                      Locale config, dictionary loading, format()
 lib/site.ts                    Public build-time config (site URL, contact, AdSense, donation display mode)
 lib/donations/                 Server-only donation logic (see PAYMENT_FLOW.md)
+lib/landing/pages.ts           English-only landing page content (not in messages/, see i18n)
 messages/*.json                All UI and content text, one file per locale (identical key structure)
 scripts/                       check-i18n, check-routes, e2e (Playwright + jsQR)
-tests/                         Vitest unit tests (payload, donations)
+tests/                         Vitest unit tests (payload, filename, landing content, donations)
 ```
 
 ## Rendering and accessibility notes
@@ -56,6 +59,11 @@ tests/                         Vitest unit tests (payload, donations)
 
 `messages/en.json` is the source; every other file must have identical keys, array lengths and `{placeholders}`
 (`scripts/check-i18n.mjs`). Missing keys fall back to English at load time.
+
+Exception: the four landing pages are English only (owner's decision, 2026-12-16). Their text lives in
+`lib/landing/pages.ts`, not in `messages/`. They have a canonical but no hreflang alternates, are listed in the sitemap
+without alternates, and appear only in the English footer ("Guides"). The language menu on them links to each
+locale's home page. To translate one later, move its text into `messages/*.json`, add localized routes and hreflang.
 
 ## Configuration
 

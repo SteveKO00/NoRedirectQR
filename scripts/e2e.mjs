@@ -534,6 +534,55 @@ if (process.env.NEXT_PUBLIC_PAYPAL_ME_HANDLE !== "off" && process.env.NEXT_PUBLI
   await p9.close();
 }
 
+// ---------- 15. English landing pages: embedded generator, content, FAQ, links, layout ----------
+{
+  const slugs = ["no-expiration", "no-sign-up", "safe-private-qr", "guide/qr-code-not-working-after-printing"];
+  const lp = await context.newPage();
+  const errs = [];
+  const leaks = [];
+  lp.on("console", (m) => m.type() === "error" && errs.push(m.text()));
+  lp.on("pageerror", (e) => errs.push(e.message));
+  lp.on("request", (r) => /LANDING-MARKER/.test(decodeURIComponent(r.url())) && leaks.push(r.url()));
+  const names = [];
+  lp.on("download", (d) => names.push(d.suggestedFilename()));
+  await lp.goto(BASE + "/no-expiration", { waitUntil: "networkidle" });
+  await lp.getByLabel("Website URL", { exact: true }).fill("https://example.com/menu?ref=LANDING-MARKER");
+  await waitPreview(lp);
+  const enc = await lp.getByTestId("qr-preview").isVisible();
+  await lp.getByRole("button", { name: "Download PNG", exact: true }).click();
+  await lp.waitForTimeout(1500);
+  check("Landing page generator renders a preview and downloads one PNG", enc && names.length === 1 && /^noredirectqr-example-com-\d{6}-\d{6}\.png$/.test(names[0]), names.join(","));
+  check("Landing page generator keeps content in the browser", leaks.length === 0, leaks.join(" "));
+  await lp.getByRole("link", { name: "Create your QR code" }).click();
+  await lp.waitForTimeout(300);
+  check("Landing CTA jumps to the embedded generator", (await lp.evaluate(() => location.hash)) === "#generator");
+  const q = lp.locator("#faq details").first();
+  await q.locator("summary").click();
+  check("Landing FAQ question opens on click", await q.evaluate((d) => d.open));
+  check("Landing breadcrumb links home", (await lp.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Home" }).getAttribute("href")) === "/");
+  // The language menu has no translated version to offer, so it points to each locale's home page.
+  check("Language menu on an English-only page links to the locale home", (await lp.locator('a[hreflang="vi"]').first().getAttribute("href")) === "/vi");
+  for (const s of slugs) {
+    await lp.goto(BASE + "/" + s, { waitUntil: "networkidle" });
+    const ok = (await lp.locator("h1").count()) === 1 && (await lp.locator("#generator").isVisible()) && (await lp.getByTestId("landing-content").isVisible());
+    const related = await lp.getByRole("navigation", { name: "Related guides" }).getByRole("link").count();
+    check(`/${s}: one H1, generator, content and 3 related links`, ok && related === 3, `related=${related}`);
+  }
+  await lp.close();
+  for (const w of [320, 390, 768, 1280]) {
+    const pw = await browser.newPage({ viewport: { width: w, height: 900 } });
+    const over = [];
+    for (const s of slugs) {
+      await pw.goto(BASE + "/" + s, { waitUntil: "networkidle" });
+      const sw = await pw.evaluate(() => document.documentElement.scrollWidth);
+      if (sw > w + 1) over.push(`${s}:${sw}`);
+    }
+    check(`Landing pages have no horizontal overflow at ${w}px`, over.length === 0, over.join(" "));
+    await pw.close();
+  }
+  check("Landing pages have no console errors", errs.length === 0, errs.join(" | "));
+}
+
 check("No console errors and no content in network requests", consoleErrors.length === 0, consoleErrors.join(" | "));
 await browser.close();
 

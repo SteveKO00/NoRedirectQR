@@ -79,6 +79,14 @@ on its own; the UI says so.
 - FAQ questions glow while open and stop glowing when closed.
 - Header and footer logos use the same colors ("NoRedirect" text color, "QR" accent).
 
+## English landing pages (Implemented, Tested: `npm test`, `test:routes`, `test:e2e` §15)
+
+`/no-expiration`, `/no-sign-up`, `/safe-private-qr`, `/guide/qr-code-not-working-after-printing` (English only).
+Each has its own title (≤ 60 chars), description (≤ 155), H1, lead, the embedded generator (after the article on the
+guide, before it on the others), 550+ words of article and FAQ, FAQPage + BreadcrumbList JSON-LD (WebApplication on
+landing pages, Article on the guide), links to the other three, and is in the sitemap and `llms.txt`. Content must
+stay true: no "ad-free", "open source", "works offline" or guaranteed-scan claims (unit test).
+
 ## Languages and SEO (Implemented, Tested: `test:i18n`, `test:routes`)
 
 15 locales (`en` at `/`), separate URLs, canonical + hreflang, sitemap, JSON-LD (WebApplication + FAQPage), RTL for

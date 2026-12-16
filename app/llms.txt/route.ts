@@ -1,4 +1,5 @@
 import { localeInfo, localePath, locales } from "@/lib/i18n/config";
+import { landingPages } from "@/lib/landing/pages";
 import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -25,6 +26,9 @@ export function GET() {
 - [About](${SITE_URL}${localePath("en", "about")})
 - [Privacy Policy](${SITE_URL}${localePath("en", "privacy")})
 - [Terms of Service](${SITE_URL}${localePath("en", "terms")})
+
+## Guides (English)
+${landingPages.map((p) => `- [${p.navLabel}](${SITE_URL}/${p.slug}): ${p.description}`).join("\n")}
 
 ## Languages
 ${locales.map((l) => `- [${localeInfo[l].name}](${SITE_URL}${localePath(l)})`).join("\n")}
