@@ -1,7 +1,7 @@
 {
   "meta": {
-    "homeTitle": "무료 정적 QR 코드 생성기, 리디렉션 없음 | NoRedirectQR",
-    "homeDescription": "링크로 바로 연결되는 정적 QR 코드를 만드세요. 리디렉션 없음, 만료 없음, 가입 불필요. 무료, 워터마크 없음, 100% 브라우저에서 생성됩니다.",
+    "homeTitle": "QR코드 만들기 무료 · 만료 없음 · 가입 없이 | NoRedirectQR",
+    "homeDescription": "링크, 와이파이, 명함(vCard) QR코드를 무료로 만드세요. 만료 없는 정적 QR코드, 회원가입·워터마크 없음, 리디렉션 없이 브라우저에서 바로 생성됩니다.",
     "aboutTitle": "NoRedirectQR 소개",
     "aboutDescription": "NoRedirectQR의 기능, 브라우저에서 QR 코드를 생성하는 방식, 정적 QR 코드의 한계를 소개합니다.",
     "contactTitle": "문의",
@@ -32,7 +32,7 @@
   },
   "hero": {
     "eyebrow": "무료 · 가입 불필요 · 브라우저에서 실행",
-    "title": "무료 정적 QR 코드 생성기. 리디렉션 없음.",
+    "title": "무료 QR코드 만들기. 만료 없이, 가입 없이.",
     "tagline": "링크가 코드에 직접 인코딩됩니다. 중간에 단축 링크가 없고, 만료일도 계정도 필요 없습니다.",
     "points": [
       "직접 인코딩. URL, Wi-Fi 정보 또는 텍스트가 코드 자체에 들어가며, NoRedirectQR 단축 링크를 거치지 않습니다.",

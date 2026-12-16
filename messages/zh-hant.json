@@ -1,7 +1,7 @@
 {
   "meta": {
-    "homeTitle": "免費靜態 QR 碼產生器，不轉址 | NoRedirectQR",
-    "homeDescription": "建立直達您連結的靜態 QR 碼。不轉址、不過期、免註冊。免費、無浮水印，100% 在瀏覽器中產生。",
+    "homeTitle": "免費 QR Code 產生器：永久有效、免註冊 | NoRedirectQR",
+    "homeDescription": "免費產生網址、Wi-Fi、名片（vCard）QR Code。靜態 QR 碼永久有效，免註冊、無浮水印、不經轉址，100% 在瀏覽器中產生。",
     "aboutTitle": "關於 NoRedirectQR",
     "aboutDescription": "介紹 NoRedirectQR 的功能、在瀏覽器中產生 QR 碼的方式，以及靜態 QR 碼的限制。",
     "contactTitle": "聯絡我們",
@@ -32,7 +32,7 @@
   },
   "hero": {
     "eyebrow": "免費 · 免註冊 · 在瀏覽器中執行",
-    "title": "免費靜態 QR 碼產生器。不轉址。",
+    "title": "免費 QR Code 產生器。永久有效，免註冊。",
     "tagline": "您的連結直接編碼進 QR 碼：中間沒有短網址，沒有到期日，也不需要帳號。",
     "points": [
       "直接編碼。您的網址、Wi-Fi 資訊或文字直接寫入 QR 碼本身，絕不會包上 NoRedirectQR 短網址。",

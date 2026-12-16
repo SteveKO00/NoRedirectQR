@@ -2,6 +2,15 @@
 
 Short records of non-obvious choices. Newest first.
 
+## 2026-12-16 — Localized home titles and H1 use market search phrasing
+The 14 non-English `meta.homeTitle`, `meta.homeDescription` and `hero.title` values were literal translations of
+"static / no redirect". They now use the phrasing people type in each market (e.g. vi "tạo mã QR miễn phí, không
+hết hạn", de "QR-Code kostenlos erstellen", ja "QRコード作成 無料"), keep the `| NoRedirectQR` suffix and stay at or
+under about 60 characters. Chosen by judgment, without keyword-volume data; machine-assisted and awaiting native
+review. zh-hant and ko titles use the search spelling "QR Code" / "QR코드" while body text keeps "QR 碼" / "QR 코드".
+PNG size labels ("1024 px") render inside `<bdi dir="ltr">` (`ChoiceGroup ltrLabels`) so Arabic does not show
+"px 1024".
+
 ## 2026-12-16 — "Guides" nav and section
 The header link is plural ("Guides") because it now leads to a list of four guide pages, a collapsible section
 above the FAQ on every home page. It no longer opens the comparison and printing sections (owner's report). The

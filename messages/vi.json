@@ -1,7 +1,7 @@
 {
   "meta": {
-    "homeTitle": "Tạo mã QR tĩnh miễn phí, không chuyển hướng | NoRedirectQR",
-    "homeDescription": "Tạo mã QR tĩnh dẫn thẳng đến liên kết của bạn. Không chuyển hướng, không hết hạn, không cần đăng ký. Miễn phí, không watermark, tạo 100% trong trình duyệt.",
+    "homeTitle": "Tạo mã QR miễn phí, vĩnh viễn, không hết hạn | NoRedirectQR",
+    "homeDescription": "Tạo mã QR miễn phí cho link, Wi-Fi, danh thiếp. Mã QR tĩnh vĩnh viễn, link trực tiếp, không hết hạn, không cần đăng nhập, không watermark.",
     "aboutTitle": "Giới thiệu NoRedirectQR",
     "aboutDescription": "NoRedirectQR làm được gì, cách tạo mã QR ngay trên trình duyệt và những giới hạn của mã QR tĩnh.",
     "contactTitle": "Liên hệ",
@@ -32,7 +32,7 @@
   },
   "hero": {
     "eyebrow": "Miễn phí · Không cần đăng ký · Chạy trong trình duyệt",
-    "title": "Tạo mã QR tĩnh miễn phí. Không chuyển hướng.",
+    "title": "Tạo mã QR miễn phí, không hết hạn. Không cần đăng nhập.",
     "tagline": "Liên kết của bạn được mã hóa trực tiếp vào mã: không có link rút gọn ở giữa, không có ngày hết hạn, không cần tài khoản.",
     "points": [
       "Mã hóa trực tiếp. URL, thông tin Wi-Fi hoặc văn bản của bạn nằm ngay trong mã, không bao giờ nằm sau một link rút gọn của NoRedirectQR.",

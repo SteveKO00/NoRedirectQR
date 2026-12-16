@@ -1,7 +1,7 @@
 {
   "meta": {
-    "homeTitle": "Statische QR-Codes kostenlos, ohne Weiterleitung | NoRedirectQR",
-    "homeDescription": "Statische QR-Codes, die direkt zu Ihrem Link führen. Keine Weiterleitung, kein Ablaufdatum, keine Anmeldung. Kostenlos, ohne Wasserzeichen, im Browser.",
+    "homeTitle": "QR-Code-Generator: kostenlos & dauerhaft | NoRedirectQR",
+    "homeDescription": "Kostenlose QR-Codes ohne Ablaufdatum für Links, WLAN und vCard. Ohne Anmeldung, ohne Wasserzeichen, ohne Weiterleitung – direkt im Browser erstellt.",
     "aboutTitle": "Über NoRedirectQR",
     "aboutDescription": "Was NoRedirectQR macht, wie QR-Codes in Ihrem Browser erzeugt werden und welche Grenzen statische QR-Codes haben.",
     "contactTitle": "Kontakt",
@@ -32,7 +32,7 @@
   },
   "hero": {
     "eyebrow": "Kostenlos · Ohne Anmeldung · Läuft im Browser",
-    "title": "Kostenloser statischer QR-Code-Generator. Ohne Weiterleitung.",
+    "title": "QR-Code kostenlos erstellen. Dauerhaft, ohne Anmeldung.",
     "tagline": "Ihr Link wird direkt in den Code geschrieben: kein Kurzlink dazwischen, kein Ablaufdatum, kein Konto.",
     "points": [
       "Direkte Kodierung. Ihre URL, Ihre WLAN-Daten oder Ihr Text stehen im Code selbst, nie hinter einem NoRedirectQR-Kurzlink.",

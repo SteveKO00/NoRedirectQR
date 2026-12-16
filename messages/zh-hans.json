@@ -1,7 +1,7 @@
 {
   "meta": {
-    "homeTitle": "免费静态二维码生成器，无重定向 | NoRedirectQR",
-    "homeDescription": "生成直达您链接的静态二维码。无重定向、不过期、无需注册。免费、无水印，100% 在浏览器中生成。",
+    "homeTitle": "免费二维码生成器：永久有效，无需注册 | NoRedirectQR",
+    "homeDescription": "免费生成网址、Wi-Fi、名片（vCard）二维码。静态二维码永久有效，无需注册、无水印、不经过跳转，100% 在浏览器中生成。",
     "aboutTitle": "关于 NoRedirectQR",
     "aboutDescription": "介绍 NoRedirectQR 的功能、在浏览器中生成二维码的方式，以及静态二维码的局限。",
     "contactTitle": "联系我们",
@@ -32,7 +32,7 @@
   },
   "hero": {
     "eyebrow": "免费 · 无需注册 · 在浏览器中运行",
-    "title": "免费静态二维码生成器。无重定向。",
+    "title": "免费二维码生成器。永久有效，无需注册。",
     "tagline": "您的链接直接编码进二维码：中间没有短链接，没有过期日期，也不需要账户。",
     "points": [
       "直接编码。您的网址、Wi-Fi 信息或文本直接写入二维码本身，绝不会套上 NoRedirectQR 短链接。",

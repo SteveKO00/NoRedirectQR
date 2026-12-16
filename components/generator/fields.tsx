@@ -14,7 +14,13 @@ export function useInfo() {
 }
 export type InfoState = ReturnType<typeof useInfo>;
 
-export function InfoButton({ info, label }: { info: InfoState; label: string }) {
+export function InfoButton({
+  info,
+  label,
+}: {
+  info: InfoState;
+  label: string;
+}) {
   return (
     <button
       type="button"
@@ -50,7 +56,15 @@ export function InfoButton({ info, label }: { info: InfoState; label: string }) 
   );
 }
 
-export function InfoPanel({ info, children, className = "" }: { info: InfoState; children: ReactNode; className?: string }) {
+export function InfoPanel({
+  info,
+  children,
+  className = "",
+}: {
+  info: InfoState;
+  children: ReactNode;
+  className?: string;
+}) {
   return (
     <div
       id={info.id}
@@ -137,7 +151,12 @@ export function TextField({
         </label>
       )}
       {multiline ? (
-        <textarea {...common} rows={rows} onChange={(e) => onChange(e.target.value)} className="field resize-y" />
+        <textarea
+          {...common}
+          rows={rows}
+          onChange={(e) => onChange(e.target.value)}
+          className="field resize-y"
+        />
       ) : (
         <div className="relative">
           <input
@@ -177,8 +196,11 @@ export function ChoiceGroup<T extends string>({
   disabled,
   columns = "auto",
   info,
+  ltrLabels,
 }: {
   info?: FieldInfo;
+  /** Labels such as "1024 px" keep left-to-right order inside right-to-left pages. */
+  ltrLabels?: boolean;
   legend: string;
   value: T;
   options: { value: T; label: string }[];
@@ -193,7 +215,9 @@ export function ChoiceGroup<T extends string>({
       {info ? (
         <>
           {/* legend stays the fieldset's first child (its accessible name); the float lets the button sit beside it */}
-          <legend className="float-start me-1 text-sm leading-6 font-medium">{legend}</legend>
+          <legend className="float-start me-1 text-sm leading-6 font-medium">
+            {legend}
+          </legend>
           <InfoButton info={infoState} label={info.label} />
           <InfoPanel info={infoState} className="clear-both mt-1">
             {info.content}
@@ -203,7 +227,11 @@ export function ChoiceGroup<T extends string>({
         <legend className="mb-2 text-sm font-medium">{legend}</legend>
       )}
       {info ? <div className="clear-both mb-2" /> : null}
-      <div className={columns === "3" ? "grid grid-cols-3 gap-2" : "flex flex-wrap gap-2"}>
+      <div
+        className={
+          columns === "3" ? "grid grid-cols-3 gap-2" : "flex flex-wrap gap-2"
+        }
+      >
         {options.map((o) => (
           <label
             key={o.value}
@@ -221,7 +249,7 @@ export function ChoiceGroup<T extends string>({
               onChange={() => onChange(o.value)}
               className="sr-only"
             />
-            {o.label}
+            {ltrLabels ? <bdi dir="ltr">{o.label}</bdi> : o.label}
           </label>
         ))}
       </div>
@@ -293,11 +321,25 @@ const toneClass: Record<Tone, string> = {
   ok: "border-ok/40 bg-ok-soft text-ok",
 };
 
-export function Notice({ tone, children }: { tone: Tone; children: ReactNode }) {
+export function Notice({
+  tone,
+  children,
+}: {
+  tone: Tone;
+  children: ReactNode;
+}) {
   return (
-    <li className={`flex gap-2 rounded-lg border px-3 py-2 text-sm ${toneClass[tone]}`}>
+    <li
+      className={`flex gap-2 rounded-lg border px-3 py-2 text-sm ${toneClass[tone]}`}
+    >
       <span aria-hidden="true" className="mt-0.5 shrink-0">
-        {tone === "error" ? "⛔" : tone === "warn" ? "⚠️" : tone === "ok" ? "✓" : "ℹ️"}
+        {tone === "error"
+          ? "⛔"
+          : tone === "warn"
+            ? "⚠️"
+            : tone === "ok"
+              ? "✓"
+              : "ℹ️"}
       </span>
       <span className="min-w-0">{children}</span>
     </li>

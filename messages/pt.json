@@ -1,7 +1,7 @@
 {
   "meta": {
-    "homeTitle": "Gerador de QR code estático grátis e sem redirecionamento",
-    "homeDescription": "Crie QR codes estáticos que levam direto ao seu link. Sem redirecionamento, sem validade, sem cadastro. Grátis, sem marca d'água, 100% no navegador.",
+    "homeTitle": "Gerador de QR Code grátis e permanente | NoRedirectQR",
+    "homeDescription": "Crie QR Codes grátis que não expiram para links, Wi-Fi e vCard. Sem cadastro, sem marca d'água e sem redirecionamento. Gerado 100% no navegador.",
     "aboutTitle": "Sobre o NoRedirectQR",
     "aboutDescription": "O que o NoRedirectQR faz, como ele gera QR codes no seu navegador e quais são os limites dos QR codes estáticos.",
     "contactTitle": "Contato",
@@ -32,7 +32,7 @@
   },
   "hero": {
     "eyebrow": "Grátis · Sem cadastro · Funciona no seu navegador",
-    "title": "Gerador de QR code estático grátis. Sem redirecionamento.",
+    "title": "Crie QR Codes grátis e permanentes. Sem cadastro.",
     "tagline": "Seu link é codificado diretamente no código: nenhum link encurtado no meio, nenhum prazo de validade, nenhuma conta.",
     "points": [
       "Codificação direta. Sua URL, os dados de Wi-Fi ou o texto ficam no próprio código, nunca atrás de um link encurtado do NoRedirectQR.",

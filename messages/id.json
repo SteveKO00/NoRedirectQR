@@ -1,7 +1,7 @@
 {
   "meta": {
-    "homeTitle": "Generator QR Statis Gratis, Tanpa Pengalihan | NoRedirectQR",
-    "homeDescription": "Buat kode QR statis yang langsung menuju tautan Anda. Tanpa pengalihan, tanpa kedaluwarsa, tanpa daftar. Gratis, tanpa watermark, 100% di browser.",
+    "homeTitle": "Buat QR Code Gratis & Permanen Tanpa Daftar | NoRedirectQR",
+    "homeDescription": "Buat QR code gratis yang tidak kedaluwarsa untuk link, Wi-Fi, dan vCard. Tanpa daftar, tanpa watermark, tanpa pengalihan. Dibuat 100% di browser.",
     "aboutTitle": "Tentang NoRedirectQR",
     "aboutDescription": "Apa yang dilakukan NoRedirectQR, bagaimana kode QR dibuat di browser Anda, dan batasan kode QR statis.",
     "contactTitle": "Kontak",
@@ -32,7 +32,7 @@
   },
   "hero": {
     "eyebrow": "Gratis · Tanpa daftar · Berjalan di browser Anda",
-    "title": "Generator kode QR statis gratis. Tanpa pengalihan.",
+    "title": "Buat QR code gratis dan permanen. Tanpa daftar.",
     "tagline": "Tautan Anda dikodekan langsung ke dalam kode: tanpa tautan pendek di tengah, tanpa tanggal kedaluwarsa, tanpa akun.",
     "points": [
       "Pengodean langsung. URL, detail Wi-Fi, atau teks Anda masuk ke dalam kode itu sendiri, tidak pernah di balik tautan pendek NoRedirectQR.",

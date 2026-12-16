@@ -1,7 +1,7 @@
 {
   "meta": {
-    "homeTitle": "無料の静的QRコード作成ツール（リダイレクトなし）| NoRedirectQR",
-    "homeDescription": "リンクに直接つながる静的QRコードを作成。リダイレクトなし、有効期限なし、登録不要。無料・透かしなしで、100%ブラウザ内で生成します。",
+    "homeTitle": "QRコード作成 無料・期限なし・登録不要 | NoRedirectQR",
+    "homeDescription": "URL・Wi-Fi・名刺（vCard）のQRコードを無料で作成。有効期限なし、登録不要、透かしなし。リダイレクトを挟まない静的QRコードをブラウザ内で生成します。",
     "aboutTitle": "NoRedirectQRについて",
     "aboutDescription": "NoRedirectQRでできること、ブラウザ上でQRコードを生成する仕組み、静的QRコードの制限について。",
     "contactTitle": "お問い合わせ",
@@ -32,7 +32,7 @@
   },
   "hero": {
     "eyebrow": "無料 · 登録不要 · ブラウザで動作",
-    "title": "無料の静的QRコード作成ツール。リダイレクトなし。",
+    "title": "QRコードを無料で作成。期限なし・登録不要。",
     "tagline": "リンクはコードに直接エンコードされます。間に短縮URLは入らず、有効期限もアカウントも不要です。",
     "points": [
       "ダイレクトエンコード。URL、Wi-Fi情報、テキストはコードそのものに書き込まれ、NoRedirectQRの短縮URLを経由することはありません。",

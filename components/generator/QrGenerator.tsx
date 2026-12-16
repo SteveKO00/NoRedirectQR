@@ -1,9 +1,24 @@
 "use client";
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+} from "react";
 import { format } from "@/lib/i18n/format";
 import type { Dictionary } from "@/lib/i18n/types";
-import { buildPayload, emptyForms, type FormState, type Msg, type QrType } from "@/lib/qr/payload";
+import {
+  buildPayload,
+  emptyForms,
+  type FormState,
+  type Msg,
+  type QrType,
+} from "@/lib/qr/payload";
 import { assessQuality, type Ecl } from "@/lib/qr/quality";
 import { downloadFileName } from "@/lib/qr/filename";
 import { renderQrBlob } from "@/lib/qr/render";
@@ -18,7 +33,14 @@ import {
   type LogoSize,
   type StyleState,
 } from "@/lib/qr/style";
-import { ChoiceGroup, InfoButton, InfoPanel, Notice, TextField, useInfo } from "./fields";
+import {
+  ChoiceGroup,
+  InfoButton,
+  InfoPanel,
+  Notice,
+  TextField,
+  useInfo,
+} from "./fields";
 import { HistoryPanel, type HistoryApi } from "./HistoryPanel";
 import { useHistory } from "./useHistory";
 
@@ -50,7 +72,9 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
   const eclInfo = useInfo();
   const svgInfo = useInfo();
   // The preview remembers which input it was rendered from, so stale previews are never offered for download.
-  const [preview, setPreview] = useState<{ url: string; for: unknown } | null>(null);
+  const [preview, setPreview] = useState<{ url: string; for: unknown } | null>(
+    null,
+  );
   const [rendering, setRendering] = useState(false);
   const [renderError, setRenderError] = useState(false);
   const [status, setStatus] = useState<Status>(null);
@@ -61,7 +85,11 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
   const tabIds = useId();
   const history: HistoryApi = useHistory();
 
-  const msg = useCallback((m: Msg) => format((t.messages as Record<string, string>)[m.key] ?? m.key, m.values), [t]);
+  const msg = useCallback(
+    (m: Msg) =>
+      format((t.messages as Record<string, string>)[m.key] ?? m.key, m.values),
+    [t],
+  );
 
   const result = useMemo(() => buildPayload(type, forms), [type, forms]);
   const quality = useMemo(
@@ -76,8 +104,14 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
       }),
     [result.payload, style],
   );
-  const canRender = result.payload !== "" && result.errors.length === 0 && quality.errors.length === 0;
-  const target = useMemo(() => ({ payload: result.payload, style }), [result.payload, style]);
+  const canRender =
+    result.payload !== "" &&
+    result.errors.length === 0 &&
+    quality.errors.length === 0;
+  const target = useMemo(
+    () => ({ payload: result.payload, style }),
+    [result.payload, style],
+  );
   const previewReady = canRender && !renderError && preview?.for === target;
 
   // Live preview (debounced). The preview is the same SVG that "Download SVG" produces.
@@ -92,7 +126,12 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
     setRendering(true);
     const timer = setTimeout(async () => {
       try {
-        const blob = await renderQrBlob(target.payload, target.style, 640, "svg");
+        const blob = await renderQrBlob(
+          target.payload,
+          target.style,
+          640,
+          "svg",
+        );
         if (cancelled) return;
         url = URL.createObjectURL(blob);
         setPreview({ url, for: target });
@@ -127,8 +166,10 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
     const idx = TYPES.indexOf(type);
     const rtl = document.documentElement.dir === "rtl";
     let next = idx;
-    if (e.key === (rtl ? "ArrowLeft" : "ArrowRight")) next = (idx + 1) % TYPES.length;
-    else if (e.key === (rtl ? "ArrowRight" : "ArrowLeft")) next = (idx - 1 + TYPES.length) % TYPES.length;
+    if (e.key === (rtl ? "ArrowLeft" : "ArrowRight"))
+      next = (idx + 1) % TYPES.length;
+    else if (e.key === (rtl ? "ArrowRight" : "ArrowLeft"))
+      next = (idx - 1 + TYPES.length) % TYPES.length;
     else if (e.key === "Home") next = 0;
     else if (e.key === "End") next = TYPES.length - 1;
     else return;
@@ -179,7 +220,10 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
    * A double or triple click on a download button is one request, not several: the extra clicks of a
    * multi-click (event.detail > 1) are ignored. Keyboard activation has detail 0 and always works.
    */
-  function onDownloadClick(e: MouseEvent<HTMLButtonElement>, fmt: "png" | "svg") {
+  function onDownloadClick(
+    e: MouseEvent<HTMLButtonElement>,
+    fmt: "png" | "svg",
+  ) {
     if (e.detail > 1) return;
     void onDownload(fmt);
   }
@@ -192,7 +236,9 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
     setBusy(true);
     try {
       // Pass the promise directly: Safari requires ClipboardItem to be created inside the click handler.
-      const item = new ClipboardItem({ "image/png": renderQrBlob(result.payload, style, 1024, "png") });
+      const item = new ClipboardItem({
+        "image/png": renderQrBlob(result.payload, style, 1024, "png"),
+      });
       await navigator.clipboard.write([item]);
       setStatus({ tone: "ok", text: t.status.copied });
       void history.add(type, forms[type], result.payload, style);
@@ -203,9 +249,16 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
     }
   }
 
-  function loadFromHistory(itemType: QrType, form: FormState[QrType], itemStyle: StyleState) {
+  function loadFromHistory(
+    itemType: QrType,
+    form: FormState[QrType],
+    itemStyle: StyleState,
+  ) {
     setType(itemType);
-    setForms((f) => ({ ...f, [itemType]: { ...emptyForms[itemType], ...form } }));
+    setForms((f) => ({
+      ...f,
+      [itemType]: { ...emptyForms[itemType], ...form },
+    }));
     setStyle({ ...defaultStyle, ...itemStyle });
     setStatus({ tone: "ok", text: h.loaded });
     document.getElementById("generator")?.scrollIntoView({ block: "start" });
@@ -220,8 +273,15 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
   const ecl = effectiveEcl(style);
 
   return (
-    <section id="generator" aria-labelledby="generator-heading" className="mx-auto max-w-6xl px-4 sm:px-6">
-      <h2 id="generator-heading" className="mb-6 text-2xl font-semibold tracking-tight sm:text-3xl">
+    <section
+      id="generator"
+      aria-labelledby="generator-heading"
+      className="mx-auto max-w-6xl px-4 sm:px-6"
+    >
+      <h2
+        id="generator-heading"
+        className="mb-6 text-2xl font-semibold tracking-tight sm:text-3xl"
+      >
         {t.heading}
       </h2>
 
@@ -230,7 +290,10 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
         <div className="contents lg:block lg:space-y-6">
           {/* ---------- Content ---------- */}
           <div className="card order-1 p-4 sm:p-6">
-            <p id={`${tabIds}-label`} className="mb-3 text-sm font-medium text-muted">
+            <p
+              id={`${tabIds}-label`}
+              className="mb-3 text-sm font-medium text-muted"
+            >
               {t.typeLabel}
             </p>
             <div
@@ -284,11 +347,18 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
                   />
                   <details
                     open={forms.url.utmEnabled}
-                    onToggle={(e) => updateForm("url", { utmEnabled: (e.target as HTMLDetailsElement).open })}
+                    onToggle={(e) =>
+                      updateForm("url", {
+                        utmEnabled: (e.target as HTMLDetailsElement).open,
+                      })
+                    }
                     className="rounded-lg border border-line"
                   >
                     <summary className="cursor-pointer list-none rounded-lg px-4 py-3 text-sm font-medium hover:bg-soft [&::-webkit-details-marker]:hidden">
-                      <span className="me-2 inline-block w-4 text-accent" aria-hidden="true">
+                      <span
+                        className="me-2 inline-block w-4 text-accent"
+                        aria-hidden="true"
+                      >
                         {forms.url.utmEnabled ? "−" : "+"}
                       </span>
                       {t.url.utmToggle}
@@ -296,9 +366,32 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
                     <div className="space-y-4 border-t border-line p-4">
                       <p className="text-xs text-muted">{t.url.utmHelp}</p>
                       <div className="grid gap-4 sm:grid-cols-3">
-                        <TextField label={t.url.source} value={forms.url.utmSource} onChange={(v) => updateForm("url", { utmSource: v })} placeholder={t.url.sourcePlaceholder} dir="ltr" maxLength={200} />
-                        <TextField label={t.url.medium} value={forms.url.utmMedium} onChange={(v) => updateForm("url", { utmMedium: v })} placeholder={t.url.mediumPlaceholder} dir="ltr" maxLength={200} />
-                        <TextField label={t.url.campaign} value={forms.url.utmCampaign} onChange={(v) => updateForm("url", { utmCampaign: v })} placeholder={t.url.campaignPlaceholder} dir="ltr" maxLength={200} />
+                        <TextField
+                          label={t.url.source}
+                          value={forms.url.utmSource}
+                          onChange={(v) => updateForm("url", { utmSource: v })}
+                          placeholder={t.url.sourcePlaceholder}
+                          dir="ltr"
+                          maxLength={200}
+                        />
+                        <TextField
+                          label={t.url.medium}
+                          value={forms.url.utmMedium}
+                          onChange={(v) => updateForm("url", { utmMedium: v })}
+                          placeholder={t.url.mediumPlaceholder}
+                          dir="ltr"
+                          maxLength={200}
+                        />
+                        <TextField
+                          label={t.url.campaign}
+                          value={forms.url.utmCampaign}
+                          onChange={(v) =>
+                            updateForm("url", { utmCampaign: v })
+                          }
+                          placeholder={t.url.campaignPlaceholder}
+                          dir="ltr"
+                          maxLength={200}
+                        />
                       </div>
                       <ChoiceGroup
                         legend={t.url.modeLabel}
@@ -308,7 +401,10 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
                           { value: "keep", label: t.url.modeKeep },
                           { value: "replace", label: t.url.modeReplace },
                         ]}
-                        info={{ label: `${t.moreInfo}: ${t.url.modeLabel}`, content: t.url.modeHelp }}
+                        info={{
+                          label: `${t.moreInfo}: ${t.url.modeLabel}`,
+                          content: t.url.modeHelp,
+                        }}
                       />
                     </div>
                   </details>
@@ -322,7 +418,10 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
                     value={forms.wifi.ssid}
                     onChange={(v) => updateForm("wifi", { ssid: v })}
                     maxLength={64}
-                    info={{ label: `${t.moreInfo}: ${t.wifi.ssid}`, content: t.wifi.escapeInfo }}
+                    info={{
+                      label: `${t.moreInfo}: ${t.wifi.ssid}`,
+                      content: t.wifi.escapeInfo,
+                    }}
                   />
                   <ChoiceGroup
                     legend={t.wifi.encryption}
@@ -349,7 +448,9 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
                     <input
                       type="checkbox"
                       checked={forms.wifi.hidden}
-                      onChange={(e) => updateForm("wifi", { hidden: e.target.checked })}
+                      onChange={(e) =>
+                        updateForm("wifi", { hidden: e.target.checked })
+                      }
                       className="h-4 w-4 accent-[var(--accent)]"
                     />
                     {t.wifi.hidden}
@@ -380,26 +481,97 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
                     inputMode="email"
                     dir="ltr"
                     maxLength={254}
-                    info={{ label: `${t.moreInfo}: ${t.email.to}`, content: t.email.help }}
+                    info={{
+                      label: `${t.moreInfo}: ${t.email.to}`,
+                      content: t.email.help,
+                    }}
                   />
-                  <TextField label={t.email.subject} value={forms.email.subject} onChange={(v) => updateForm("email", { subject: v })} maxLength={300} />
-                  <TextField label={t.email.body} value={forms.email.body} onChange={(v) => updateForm("email", { body: v })} multiline rows={4} maxLength={1500} />
+                  <TextField
+                    label={t.email.subject}
+                    value={forms.email.subject}
+                    onChange={(v) => updateForm("email", { subject: v })}
+                    maxLength={300}
+                  />
+                  <TextField
+                    label={t.email.body}
+                    value={forms.email.body}
+                    onChange={(v) => updateForm("email", { body: v })}
+                    multiline
+                    rows={4}
+                    maxLength={1500}
+                  />
                 </>
               )}
 
               {type === "vcard" && (
                 <>
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <TextField label={t.vcard.firstName} value={forms.vcard.firstName} onChange={(v) => updateForm("vcard", { firstName: v })} maxLength={100} />
-                    <TextField label={t.vcard.lastName} value={forms.vcard.lastName} onChange={(v) => updateForm("vcard", { lastName: v })} maxLength={100} />
-                    <TextField label={t.vcard.organization} value={forms.vcard.organization} onChange={(v) => updateForm("vcard", { organization: v })} maxLength={150} />
-                    <TextField label={t.vcard.jobTitle} value={forms.vcard.jobTitle} onChange={(v) => updateForm("vcard", { jobTitle: v })} maxLength={150} />
-                    <TextField label={t.vcard.phone} value={forms.vcard.phone} onChange={(v) => updateForm("vcard", { phone: v })} type="tel" inputMode="tel" dir="ltr" maxLength={40} />
-                    <TextField label={t.vcard.email} value={forms.vcard.email} onChange={(v) => updateForm("vcard", { email: v })} type="email" inputMode="email" dir="ltr" maxLength={254} />
-                    <TextField label={t.vcard.website} value={forms.vcard.website} onChange={(v) => updateForm("vcard", { website: v })} type="url" inputMode="url" dir="ltr" maxLength={500} />
-                    <TextField label={t.vcard.address} value={forms.vcard.address} onChange={(v) => updateForm("vcard", { address: v })} maxLength={300} />
+                    <TextField
+                      label={t.vcard.firstName}
+                      value={forms.vcard.firstName}
+                      onChange={(v) => updateForm("vcard", { firstName: v })}
+                      maxLength={100}
+                    />
+                    <TextField
+                      label={t.vcard.lastName}
+                      value={forms.vcard.lastName}
+                      onChange={(v) => updateForm("vcard", { lastName: v })}
+                      maxLength={100}
+                    />
+                    <TextField
+                      label={t.vcard.organization}
+                      value={forms.vcard.organization}
+                      onChange={(v) => updateForm("vcard", { organization: v })}
+                      maxLength={150}
+                    />
+                    <TextField
+                      label={t.vcard.jobTitle}
+                      value={forms.vcard.jobTitle}
+                      onChange={(v) => updateForm("vcard", { jobTitle: v })}
+                      maxLength={150}
+                    />
+                    <TextField
+                      label={t.vcard.phone}
+                      value={forms.vcard.phone}
+                      onChange={(v) => updateForm("vcard", { phone: v })}
+                      type="tel"
+                      inputMode="tel"
+                      dir="ltr"
+                      maxLength={40}
+                    />
+                    <TextField
+                      label={t.vcard.email}
+                      value={forms.vcard.email}
+                      onChange={(v) => updateForm("vcard", { email: v })}
+                      type="email"
+                      inputMode="email"
+                      dir="ltr"
+                      maxLength={254}
+                    />
+                    <TextField
+                      label={t.vcard.website}
+                      value={forms.vcard.website}
+                      onChange={(v) => updateForm("vcard", { website: v })}
+                      type="url"
+                      inputMode="url"
+                      dir="ltr"
+                      maxLength={500}
+                    />
+                    <TextField
+                      label={t.vcard.address}
+                      value={forms.vcard.address}
+                      onChange={(v) => updateForm("vcard", { address: v })}
+                      maxLength={300}
+                    />
                   </div>
-                  <TextField label={t.vcard.note} value={forms.vcard.note} onChange={(v) => updateForm("vcard", { note: v })} multiline rows={2} maxLength={500} />
+                  <TextField
+                    label={t.vcard.note}
+                    value={forms.vcard.note}
+                    onChange={(v) => updateForm("vcard", { note: v })}
+                    multiline
+                    rows={2}
+                    maxLength={500}
+                  />
                   <p className="text-xs text-muted">{t.vcard.help}</p>
                 </>
               )}
@@ -414,8 +586,19 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
                   data-testid="quick-png"
                   className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong px-3 py-2 text-sm font-medium transition-colors hover:bg-soft disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
-                    <path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" strokeLinecap="round" strokeLinejoin="round" />
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 20 20"
+                    className="h-4 w-4"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                  >
+                    <path
+                      d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
                   {format(t.export.quickPng, { size })}
                 </button>
@@ -429,7 +612,13 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
               <h3 className="text-lg font-semibold">{t.customize.heading}</h3>
               <button
                 type="button"
-                onClick={() => updateStyle({ ...defaultStyle, logo: style.logo, logoSize: style.logoSize })}
+                onClick={() =>
+                  updateStyle({
+                    ...defaultStyle,
+                    logo: style.logo,
+                    logoSize: style.logoSize,
+                  })
+                }
                 className="rounded-md px-3 py-1.5 text-sm text-muted hover:bg-soft hover:text-fg"
               >
                 {t.customize.reset}
@@ -437,10 +626,20 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
             </div>
 
             <fieldset>
-              <legend className="mb-2 text-sm font-medium">{t.customize.colors}</legend>
+              <legend className="mb-2 text-sm font-medium">
+                {t.customize.colors}
+              </legend>
               <div className="flex flex-wrap items-end gap-4">
-                <ColorInput label={t.customize.fg} value={style.fg} onChange={(v) => updateStyle({ fg: v })} />
-                <ColorInput label={t.customize.bg} value={style.bg} onChange={(v) => updateStyle({ bg: v })} />
+                <ColorInput
+                  label={t.customize.fg}
+                  value={style.fg}
+                  onChange={(v) => updateStyle({ fg: v })}
+                />
+                <ColorInput
+                  label={t.customize.bg}
+                  value={style.bg}
+                  onChange={(v) => updateStyle({ bg: v })}
+                />
                 <button
                   type="button"
                   onClick={() => updateStyle({ fg: style.bg, bg: style.fg })}
@@ -455,7 +654,10 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
               legend={t.customize.dots}
               value={style.dotType}
               onChange={(v) => updateStyle({ dotType: v })}
-              options={DOT_TYPES.map((d) => ({ value: d, label: t.customize.dotTypes[d] }))}
+              options={DOT_TYPES.map((d) => ({
+                value: d,
+                label: t.customize.dotTypes[d],
+              }))}
               columns="3"
             />
             <div className="grid gap-6 sm:grid-cols-2">
@@ -463,20 +665,29 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
                 legend={t.customize.eyeFrame}
                 value={style.eyeFrame}
                 onChange={(v) => updateStyle({ eyeFrame: v })}
-                options={EYE_FRAME_TYPES.map((d) => ({ value: d, label: t.customize.eyeFrameTypes[d] }))}
+                options={EYE_FRAME_TYPES.map((d) => ({
+                  value: d,
+                  label: t.customize.eyeFrameTypes[d],
+                }))}
               />
               <ChoiceGroup
                 legend={t.customize.eyeCenter}
                 value={style.eyeCenter}
                 onChange={(v) => updateStyle({ eyeCenter: v })}
-                options={EYE_CENTER_TYPES.map((d) => ({ value: d, label: t.customize.eyeCenterTypes[d] }))}
+                options={EYE_CENTER_TYPES.map((d) => ({
+                  value: d,
+                  label: t.customize.eyeCenterTypes[d],
+                }))}
               />
             </div>
 
             <div>
               <div className="mb-2 flex items-center gap-1">
                 <h4 className="text-sm font-medium">{t.customize.logo}</h4>
-                <InfoButton info={logoInfo} label={`${t.moreInfo}: ${t.customize.logo}`} />
+                <InfoButton
+                  info={logoInfo}
+                  label={`${t.moreInfo}: ${t.customize.logo}`}
+                />
               </div>
               <InfoPanel info={logoInfo} className="mb-2">
                 {t.customize.logoInfo}
@@ -484,7 +695,11 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
               <div className="flex flex-wrap items-center gap-3">
                 {style.logo ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={style.logo} alt="" className="h-12 w-12 rounded-md border border-line bg-white object-contain p-1" />
+                  <img
+                    src={style.logo}
+                    alt=""
+                    className="h-12 w-12 rounded-md border border-line bg-white object-contain p-1"
+                  />
                 ) : null}
                 <label className="cursor-pointer rounded-lg border border-line px-4 py-2 text-sm font-medium hover:bg-soft has-[:focus-visible]:shadow-[var(--glow-focus)]">
                   {t.customize.logoUpload}
@@ -518,7 +733,9 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
                     legend={t.customize.logoSize}
                     value={style.logoSize}
                     onChange={(v) => updateStyle({ logoSize: v })}
-                    options={(["small", "medium", "large"] as const).map((s) => ({ value: s, label: t.customize.logoSizes[s] }))}
+                    options={(["small", "medium", "large"] as const).map(
+                      (s) => ({ value: s, label: t.customize.logoSizes[s] }),
+                    )}
                   />
                 </div>
               ) : null}
@@ -526,10 +743,16 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
 
             <div>
               <div className="mb-1.5 flex items-center gap-1">
-                <label htmlFor={`${tabIds}-ecl`} className="block text-sm font-medium">
+                <label
+                  htmlFor={`${tabIds}-ecl`}
+                  className="block text-sm font-medium"
+                >
                   {t.customize.ecl}
                 </label>
-                <InfoButton info={eclInfo} label={`${t.moreInfo}: ${t.customize.ecl}`} />
+                <InfoButton
+                  info={eclInfo}
+                  label={`${t.moreInfo}: ${t.customize.ecl}`}
+                />
               </div>
               <InfoPanel info={eclInfo} className="mb-2">
                 {t.customize.eclHelp}
@@ -549,7 +772,10 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
                 ))}
               </select>
               {style.logo ? (
-                <p id={`${tabIds}-ecl-help`} className="mt-1.5 text-xs text-muted">
+                <p
+                  id={`${tabIds}-ecl-help`}
+                  className="mt-1.5 text-xs text-muted"
+                >
                   {t.customize.eclLocked}
                 </p>
               ) : null}
@@ -558,7 +784,13 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
 
           {/* ---------- History ---------- */}
           <div className="order-4">
-            <HistoryPanel h={h} typeLabels={t.types} api={history} onLoad={loadFromHistory} moreInfo={t.moreInfo} />
+            <HistoryPanel
+              h={h}
+              typeLabels={t.types}
+              api={history}
+              onLoad={loadFromHistory}
+              moreInfo={t.moreInfo}
+            />
           </div>
         </div>
 
@@ -575,7 +807,14 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
             <div className="mx-auto aspect-square w-full max-w-[320px] overflow-hidden rounded-xl border border-line bg-white">
               {preview && canRender ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={preview.url} alt={t.preview.alt} width={320} height={320} className="h-full w-full" data-testid="qr-preview" />
+                <img
+                  src={preview.url}
+                  alt={t.preview.alt}
+                  width={320}
+                  height={320}
+                  className="h-full w-full"
+                  data-testid="qr-preview"
+                />
               ) : (
                 <div className="flex h-full items-center justify-center p-6 text-center text-sm text-neutral-500">
                   {renderError ? t.status.renderFailed : t.preview.empty}
@@ -595,12 +834,23 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
 
             {result.payload && canRender ? (
               <details className="rounded-lg border border-line text-sm">
-                <summary className="cursor-pointer px-3 py-2 font-medium hover:bg-soft">{t.preview.contentHeading}</summary>
+                <summary className="cursor-pointer px-3 py-2 font-medium hover:bg-soft">
+                  {t.preview.contentHeading}
+                </summary>
                 <div className="border-t border-line p-3">
-                  <pre dir="ltr" className="max-h-48 overflow-auto font-mono text-xs break-all whitespace-pre-wrap" data-testid="qr-payload">
+                  <pre
+                    dir="ltr"
+                    className="max-h-48 overflow-auto font-mono text-xs break-all whitespace-pre-wrap"
+                    data-testid="qr-payload"
+                  >
                     {result.payload}
                   </pre>
-                  <p className="mt-2 text-xs text-muted">{format(t.preview.bytes, { bytes: quality.bytes, max: quality.capacity })}</p>
+                  <p className="mt-2 text-xs text-muted">
+                    {format(t.preview.bytes, {
+                      bytes: quality.bytes,
+                      max: quality.capacity,
+                    })}
+                  </p>
                 </div>
               </details>
             ) : null}
@@ -610,8 +860,12 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
                 legend={t.export.size}
                 value={String(size)}
                 onChange={(v) => setSize(Number(v))}
-                options={PNG_SIZES.map((s) => ({ value: String(s), label: `${s} px` }))}
+                options={PNG_SIZES.map((s) => ({
+                  value: String(s),
+                  label: `${s} px`,
+                }))}
                 columns="3"
+                ltrLabels
               />
               <button
                 type="button"
@@ -631,7 +885,10 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
                   >
                     {t.export.svg}
                   </button>
-                  <InfoButton info={svgInfo} label={`${t.moreInfo}: ${t.export.svg}`} />
+                  <InfoButton
+                    info={svgInfo}
+                    label={`${t.moreInfo}: ${t.export.svg}`}
+                  />
                 </div>
                 <button
                   type="button"
@@ -642,11 +899,17 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
                   {t.export.copy}
                 </button>
               </div>
-              <p role="status" aria-live="polite" className={`min-h-5 text-sm ${status?.tone === "error" ? "text-danger" : "text-ok"}`}>
+              <p
+                role="status"
+                aria-live="polite"
+                className={`min-h-5 text-sm ${status?.tone === "error" ? "text-danger" : "text-ok"}`}
+              >
                 {status?.text ?? ""}
               </p>
               <InfoPanel info={svgInfo}>{t.export.svgNote}</InfoPanel>
-              <p className="rounded-lg bg-accent-soft px-3 py-2 text-xs text-fg">{t.preview.scanReminder}</p>
+              <p className="rounded-lg bg-accent-soft px-3 py-2 text-xs text-fg">
+                {t.preview.scanReminder}
+              </p>
             </div>
           </div>
         </div>
@@ -655,7 +918,15 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
   );
 }
 
-function ColorInput({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+function ColorInput({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+}) {
   const id = useId();
   const [text, setText] = useState(value);
   const [prev, setPrev] = useState(value);

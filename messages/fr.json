@@ -1,7 +1,7 @@
 {
   "meta": {
-    "homeTitle": "QR codes statiques gratuits, sans redirection | NoRedirectQR",
-    "homeDescription": "QR codes statiques qui mènent directement à votre lien. Sans redirection, sans expiration, sans inscription. Gratuit, sans filigrane, 100 % navigateur.",
+    "homeTitle": "Générateur de QR code gratuit et permanent | NoRedirectQR",
+    "homeDescription": "QR codes gratuits qui n'expirent pas : liens, Wi-Fi, vCard. Sans inscription, sans filigrane, sans redirection. Générés à 100 % dans votre navigateur.",
     "aboutTitle": "À propos de NoRedirectQR",
     "aboutDescription": "Ce que fait NoRedirectQR, comment il génère les QR codes dans votre navigateur et quelles sont les limites des QR codes statiques.",
     "contactTitle": "Contact",
@@ -32,7 +32,7 @@
   },
   "hero": {
     "eyebrow": "Gratuit · Sans inscription · Fonctionne dans votre navigateur",
-    "title": "Générateur de QR codes statiques gratuit. Sans redirection.",
+    "title": "Créez un QR code gratuit et permanent. Sans inscription.",
     "tagline": "Votre lien est encodé directement dans le code : aucun lien court intermédiaire, aucune date d'expiration, aucun compte.",
     "points": [
       "Encodage direct. Votre URL, vos identifiants Wi-Fi ou votre texte sont inscrits dans le code lui-même, jamais derrière un lien court NoRedirectQR.",
