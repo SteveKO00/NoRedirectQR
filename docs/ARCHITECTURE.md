@@ -25,7 +25,8 @@ components/pages/HomePage.tsx  Home page (server component): hero, generator, gu
 components/pages/LandingPage.tsx  Landing/guide template: breadcrumb, hero, embedded generator, article, FAQ, related
 components/generator/          QR tool (client), history
 components/donate/DonationSection.tsx  Donation UI (client)
-components/layout/ ads/ content/
+components/layout/ ads/ content/  (content/Collapsible.tsx: shared collapsible section; content/HashSectionOpener.tsx:
+                               opens [data-open-on-hash] targets such as #guide and #faq when their hash is visited)
 lib/qr/                        Payload builders, escaping, quality checks, rendering, logo processing
 lib/i18n/                      Locale config, dictionary loading, format()
 lib/site.ts                    Public build-time config (site URL, contact, AdSense, donation display mode)

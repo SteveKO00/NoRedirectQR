@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CollapsibleSection } from "@/components/content/Collapsible";
 import { JsonLd } from "@/components/content/JsonLd";
 import { QrGenerator } from "@/components/generator/QrGenerator";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -26,10 +27,9 @@ function Check() {
   );
 }
 
-function Section({ s }: { s: LandingSection }) {
+function Section({ s, id }: { s: LandingSection; id: string }) {
   return (
-    <section>
-      <h2 className="text-2xl font-semibold tracking-tight">{s.heading}</h2>
+    <CollapsibleSection id={id} heading={s.heading} size="md">
       {s.paragraphs?.length ? (
         <div className="prose-block mt-3">
           {s.paragraphs.map((p) => (
@@ -77,7 +77,7 @@ function Section({ s }: { s: LandingSection }) {
           ))}
         </p>
       ) : null}
-    </section>
+    </CollapsibleSection>
   );
 }
 
@@ -137,9 +137,9 @@ export async function LandingPage({ page }: { page: Page }) {
   ];
 
   const article = (
-    <article className="mx-auto mt-16 max-w-3xl space-y-12 px-4 sm:px-6" data-testid="landing-content">
-      {page.sections.map((s) => (
-        <Section key={s.heading} s={s} />
+    <article className="mx-auto mt-16 max-w-3xl space-y-6 px-4 sm:px-6" data-testid="landing-content">
+      {page.sections.map((s, i) => (
+        <Section key={s.heading} s={s} id={`section-${i + 1}-heading`} />
       ))}
     </article>
   );
@@ -193,11 +193,9 @@ export async function LandingPage({ page }: { page: Page }) {
       </div>
       {isGuide ? null : article}
 
-      <div className="mx-auto mt-16 max-w-3xl space-y-12 px-4 sm:px-6">
-        <section id="faq" aria-labelledby="faq-heading" className="scroll-mt-20">
-          <h2 id="faq-heading" className="text-2xl font-semibold tracking-tight">
-            {landingUi.faqHeading}
-          </h2>
+      <div className={`mx-auto max-w-3xl space-y-12 px-4 sm:px-6 ${isGuide ? "mt-16" : "mt-6"}`}>
+        {/* Like the home page: the FAQ block opens to list the questions; each question then opens on its own. */}
+        <CollapsibleSection id="faq-heading" heading={landingUi.faqHeading} sectionId="faq" size="md">
           <div className="mt-6 space-y-3">
             {page.faq.map((f) => (
               <details key={f.q} className="faq-item card group/faq p-0">
@@ -211,7 +209,7 @@ export async function LandingPage({ page }: { page: Page }) {
               </details>
             ))}
           </div>
-        </section>
+        </CollapsibleSection>
 
         <nav aria-labelledby="related-heading">
           <h2 id="related-heading" className="text-2xl font-semibold tracking-tight">

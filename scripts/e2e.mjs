@@ -556,9 +556,18 @@ if (process.env.NEXT_PUBLIC_PAYPAL_ME_HANDLE !== "off" && process.env.NEXT_PUBLI
   await lp.getByRole("link", { name: "Create your QR code" }).click();
   await lp.waitForTimeout(300);
   check("Landing CTA jumps to the embedded generator", (await lp.evaluate(() => location.hash)) === "#generator");
-  const q = lp.locator("#faq details").first();
+  const sections = lp.getByTestId("landing-content").locator(":scope > section > details");
+  const nSec = await sections.count();
+  const anyOpen = await sections.evaluateAll((ds) => ds.some((d) => d.open));
+  await sections.first().locator(":scope > summary").click();
+  check("Landing article sections are collapsible and closed by default", nSec >= 5 && !anyOpen && (await sections.first().evaluate((d) => d.open)), `sections=${nSec}`);
+  const faqBlock = lp.locator("#faq > details");
+  const q = lp.locator("#faq details details").first();
+  check("Landing FAQ block is closed by default", !(await faqBlock.evaluate((d) => d.open)));
+  await faqBlock.locator(":scope > summary").click();
   await q.locator("summary").click();
-  check("Landing FAQ question opens on click", await q.evaluate((d) => d.open));
+  check("Landing FAQ block opens, then a question opens on click", (await faqBlock.evaluate((d) => d.open)) && (await q.evaluate((d) => d.open)));
+  check("Related guides stay visible without opening anything", await lp.getByRole("navigation", { name: "Related guides" }).getByRole("link").first().isVisible());
   check("Landing breadcrumb links home", (await lp.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Home" }).getAttribute("href")) === "/");
   // The language menu has no translated version to offer, so it points to each locale's home page.
   check("Language menu on an English-only page links to the locale home", (await lp.locator('a[hreflang="vi"]').first().getAttribute("href")) === "/vi");
@@ -581,6 +590,33 @@ if (process.env.NEXT_PUBLIC_PAYPAL_ME_HANDLE !== "off" && process.env.NEXT_PUBLI
     await pw.close();
   }
   check("Landing pages have no console errors", errs.length === 0, errs.join(" | "));
+}
+
+// ---------- 16. Header Guide/FAQ links: land below the sticky header and open the section ----------
+{
+  for (const w of [1280, 390]) {
+    const pn = await browser.newPage({ viewport: { width: w, height: 900 } });
+    for (const [start, hash] of [["/", "guide"], ["/", "faq"], ["/no-sign-up", "faq"], ["/vi", "faq"]]) {
+      await pn.goto(BASE + start, { waitUntil: "networkidle" });
+      if (w < 768) await pn.locator("header details summary").last().click();
+      const prefix = start === "/vi" ? "/vi/" : "/";
+      await pn.locator(`header nav a[href="${prefix}#${hash}"]`).filter({ visible: true }).first().click();
+      await pn.waitForTimeout(1500);
+      const r = await pn.evaluate((id) => {
+        const el = document.getElementById(id);
+        const top = el.getBoundingClientRect().top;
+        const header = document.querySelector("header").getBoundingClientRect().bottom;
+        const outer = [...el.querySelectorAll("details")].filter((d) => !el.contains(d.parentElement.closest("details")));
+        return { top, header, outerOpen: outer.length > 0 && outer.every((d) => d.open), innerOpen: el.querySelectorAll("details details[open]").length };
+      }, hash);
+      check(
+        `${w}px ${start} → #${hash}: below the header, section opened, questions closed`,
+        r.top >= r.header && r.top <= r.header + 40 && r.outerOpen && r.innerOpen === 0,
+        JSON.stringify(r),
+      );
+    }
+    await pn.close();
+  }
 }
 
 check("No console errors and no content in network requests", consoleErrors.length === 0, consoleErrors.join(" | "));

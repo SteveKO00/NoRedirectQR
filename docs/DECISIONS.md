@@ -2,6 +2,13 @@
 
 Short records of non-obvious choices. Newest first.
 
+## 2026-12-16 — Header anchors open their section; one scroll offset
+"Guide" and "FAQ" landed 160 px below the header because `scroll-padding-top` on `html` and `scroll-mt-20` on the
+target were added together; the per-element margins were removed so only `scroll-padding-top: 5rem` applies. Targets
+marked `data-open-on-hash` open their top-level `<details>` on load and on in-page link clicks (also when the hash is
+already active), so FAQ shows its question list without opening the questions. Landing-page sections and FAQ became
+collapsible like the home page (owner's request); content stays in the server HTML.
+
 ## 2026-12-16 — English-only landing pages outside messages/
 Owner chose English first for /no-expiration, /no-sign-up, /safe-private-qr and
 /guide/qr-code-not-working-after-printing. Their content lives in `lib/landing/pages.ts` instead of the 15 message

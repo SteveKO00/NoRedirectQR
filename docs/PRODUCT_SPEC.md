@@ -46,7 +46,8 @@ on its own; the UI says so.
 - UTM: paragraphs and the example URL break only after `?` and before `&` (`<wbr>`); the example is a `<pre>` that
   scrolls horizontally if ever needed. No page-wide horizontal overflow at 320/375/390/430 px (e2e).
 - FAQ: the FAQ block opens to list the questions; each question then opens on its own (nested disclosure, owner's
-  request). The heading has no "?" ("Frequently asked questions"; owner's request, 2026-12-16).
+  request). Header links "Guide" and "FAQ" (any page) scroll just below the sticky header and open that block; FAQ
+  questions stay closed. The heading has no "?" ("Frequently asked questions"; owner's request, 2026-12-16).
 - Donation section near the bottom (only when configured, see below).
 
 ## Donations
@@ -83,7 +84,8 @@ on its own; the UI says so.
 
 `/no-expiration`, `/no-sign-up`, `/safe-private-qr`, `/guide/qr-code-not-working-after-printing` (English only).
 Each has its own title (≤ 60 chars), description (≤ 155), H1, lead, the embedded generator (after the article on the
-guide, before it on the others), 550+ words of article and FAQ, FAQPage + BreadcrumbList JSON-LD (WebApplication on
+guide, before it on the others), 550+ words of article and FAQ (article sections and the FAQ block are collapsible
+and closed by default, like the home page; "Related guides" stays open), FAQPage + BreadcrumbList JSON-LD (WebApplication on
 landing pages, Article on the guide), links to the other three, and is in the sitemap and `llms.txt`. Content must
 stay true: no "ad-free", "open source", "works offline" or guaranteed-scan claims (unit test).
 

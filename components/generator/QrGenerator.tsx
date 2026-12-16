@@ -220,7 +220,7 @@ export function QrGenerator({ t, h }: { t: GenDict; h: HistDict }) {
   const ecl = effectiveEcl(style);
 
   return (
-    <section id="generator" aria-labelledby="generator-heading" className="mx-auto max-w-6xl scroll-mt-20 px-4 sm:px-6">
+    <section id="generator" aria-labelledby="generator-heading" className="mx-auto max-w-6xl px-4 sm:px-6">
       <h2 id="generator-heading" className="mb-6 text-2xl font-semibold tracking-tight sm:text-3xl">
         {t.heading}
       </h2>

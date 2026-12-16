@@ -4,6 +4,7 @@ import { localeInfo, locales, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { adsense } from "@/lib/site";
 import { AdSenseScript } from "@/components/ads/AdSenseScript";
+import { HashSectionOpener } from "@/components/content/HashSectionOpener";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { LanguageBanner, type BannerTexts } from "./LanguageBanner";
@@ -41,6 +42,7 @@ export async function RootDocument({ locale, children }: { locale: Locale; child
         <Header locale={locale} dict={dict} />
         <main id="main">{children}</main>
         <Footer locale={locale} dict={dict} />
+        <HashSectionOpener />
       </body>
     </html>
   );

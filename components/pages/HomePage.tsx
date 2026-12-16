@@ -7,53 +7,7 @@ import { localeInfo, localePath, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { adsense, donations, SITE_NAME, SITE_URL } from "@/lib/site";
 import type { ReactNode } from "react";
-
-/** Chevron that points down when closed and up when the parent <details> (class "group") is open. */
-function Chevron({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 20 20"
-      className={`h-5 w-5 shrink-0 text-accent transition-transform group-open:rotate-180 ${className}`}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-    >
-      <path d="m5 7.5 5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-/**
- * Independently collapsible content section (native <details>, closed by default).
- * The content stays in the server-rendered HTML; the heading lives inside <summary>, so the
- * toggle is keyboard accessible and screen readers announce its expanded/collapsed state.
- */
-function CollapsibleSection({
-  id,
-  heading,
-  children,
-  sectionId,
-}: {
-  id: string;
-  heading: string;
-  children: ReactNode;
-  sectionId?: string;
-}) {
-  return (
-    <section id={sectionId} aria-labelledby={id} className={sectionId ? "scroll-mt-20" : undefined}>
-      <details className="group">
-        <summary className="ix-text flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl py-1 [&::-webkit-details-marker]:hidden">
-          <h2 id={id} className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            {heading}
-          </h2>
-          <Chevron className="h-6 w-6" />
-        </summary>
-        {children}
-      </details>
-    </section>
-  );
-}
+import { Chevron, CollapsibleSection } from "@/components/content/Collapsible";
 
 /** Inserts line-break opportunities after "?" and before "&" in URL-like text, without changing the text. */
 function breakAtSeparators(text: string): ReactNode[] {
@@ -163,7 +117,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       <AdSlot client={adsense.client} slot={adsense.slotTool} label={dict.ads.label} />
 
       {/* ---------- Guide ---------- */}
-      <div id="guide" className="mx-auto mt-20 max-w-4xl scroll-mt-20 space-y-6 px-4 sm:px-6">
+      <div id="guide" data-open-on-hash="" className="mx-auto mt-20 max-w-4xl space-y-6 px-4 sm:px-6">
         <CollapsibleSection id="compare-heading" heading={c.comparison.heading}>
           <p className="mt-3 text-muted">{c.comparison.intro}</p>
           {/* One table on every screen size; on narrow screens the card scrolls horizontally. */}
