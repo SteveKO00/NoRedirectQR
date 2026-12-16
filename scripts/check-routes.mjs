@@ -62,6 +62,8 @@ for (const l of locales) {
       if (!text.includes(dict.hero.title)) fail(`${url} hero title not in HTML`);
       for (const item of dict.content.faq.items) if (!text.includes(item.q)) fail(`${url} FAQ q missing: ${item.q}`);
       if (!text.includes(dict.content.comparison.heading)) fail(`${url} comparison missing`);
+      if (!html.includes('id="guides"') || !text.includes(dict.content.guides.heading)) fail(`${url} Guides section missing`);
+      if (!html.includes(`href="${l === "en" ? "" : `/${l}`}/#guides"`)) fail(`${url} header Guides link missing`);
       // Collapsed content must still be in the initial HTML, and every <details> must start closed.
       for (const pt of dict.hero.points) if (!text.includes(pt)) fail(`${url} hero point missing: ${pt}`);
       for (const row of dict.content.comparison.rows) if (!text.includes(row[1])) fail(`${url} comparison row missing`);
@@ -144,8 +146,11 @@ for (const lp of landing) {
 {
   const en = await (await fetch(BASE + "/")).text();
   for (const lp of landing) if (!en.includes(`href="/${lp.slug}"`)) fail(`/ footer has no link to /${lp.slug}`);
+  // The home page's Guides section links to them in every locale; outside English the links are marked as English.
   const vi = await (await fetch(BASE + "/vi")).text();
-  if (landing.some((lp) => vi.includes(`href="/${lp.slug}"`))) fail("/vi links to English-only guides");
+  for (const lp of landing) if (![...vi.matchAll(/<a [^>]*>/g)].some((m) => m[0].includes(`href="/${lp.slug}"`) && m[0].includes('hrefLang="en"'))) fail(`/vi Guides link to /${lp.slug} missing or not marked hreflang=en`);
+  const viFooter = vi.slice(vi.lastIndexOf("<footer"));
+  if (landing.some((lp) => viFooter.includes(`href="/${lp.slug}"`))) fail("/vi footer links to English-only guides");
 }
 
 for (const href of internal) {

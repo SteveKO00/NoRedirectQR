@@ -46,8 +46,9 @@ on its own; the UI says so.
 - UTM: paragraphs and the example URL break only after `?` and before `&` (`<wbr>`); the example is a `<pre>` that
   scrolls horizontally if ever needed. No page-wide horizontal overflow at 320/375/390/430 px (e2e).
 - FAQ: the FAQ block opens to list the questions; each question then opens on its own (nested disclosure, owner's
-  request). Header links "Guide" and "FAQ" (any page) scroll just below the sticky header and open that block; FAQ
-  questions stay closed. The heading has no "?" ("Frequently asked questions"; owner's request, 2026-12-16).
+  request). Header links "Guides" and "FAQ" (any page) scroll just below the sticky header and open that block; FAQ
+  questions stay closed; the mobile menu closes after a tap. A collapsible "Guides" section above the FAQ links
+  to the four English guide pages (marked hreflang="en" on non-English pages). The heading has no "?" ("Frequently asked questions"; owner's request, 2026-12-16).
 - Donation section near the bottom (only when configured, see below).
 
 ## Donations

@@ -2,6 +2,12 @@
 
 Short records of non-obvious choices. Newest first.
 
+## 2026-12-16 — "Guides" nav and section
+The header link is plural ("Guides") because it now leads to a list of four guide pages, a collapsible section
+above the FAQ on every home page. It no longer opens the comparison and printing sections (owner's report). The
+guide pages are English only, so on other locales the links carry hreflang="en"/lang="en" and the intro says
+"(in English)". Heading and intro are in all 15 message files (machine-translated, needs review).
+
 ## 2026-12-16 — Header anchors open their section; one scroll offset
 "Guide" and "FAQ" landed 160 px below the header because `scroll-padding-top` on `html` and `scroll-mt-20` on the
 target were added together; the per-element margins were removed so only `scroll-padding-top: 5rem` applies. Targets

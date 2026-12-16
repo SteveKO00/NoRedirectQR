@@ -340,6 +340,10 @@
       ],
       "exampleLabel": "範例"
     },
+    "guides": {
+      "heading": "指南",
+      "intro": "關於永久、私密靜態 QR 碼的詳細指南（英文）。"
+    },
     "faq": {
       "heading": "常見問題",
       "items": [

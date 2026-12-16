@@ -340,6 +340,10 @@
       ],
       "exampleLabel": "示例"
     },
+    "guides": {
+      "heading": "指南",
+      "intro": "关于永久、私密静态二维码的详细指南（英文）。"
+    },
     "faq": {
       "heading": "常见问题",
       "items": [

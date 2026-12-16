@@ -340,6 +340,10 @@
       ],
       "exampleLabel": "Contoh"
     },
+    "guides": {
+      "heading": "Panduan",
+      "intro": "Panduan lengkap tentang kode QR statis yang permanen dan privat (dalam bahasa Inggris)."
+    },
     "faq": {
       "heading": "Pertanyaan umum",
       "items": [

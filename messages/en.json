@@ -15,7 +15,7 @@
   "nav": {
     "skip": "Skip to content",
     "generator": "Generator",
-    "guide": "Guide",
+    "guide": "Guides",
     "faq": "FAQ",
     "about": "About",
     "home": "Home",
@@ -339,6 +339,10 @@
         "If your URL already has a UTM parameter, choose whether to keep it or replace it. We only touch the query string and show a notice whenever something changes. Use consistent lowercase values so your reports group correctly, and remember that anyone can see these tags in the URL."
       ],
       "exampleLabel": "Example"
+    },
+    "guides": {
+      "heading": "Guides",
+      "intro": "In-depth guides to permanent, private static QR codes."
     },
     "faq": {
       "heading": "Frequently asked questions",

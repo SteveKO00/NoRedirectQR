@@ -596,12 +596,13 @@ if (process.env.NEXT_PUBLIC_PAYPAL_ME_HANDLE !== "off" && process.env.NEXT_PUBLI
 {
   for (const w of [1280, 390]) {
     const pn = await browser.newPage({ viewport: { width: w, height: 900 } });
-    for (const [start, hash] of [["/", "guide"], ["/", "faq"], ["/no-sign-up", "faq"], ["/vi", "faq"]]) {
+    for (const [start, hash] of [["/", "guides"], ["/", "faq"], ["/no-sign-up", "guides"], ["/no-sign-up", "faq"], ["/vi", "guides"], ["/vi", "faq"]]) {
       await pn.goto(BASE + start, { waitUntil: "networkidle" });
       if (w < 768) await pn.locator("header details summary").last().click();
       const prefix = start === "/vi" ? "/vi/" : "/";
       await pn.locator(`header nav a[href="${prefix}#${hash}"]`).filter({ visible: true }).first().click();
       await pn.waitForTimeout(1500);
+      if (w < 768) check(`${w}px ${start} → #${hash}: mobile menu closes after the tap`, !(await pn.locator("header details").last().evaluate((d) => d.open)));
       const r = await pn.evaluate((id) => {
         const el = document.getElementById(id);
         const top = el.getBoundingClientRect().top;
@@ -609,6 +610,11 @@ if (process.env.NEXT_PUBLIC_PAYPAL_ME_HANDLE !== "off" && process.env.NEXT_PUBLI
         const outer = [...el.querySelectorAll("details")].filter((d) => !el.contains(d.parentElement.closest("details")));
         return { top, header, outerOpen: outer.length > 0 && outer.every((d) => d.open), innerOpen: el.querySelectorAll("details details[open]").length };
       }, hash);
+      if (hash === "guides") {
+        const cards = await pn.locator("#guides a").filter({ visible: true }).count();
+        const compareOpen = await pn.evaluate(() => document.querySelector("#guide details")?.open ?? false);
+        check(`${w}px ${start} → #guides shows the 4 guide links, guide sections stay closed`, cards === 4 && !compareOpen, `cards=${cards}`);
+      }
       check(
         `${w}px ${start} → #${hash}: below the header, section opened, questions closed`,
         r.top >= r.header && r.top <= r.header + 40 && r.outerOpen && r.innerOpen === 0,

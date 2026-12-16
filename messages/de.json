@@ -15,7 +15,7 @@
   "nav": {
     "skip": "Zum Inhalt springen",
     "generator": "Generator",
-    "guide": "Anleitung",
+    "guide": "Anleitungen",
     "faq": "FAQ",
     "about": "Über uns",
     "home": "Startseite",
@@ -339,6 +339,10 @@
         "Enthält Ihre URL bereits einen UTM-Parameter, wählen Sie, ob der bestehende Wert erhalten oder ersetzt werden soll. Wir bearbeiten nur den Query-String und zeigen bei jeder Änderung einen Hinweis an. Verwenden Sie einheitliche Werte in Kleinbuchstaben, damit Berichte korrekt gruppiert werden, und denken Sie daran, dass jeder die Tags in der URL sehen kann."
       ],
       "exampleLabel": "Beispiel"
+    },
+    "guides": {
+      "heading": "Anleitungen",
+      "intro": "Ausführliche Anleitungen zu dauerhaften, privaten statischen QR-Codes (auf Englisch)."
     },
     "faq": {
       "heading": "Häufige Fragen",

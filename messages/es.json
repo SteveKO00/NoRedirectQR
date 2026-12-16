@@ -15,7 +15,7 @@
   "nav": {
     "skip": "Saltar al contenido",
     "generator": "Generador",
-    "guide": "Guía",
+    "guide": "Guías",
     "faq": "Preguntas",
     "about": "Acerca de",
     "home": "Inicio",
@@ -339,6 +339,10 @@
         "Si tu URL ya contiene un parámetro UTM, elige si quieres mantener el valor existente o sustituirlo. Solo modificamos la cadena de consulta y mostramos un aviso cada vez que algo cambia. Usa valores coherentes y en minúsculas para que los informes se agrupen bien, y recuerda que cualquiera puede ver las etiquetas en la URL."
       ],
       "exampleLabel": "Ejemplo"
+    },
+    "guides": {
+      "heading": "Guías",
+      "intro": "Guías detalladas sobre códigos QR estáticos permanentes y privados (en inglés)."
     },
     "faq": {
       "heading": "Preguntas frecuentes",

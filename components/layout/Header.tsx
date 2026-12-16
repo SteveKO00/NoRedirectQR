@@ -9,7 +9,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const home = localePath(locale);
   const links = [
     { href: `${home === "/" ? "" : home}/#generator`, label: dict.nav.generator },
-    { href: `${home === "/" ? "" : home}/#guide`, label: dict.nav.guide },
+    { href: `${home === "/" ? "" : home}/#guides`, label: dict.nav.guide },
     { href: `${home === "/" ? "" : home}/#faq`, label: dict.nav.faq },
     { href: localePath(locale, "about"), label: dict.nav.about },
   ];

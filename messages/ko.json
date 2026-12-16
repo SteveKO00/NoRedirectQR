@@ -340,6 +340,10 @@
       ],
       "exampleLabel": "예시"
     },
+    "guides": {
+      "heading": "가이드",
+      "intro": "영구적이고 비공개인 정적 QR 코드에 대한 자세한 가이드(영어)."
+    },
     "faq": {
       "heading": "자주 묻는 질문",
       "items": [

@@ -340,6 +340,10 @@
       ],
       "exampleLabel": "例"
     },
+    "guides": {
+      "heading": "ガイド",
+      "intro": "永続的でプライベートな静的QRコードの詳しいガイド（英語）。"
+    },
     "faq": {
       "heading": "よくある質問",
       "items": [

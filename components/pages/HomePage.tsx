@@ -3,7 +3,9 @@ import { JsonLd } from "@/components/content/JsonLd";
 import { GlowToggleCard } from "@/components/content/GlowToggleCard";
 import { DonationSection } from "@/components/donate/DonationSection";
 import { QrGenerator } from "@/components/generator/QrGenerator";
+import Link from "next/link";
 import { localeInfo, localePath, type Locale } from "@/lib/i18n/config";
+import { landingPages } from "@/lib/landing/pages";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { adsense, donations, SITE_NAME, SITE_URL } from "@/lib/site";
 import type { ReactNode } from "react";
@@ -117,7 +119,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       <AdSlot client={adsense.client} slot={adsense.slotTool} label={dict.ads.label} />
 
       {/* ---------- Guide ---------- */}
-      <div id="guide" data-open-on-hash="" className="mx-auto mt-20 max-w-4xl space-y-6 px-4 sm:px-6">
+      <div id="guide" className="mx-auto mt-20 max-w-4xl space-y-6 px-4 sm:px-6">
         <CollapsibleSection id="compare-heading" heading={c.comparison.heading}>
           <p className="mt-3 text-muted">{c.comparison.intro}</p>
           {/* One table on every screen size; on narrow screens the card scrolls horizontally. */}
@@ -219,6 +221,27 @@ export async function HomePage({ locale }: { locale: Locale }) {
               <code>{breakAtSeparators("https://example.com/menu?utm_source=flyer&utm_medium=qr&utm_campaign=spring_sale")}</code>
             </pre>
           </figure>
+        </CollapsibleSection>
+
+        {/* Links to the guide pages (English only, so non-English pages mark the links as English). */}
+        <CollapsibleSection id="guides-heading" heading={c.guides.heading} sectionId="guides">
+          <p className="mt-3 text-muted">{c.guides.intro}</p>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            {landingPages.map((p) => (
+              <li key={p.slug}>
+                <Link
+                  href={`/${p.slug}`}
+                  hrefLang={locale === "en" ? undefined : "en"}
+                  lang={locale === "en" ? undefined : "en"}
+                  dir="ltr"
+                  className="card glow-card block h-full p-4 text-start font-medium"
+                >
+                  {p.navLabel}
+                  <span className="mt-1 block text-sm font-normal text-muted">{p.lead}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </CollapsibleSection>
 
         {/* The FAQ block opens to show its questions; each question then opens on its own (owner's request). */}

@@ -340,6 +340,10 @@
       ],
       "exampleLabel": "Ví dụ"
     },
+    "guides": {
+      "heading": "Hướng dẫn",
+      "intro": "Hướng dẫn chi tiết về mã QR tĩnh vĩnh viễn và riêng tư (bằng tiếng Anh)."
+    },
     "faq": {
       "heading": "Câu hỏi thường gặp",
       "items": [
