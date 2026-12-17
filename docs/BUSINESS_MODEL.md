@@ -15,7 +15,7 @@ the owner and updates to the Privacy Policy and these docs.
 ## Costs (known)
 
 - Vercel: project on the owner's team; plan and limits are whatever that account has (not verified here).
-- Domain `noredirectqr.com`: owner's registrar.
+- Domain `noredirectqr.com`: bought by the owner at Cloudflare (price not recorded here).
 - Donations (only if enabled): a Postgres database. Neon's Free plan (per Neon docs at the time of writing: no credit
   card, 1 GB storage per project, compute suspended when limits are exceeded) is sufficient for this volume.
   **Not provisioned; needs the owner's approval.** PayPal charges its own transaction fees on donations; Telegram is

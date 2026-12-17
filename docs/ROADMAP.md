@@ -12,13 +12,14 @@
 
 ## Next — needs the owner
 
-1. Merge the branch into `main` (or set Vercel's production branch) and attach `noredirectqr.com`.
+1. Merge the branch into `main` (or set Vercel's production branch). `noredirectqr.com` is attached (2026-12-17,
+   DNS at Cloudflare, `www` redirects to the apex).
 2. Review machine translations (privacy, terms, donation copy first).
 3. Decide on donations: approve a database (e.g. Neon Free), create a PayPal app + webhook (sandbox first) and a
    Telegram bot, set env vars, run a real sandbox payment end to end, then switch to live.
    Or use the simpler PayPal.Me link mode.
 4. AdSense application once the site is public and has content.
-5. After attaching the domain: submit the sitemap in Google Search Console; after 4–8 weeks, translate the landing
+5. Submit the sitemap in Google Search Console; after 4–8 weeks, translate the landing
    pages that get impressions.
 
 ## Later (ideas, not committed)

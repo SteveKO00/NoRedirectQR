@@ -63,6 +63,10 @@ Tài liệu chính thức: https://vercel.com/docs/domains/working-with-domains/
 5. Kiểm tra: mở https://noredirectqr.com, https://noredirectqr.com/vi, https://noredirectqr.com/sitemap.xml,
    https://noredirectqr.com/robots.txt.
 
+**Trạng thái (17/12/2026):** đã làm. Tên miền mua ở Cloudflare (DNS ở Cloudflare). Trên Vercel: `noredirectqr.com` là
+tên miền chính, `www.noredirectqr.com` redirect 308 về đó. Ở Cloudflare: bản ghi A `@` và CNAME `www` theo giá trị Vercel
+hiển thị, để **DNS only** (đám mây xám) để Vercel tự cấp HTTPS. Vercel báo cấu hình DNS đúng cho cả hai.
+
 ---
 
 ## 3. AdSense — chuẩn bị
