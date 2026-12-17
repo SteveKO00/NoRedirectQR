@@ -17,7 +17,7 @@ Code đã chạy được, nhưng các thông tin sau **chỉ bạn mới cung c
 
 | Việc | Ở đâu | Ghi chú |
 | --- | --- | --- |
-| Tên người/đơn vị vận hành | biến `NEXT_PUBLIC_OPERATOR_NAME` | Hiện trong Chính sách quyền riêng tư và Điều khoản. Để trống thì hiển thị "the operator of noredirectqr.com". |
+| Tên người/đơn vị vận hành | `lib/site.ts` (mặc định `Mr.KO`, theo yêu cầu của bạn), có thể ghi đè bằng `NEXT_PUBLIC_OPERATOR_NAME` | Hiện ở trang About (mục "Who made NoRedirectQR", kèm link YouTube `youtube.com/mrkoyt`), Chính sách quyền riêng tư và Điều khoản. |
 | Email liên hệ công khai | `lib/site.ts` (mặc định `noredirectqr@gmail.com`), có thể ghi đè bằng `NEXT_PUBLIC_CONTACT_EMAIL` | Đã đặt theo email bạn cung cấp. Hãy đọc hộp thư này thường xuyên. |
 | Rà soát bản dịch | `messages/*.json` | 14 ngôn ngữ ngoài tiếng Anh được dịch bằng AI. **Cần người thông thạo rà soát**, nhất là trang Privacy và Terms. |
 | Rà soát nội dung pháp lý | `messages/en.json` → `privacy`, `terms` | Đây là bản nháp mô tả đúng tính năng hiện có, **không phải tư vấn pháp lý**. Chưa có điều khoản luật áp dụng/tòa án (governing law) vì phụ thuộc nơi bạn đăng ký. Nếu nhắm người dùng Đức, cân nhắc trang Impressum. Nên hỏi luật sư nếu có điều kiện. |
@@ -37,7 +37,7 @@ Tài liệu chính thức: https://vercel.com/docs/getting-started-with-vercel
 3. Framework Preset: **Next.js** (tự nhận). Giữ nguyên Build Command / Output Directory mặc định.
 4. Mở **Environment Variables** và thêm (có thể để trống những biến chưa có):
    - `NEXT_PUBLIC_SITE_URL` = `https://noredirectqr.com`
-   - `NEXT_PUBLIC_OPERATOR_NAME` = tên của bạn hoặc doanh nghiệp
+   - `NEXT_PUBLIC_OPERATOR_NAME` = không bắt buộc; để trống thì dùng `Mr.KO`
    - `NEXT_PUBLIC_CONTACT_EMAIL` = email liên hệ
    - Các biến AdSense: **để trống lúc này**, thêm ở bước 4.
 5. Bấm **Deploy**. Khi xong, Vercel cho một địa chỉ dạng `*.vercel.app` để kiểm tra.

@@ -9,7 +9,9 @@ function clean(value: string | undefined): string {
 
 export const SITE_NAME = "NoRedirectQR";
 
-export const SITE_URL = (clean(process.env.NEXT_PUBLIC_SITE_URL) || "https://noredirectqr.com").replace(/\/+$/, "");
+export const SITE_URL = (
+  clean(process.env.NEXT_PUBLIC_SITE_URL) || "https://noredirectqr.com"
+).replace(/\/+$/, "");
 
 /** Date the public content and legal pages were last revised (ISO). Update when you edit them. */
 export const CONTENT_LAST_UPDATED = "2026-12-15";
@@ -28,11 +30,17 @@ export const adsense = {
 /** Public contact address provided by the site owner. NEXT_PUBLIC_CONTACT_EMAIL overrides it. */
 export const DEFAULT_CONTACT_EMAIL = "noredirectqr@gmail.com";
 
-const email = clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL) || DEFAULT_CONTACT_EMAIL;
+const email =
+  clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL) || DEFAULT_CONTACT_EMAIL;
+
+/** Public name and channel provided by the site owner. NEXT_PUBLIC_OPERATOR_NAME overrides the name. */
+export const DEFAULT_OPERATOR_NAME = "Mr.KO";
+export const OWNER_YOUTUBE_URL = "https://www.youtube.com/mrkoyt";
 
 export const owner = {
-  /** Person or company operating the site, shown in legal pages when set. */
-  name: clean(process.env.NEXT_PUBLIC_OPERATOR_NAME),
+  /** Person or company operating the site, shown on the About page and in legal pages. */
+  name: clean(process.env.NEXT_PUBLIC_OPERATOR_NAME) || DEFAULT_OPERATOR_NAME,
+  youtube: OWNER_YOUTUBE_URL,
   contactEmail: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : "",
 };
 
@@ -41,7 +49,10 @@ const paypalClientId = clean(process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID);
 export const DEFAULT_PAYPAL_ME_HANDLE = "mrkopaypal";
 const paypalMeEnv = clean(process.env.NEXT_PUBLIC_PAYPAL_ME_HANDLE);
 // "off" hides the link; empty uses the owner's default handle.
-const paypalMe = paypalMeEnv === "off" ? "" : (paypalMeEnv || DEFAULT_PAYPAL_ME_HANDLE).replace(/^@/, "");
+const paypalMe =
+  paypalMeEnv === "off"
+    ? ""
+    : (paypalMeEnv || DEFAULT_PAYPAL_ME_HANDLE).replace(/^@/, "");
 
 /**
  * How the donation section is shown (decided at build time, public values only):
@@ -53,7 +64,8 @@ const paypalMe = paypalMeEnv === "off" ? "" : (paypalMeEnv || DEFAULT_PAYPAL_ME_
  */
 export const donations = {
   mode:
-    clean(process.env.NEXT_PUBLIC_DONATIONS_CHECKOUT) === "true" && /^[A-Za-z0-9_-]{20,200}$/.test(paypalClientId)
+    clean(process.env.NEXT_PUBLIC_DONATIONS_CHECKOUT) === "true" &&
+    /^[A-Za-z0-9_-]{20,200}$/.test(paypalClientId)
       ? ("checkout" as const)
       : /^[A-Za-z0-9]{1,20}$/.test(paypalMe)
         ? ("link" as const)
