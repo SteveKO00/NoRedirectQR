@@ -111,6 +111,9 @@ trong chính tài khoản và trang trợ giúp ở trên.
 4. Lấy publisher ID (xem mục c), thêm biến `NEXT_PUBLIC_ADSENSE_CLIENT` trên Vercel, **Redeploy**.
 5. Kiểm tra bằng trình duyệt: xem mã nguồn trang chủ (Ctrl+U) có `pagead2.googlesyndication.com` và thẻ meta;
    mở `/ads.txt` thấy dòng `google.com, pub-…, DIRECT, f08c47fec0942fa0`.
+**Trạng thái (17/12/2026):** `NEXT_PUBLIC_ADSENSE_CLIENT` đã đặt trên Vercel (chỉ Production) và Redeploy; đã kiểm tra
+trên `noredirectqr.com`: script AdSense, thẻ meta và `/ads.txt` đều có. Chưa có slot ID, chưa được duyệt.
+
 6. Quay lại AdSense, đánh dấu đã đặt code → **Verify** → **Request review**.
 7. Xét duyệt thường mất vài ngày đến vài tuần. Trong thời gian này **không cần tạo ad unit**, và không nên sửa lớn.
    Nếu bị từ chối, AdSense ghi lý do (ví dụ "Low value content", "Site down or unavailable", vi phạm chính sách);
