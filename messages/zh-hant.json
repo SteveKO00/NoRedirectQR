@@ -387,6 +387,14 @@
     "intro": "NoRedirectQR 是一個免費工具，用來建立直接包含你內容的靜態 QR 碼，不經過任何轉址服務。",
     "sections": [
       {
+        "title": "誰做了 NoRedirectQR",
+        "paragraphs": [
+          "NoRedirectQR 是 {operator} 的獨立專案。我做這個網站，是因為不想讓 QR 碼在 14 天免費試用後被鎖定。有些免費 QR Code 產生器會把自己的轉址連結放進 QR 碼裡，試用期一結束，已經印好的 QR 碼就無法使用了。",
+          "NoRedirectQR 正好相反：它是免費的靜態 QR Code 產生器，永久有效、免註冊。你的網址、Wi-Fi 資訊或名片會直接寫入 QR 碼，只要你的目標網站還在，QR 碼就能一直使用。",
+          "你也可以在 YouTube 上找到我：{youtube}"
+        ]
+      },
+      {
         "title": "它能做什麼",
         "paragraphs": [
           "你可以為網站連結（可選擇加入 UTM 標籤）、Wi-Fi 連線、純文字、電子郵件草稿與 vCard 聯絡人建立 QR 碼。你可以選擇顏色、碼點與定位眼樣式，加入 Logo，下載 PNG（512、1024 或 2048 px）或 SVG 檔案，或將圖片複製到剪貼簿。"

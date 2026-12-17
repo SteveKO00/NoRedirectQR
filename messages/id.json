@@ -387,6 +387,14 @@
     "intro": "NoRedirectQR adalah alat gratis untuk membuat kode QR statis yang berisi konten Anda secara langsung, tanpa melewati layanan pengalihan.",
     "sections": [
       {
+        "title": "Siapa pembuat NoRedirectQR",
+        "paragraphs": [
+          "NoRedirectQR adalah proyek independen dari {operator}. Saya membuatnya karena tidak ingin QR code terkunci setelah uji coba gratis 14 hari. Beberapa pembuat QR code gratis memasukkan link pengalihan milik mereka sendiri ke dalam kode, jadi saat masa uji coba berakhir, kode yang sudah dicetak berhenti berfungsi.",
+          "NoRedirectQR melakukan sebaliknya: ini adalah pembuat QR code gratis untuk QR code statis yang permanen dan tanpa daftar. Link, detail Wi-Fi, atau kartu kontak Anda langsung dimasukkan ke dalam kode, sehingga tetap berfungsi selama tujuan Anda masih ada.",
+          "Anda juga bisa menemukan saya di YouTube: {youtube}"
+        ]
+      },
+      {
         "title": "Apa yang dapat dilakukan",
         "paragraphs": [
           "Anda dapat membuat kode QR untuk tautan situs web (dengan tag UTM opsional), akses Wi-Fi, teks biasa, draf email, dan kontak vCard. Anda dapat memilih warna, gaya titik dan mata, menambahkan logo, serta mengunduh file PNG (512, 1024, atau 2048 px) atau SVG, atau menyalin gambar ke papan klip."

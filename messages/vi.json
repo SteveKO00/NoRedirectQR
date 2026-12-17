@@ -387,6 +387,14 @@
     "intro": "NoRedirectQR là công cụ miễn phí để tạo mã QR tĩnh chứa trực tiếp nội dung của bạn, không đi qua dịch vụ chuyển hướng nào.",
     "sections": [
       {
+        "title": "Ai làm NoRedirectQR",
+        "paragraphs": [
+          "NoRedirectQR là dự án độc lập của {operator}. Tôi làm trang này vì không muốn mã QR bị khóa sau 14 ngày dùng thử miễn phí. Một số trang tạo mã QR miễn phí đặt link chuyển hướng của chính họ vào mã, nên khi hết thời gian dùng thử, mã đã in ra sẽ ngừng hoạt động.",
+          "NoRedirectQR làm ngược lại: đây là công cụ tạo mã QR tĩnh miễn phí, không hết hạn và không cần đăng ký. Link, thông tin Wi-Fi hay danh thiếp của bạn được ghi thẳng vào mã, nên mã còn dùng được chừng nào trang đích của bạn còn hoạt động.",
+          "Bạn cũng có thể tìm tôi trên YouTube: {youtube}"
+        ]
+      },
+      {
         "title": "Công cụ làm được gì",
         "paragraphs": [
           "Bạn có thể tạo mã QR cho liên kết website (kèm thẻ UTM tùy chọn), truy cập Wi-Fi, văn bản, thư email nháp và danh thiếp vCard. Bạn có thể chọn màu, kiểu chấm và kiểu mắt, thêm logo, tải tệp PNG (512, 1024 hoặc 2048 px) hoặc SVG, hoặc sao chép ảnh vào bộ nhớ tạm."

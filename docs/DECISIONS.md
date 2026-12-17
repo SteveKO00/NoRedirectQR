@@ -2,6 +2,13 @@
 
 Short records of non-obvious choices. Newest first.
 
+## 2026-12-17 — About page names the maker
+The owner asked to be shown as "Mr.KO" with the YouTube channel `youtube.com/mrkoyt`, and to explain why the site
+exists: they did not want QR codes locked after a 14-day free trial. The About page opens with a "Who made
+NoRedirectQR" section in all 15 locales (non-English machine-assisted) and carries AboutPage/Person JSON-LD.
+`DEFAULT_OPERATOR_NAME` in `lib/site.ts` also fills the operator in Privacy and Terms; `NEXT_PUBLIC_OPERATOR_NAME`
+overrides it. The copy says "some" generators, names none, and makes no claim beyond the owner's reason.
+
 ## 2026-12-16 — Localized home titles and H1 use market search phrasing
 The 14 non-English `meta.homeTitle`, `meta.homeDescription` and `hero.title` values were literal translations of
 "static / no redirect". They now use the phrasing people type in each market (e.g. vi "tạo mã QR miễn phí, không

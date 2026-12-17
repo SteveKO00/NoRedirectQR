@@ -1,8 +1,9 @@
+import { JsonLd } from "@/components/content/JsonLd";
 import { RichText } from "@/components/content/RichText";
-import { localeInfo, type Locale } from "@/lib/i18n/config";
+import { localeInfo, localePath, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { format } from "@/lib/i18n/format";
-import { CONTENT_LAST_UPDATED, owner } from "@/lib/site";
+import { CONTENT_LAST_UPDATED, owner, SITE_NAME, SITE_URL } from "@/lib/site";
 
 interface Section {
   title: string;
@@ -11,7 +12,15 @@ interface Section {
   after?: string;
 }
 
-function PageShell({ title, intro, children }: { title: string; intro?: string; children: React.ReactNode }) {
+function PageShell({
+  title,
+  intro,
+  children,
+}: {
+  title: string;
+  intro?: string;
+  children: React.ReactNode;
+}) {
   return (
     <article className="mx-auto max-w-3xl px-4 pt-12 sm:px-6 sm:pt-16">
       <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
@@ -21,7 +30,13 @@ function PageShell({ title, intro, children }: { title: string; intro?: string; 
   );
 }
 
-function Sections({ sections, vars }: { sections: Section[]; vars: Record<string, string> }) {
+function Sections({
+  sections,
+  vars,
+}: {
+  sections: Section[];
+  vars: Record<string, string>;
+}) {
   return (
     <>
       {sections.map((s) => (
@@ -53,20 +68,44 @@ function Sections({ sections, vars }: { sections: Section[]; vars: Record<string
 function legalVars(dict: Awaited<ReturnType<typeof getDictionary>>) {
   return {
     operator: owner.name || dict.legal.operatorFallback,
-    contact: owner.contactEmail ? format(dict.legal.contactEmail, { email: owner.contactEmail }) : dict.legal.contactMissing,
+    youtube: owner.youtube,
+    contact: owner.contactEmail
+      ? format(dict.legal.contactEmail, { email: owner.contactEmail })
+      : dict.legal.contactMissing,
   };
 }
 
 function formatDate(locale: Locale) {
-  return new Intl.DateTimeFormat(localeInfo[locale].tag, { dateStyle: "long", timeZone: "UTC" }).format(
-    new Date(`${CONTENT_LAST_UPDATED}T00:00:00Z`),
-  );
+  return new Intl.DateTimeFormat(localeInfo[locale].tag, {
+    dateStyle: "long",
+    timeZone: "UTC",
+  }).format(new Date(`${CONTENT_LAST_UPDATED}T00:00:00Z`));
 }
 
 export async function AboutPage({ locale }: { locale: Locale }) {
   const dict = await getDictionary(locale);
+  const person = {
+    "@type": "Person",
+    name: owner.name,
+    url: owner.youtube,
+    sameAs: [owner.youtube],
+  };
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: dict.about.heading,
+    url: `${SITE_URL}${localePath(locale, "about")}`,
+    inLanguage: localeInfo[locale].tag,
+    mainEntity: {
+      "@type": "WebSite",
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      creator: person,
+    },
+  };
   return (
     <PageShell title={dict.about.heading} intro={dict.about.intro}>
+      <JsonLd data={structuredData} />
       <Sections sections={dict.about.sections} vars={legalVars(dict)} />
     </PageShell>
   );
@@ -80,7 +119,11 @@ export async function ContactPage({ locale }: { locale: Locale }) {
         {owner.contactEmail ? (
           <p>
             <span className="font-medium">{dict.contact.emailLabel}: </span>
-            <a href={`mailto:${owner.contactEmail}`} className="text-accent underline underline-offset-2" dir="ltr">
+            <a
+              href={`mailto:${owner.contactEmail}`}
+              className="text-accent underline underline-offset-2"
+              dir="ltr"
+            >
               {owner.contactEmail}
             </a>
           </p>
@@ -93,16 +136,26 @@ export async function ContactPage({ locale }: { locale: Locale }) {
   );
 }
 
-export async function LegalPage({ locale, kind }: { locale: Locale; kind: "privacy" | "terms" }) {
+export async function LegalPage({
+  locale,
+  kind,
+}: {
+  locale: Locale;
+  kind: "privacy" | "terms";
+}) {
   const dict = await getDictionary(locale);
   const doc = dict[kind];
   const vars = legalVars(dict);
   return (
     <PageShell title={doc.heading}>
       <div className="-mt-6 space-y-3">
-        <p className="text-sm text-muted">{format(dict.legal.updated, { date: formatDate(locale) })}</p>
+        <p className="text-sm text-muted">
+          {format(dict.legal.updated, { date: formatDate(locale) })}
+        </p>
         {dict.legal.translationNote && locale !== "en" ? (
-          <p className="rounded-lg bg-soft px-3 py-2 text-sm text-muted">{dict.legal.translationNote}</p>
+          <p className="rounded-lg bg-soft px-3 py-2 text-sm text-muted">
+            {dict.legal.translationNote}
+          </p>
         ) : null}
         <p className="text-lg">{format(doc.intro, vars)}</p>
       </div>

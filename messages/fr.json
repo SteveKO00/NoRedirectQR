@@ -387,6 +387,14 @@
     "intro": "NoRedirectQR est un outil gratuit pour créer des QR codes statiques qui contiennent directement votre contenu, sans passer par un service de redirection.",
     "sections": [
       {
+        "title": "Qui a créé NoRedirectQR",
+        "paragraphs": [
+          "NoRedirectQR est un projet indépendant de {operator}. Je l'ai créé parce que je ne voulais pas de QR codes bloqués après un essai gratuit de 14 jours. Certains générateurs de QR code gratuits placent leur propre lien de redirection dans le code : quand l'essai se termine, un code déjà imprimé cesse de fonctionner.",
+          "NoRedirectQR fait l'inverse : c'est un générateur de QR code gratuit pour des QR codes statiques, permanents et sans inscription. Votre lien, vos identifiants Wi-Fi ou votre carte de contact sont inscrits directement dans le code, qui fonctionne tant que votre destination existe.",
+          "Vous pouvez aussi me retrouver sur YouTube : {youtube}"
+        ]
+      },
+      {
         "title": "Ce qu'il fait",
         "paragraphs": [
           "Vous pouvez créer des QR codes pour des liens web (avec balises UTM facultatives), un accès Wi-Fi, du texte, des brouillons d'e-mail et des contacts vCard. Vous pouvez choisir les couleurs, le style des points et des yeux, ajouter un logo et télécharger des fichiers PNG (512, 1024 ou 2048 px) ou SVG, ou copier l'image dans le presse-papiers."

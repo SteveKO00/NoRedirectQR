@@ -66,7 +66,7 @@ Set `BASE_URL` to test another server (default `http://localhost:3000`).
 | Variable | Purpose | When empty |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical origin for canonical/hreflang/sitemap/OG | `https://noredirectqr.com` |
-| `NEXT_PUBLIC_OPERATOR_NAME` | Operator name in Privacy Policy and Terms | Generic "the operator of noredirectqr.com" |
+| `NEXT_PUBLIC_OPERATOR_NAME` | Operator name on the About page, Privacy Policy and Terms | `Mr.KO` (owner-provided default in `lib/site.ts`) |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Public contact email (Contact + legal pages) | `noredirectqr@gmail.com` |
 | `NEXT_PUBLIC_ADSENSE_CLIENT` | AdSense publisher ID `ca-pub-…` | No AdSense script, meta tag or ads.txt |
 | `NEXT_PUBLIC_ADSENSE_SLOT_TOOL` | Ad unit below the generator | Slot not rendered |
