@@ -311,6 +311,26 @@ if (process.env.DONATIONS_ENABLED !== "true") {
       fail(`${method} ${url} expected 503 while disabled, got ${res.status}`);
   }
 }
+const securityTxt = await fetch(BASE + "/.well-known/security.txt");
+const securityBody = await securityTxt.text();
+if (securityTxt.status !== 200)
+  fail(`security.txt status ${securityTxt.status}`);
+if (!/^Contact: mailto:\S+@\S+$/m.test(securityBody))
+  fail("security.txt missing Contact");
+const expiresMatch = securityBody.match(/^Expires: (\S+)$/m);
+const expiresAt = expiresMatch ? Date.parse(expiresMatch[1]) : NaN;
+if (!(expiresAt > Date.now() && expiresAt < Date.now() + 366 * 86_400_000))
+  fail("security.txt Expires missing or not within a year");
+if (!securityBody.includes(`Canonical: ${SITE}/.well-known/security.txt`))
+  fail("security.txt Canonical");
+const hsts =
+  (await fetch(BASE + "/")).headers.get("strict-transport-security") || "";
+if (
+  !/max-age=\d{8,}/.test(hsts) ||
+  !hsts.includes("includeSubDomains") ||
+  hsts.includes("preload")
+)
+  fail(`HSTS header "${hsts}"`);
 await expectStatus(
   "/ads.txt",
   process.env.NEXT_PUBLIC_ADSENSE_CLIENT ? 200 : 404,

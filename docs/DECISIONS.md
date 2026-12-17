@@ -2,6 +2,15 @@
 
 Short records of non-obvious choices. Newest first.
 
+## 2026-12-17 — security.txt and HSTS includeSubDomains
+After an outside audit: `/.well-known/security.txt` (RFC 9116) lists the public contact email; its `Expires` is fixed
+at build time to 360 days ahead, so any production deploy within a year keeps it valid. `next.config.ts` sends
+`Strict-Transport-Security: max-age=63072000; includeSubDomains` (Vercel's default lacks includeSubDomains); no
+`preload`, because leaving the preload list is slow. Not done on purpose: a Content-Security-Policy (AdSense loads
+from many Google hosts and a strict policy would break ads; the site has no login or form that posts data) and
+COOP/CORP. The audit's "no CMP" finding was a false positive: Google's EU consent message loads through the AdSense
+script and is shown only to EEA/UK/Swiss visitors.
+
 ## 2026-12-17 — About page names the maker
 The owner asked to be shown as "Mr.KO" with the YouTube channel `youtube.com/mrkoyt`, and to explain why the site
 exists: they did not want QR codes locked after a 14-day free trial. The About page opens with a "Who made
