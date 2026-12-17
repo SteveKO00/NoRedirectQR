@@ -1,0 +1,594 @@
+{
+  "meta": {
+    "homeTitle": "QR-Code-Generator: kostenlos & dauerhaft | NoRedirectQR",
+    "homeDescription": "Kostenlose QR-Codes ohne Ablaufdatum für Links, WLAN und vCard. Ohne Anmeldung, ohne Wasserzeichen, ohne Weiterleitung – direkt im Browser erstellt.",
+    "aboutTitle": "Über NoRedirectQR",
+    "aboutDescription": "Was NoRedirectQR macht, wie QR-Codes in Ihrem Browser erzeugt werden und welche Grenzen statische QR-Codes haben.",
+    "contactTitle": "Kontakt",
+    "contactDescription": "So erreichen Sie das Team hinter NoRedirectQR.",
+    "privacyTitle": "Datenschutzerklärung",
+    "privacyDescription": "Wie NoRedirectQR mit QR-Inhalten, auf Ihrem Gerät gespeicherten Daten, Hosting-Protokollen und Werbung umgeht.",
+    "termsTitle": "Nutzungsbedingungen",
+    "termsDescription": "Die Bedingungen für die Nutzung des kostenlosen Generators für statische QR-Codes NoRedirectQR.",
+    "notFoundTitle": "Seite nicht gefunden"
+  },
+  "nav": {
+    "skip": "Zum Inhalt springen",
+    "generator": "Generator",
+    "guide": "Anleitungen",
+    "faq": "FAQ",
+    "about": "Über uns",
+    "home": "Startseite",
+    "menu": "Menü",
+    "language": "Sprache",
+    "themeToDark": "Zum dunklen Modus wechseln",
+    "themeToLight": "Zum hellen Modus wechseln",
+    "mainNav": "Hauptnavigation"
+  },
+  "langBanner": {
+    "text": "Diese Seite ist auch auf {language} verfügbar.",
+    "switch": "Wechseln",
+    "dismiss": "Schließen"
+  },
+  "hero": {
+    "eyebrow": "Kostenlos · Ohne Anmeldung · Läuft im Browser",
+    "title": "QR-Code kostenlos erstellen. Dauerhaft, ohne Anmeldung.",
+    "tagline": "Ihr Link wird direkt in den Code geschrieben: kein Kurzlink dazwischen, kein Ablaufdatum, kein Konto.",
+    "points": [
+      "Direkte Kodierung. Ihre URL, Ihre WLAN-Daten oder Ihr Text stehen im Code selbst, nie hinter einem NoRedirectQR-Kurzlink.",
+      "Kein Ablaufdatum. Wir legen kein Enddatum fest, und hinter dem Code steht kein Dienst, der abgeschaltet werden könnte.",
+      "Datenschutz von Grund auf. Codes werden in Ihrem Browser erzeugt. Ohne Anmeldung, ohne Wasserzeichen, ohne Kosten."
+    ],
+    "cta": "QR-Code erstellen",
+    "caveat": "Hinweis: Eine Website, die Sie codieren, kann selbst weiterleiten, sich ändern oder offline gehen. Wir versprechen nur, dass wir keine eigene Weiterleitung hinzufügen."
+  },
+  "generator": {
+    "heading": "Ihren QR-Code erstellen",
+    "typeLabel": "Was soll der QR-Code enthalten?",
+    "types": {
+      "url": "URL / Link",
+      "wifi": "WLAN",
+      "text": "Text",
+      "email": "E-Mail",
+      "vcard": "vCard"
+    },
+    "url": {
+      "label": "Website-URL",
+      "placeholder": "https://example.com/seite",
+      "help": "Wird genau so kodiert, wie eingegeben. Fehlt https://, wird es ergänzt.",
+      "utmToggle": "UTM-Kampagnenparameter hinzufügen",
+      "utmHelp": "Mit UTM-Tags können Analysetools auf Ihrer eigenen Website Besuche diesem QR-Code zuordnen. Scans zählen sie selbst nicht.",
+      "source": "utm_source",
+      "sourcePlaceholder": "z. B. flyer",
+      "medium": "utm_medium",
+      "mediumPlaceholder": "z. B. qr",
+      "campaign": "utm_campaign",
+      "campaignPlaceholder": "z. B. fruehjahrsaktion",
+      "modeLabel": "Wenn die URL diesen Parameter bereits enthält",
+      "modeKeep": "Bestehenden Wert behalten",
+      "modeReplace": "Durch meinen ersetzen",
+      "modeHelp": "Nur der Query-String wird bearbeitet. Andere Parameter, das #Fragment und nicht lateinische Zeichen bleiben so, wie Sie sie eingegeben haben."
+    },
+    "wifi": {
+      "ssid": "Netzwerkname (SSID)",
+      "password": "Passwort",
+      "encryption": "Sicherheit",
+      "wpa": "WPA / WPA2 / WPA3",
+      "wep": "WEP (veraltet)",
+      "none": "Keine (offenes Netzwerk)",
+      "hidden": "Verstecktes Netzwerk",
+      "show": "Anzeigen",
+      "hide": "Verbergen",
+      "help": "Das Passwort steht im QR-Code selbst – wer den Code sehen kann, kann es lesen.",
+      "escapeInfo": "Sonderzeichen wie ; , : \\ und \" werden automatisch maskiert."
+    },
+    "text": {
+      "label": "Text",
+      "placeholder": "Beliebigen Text eingeben…"
+    },
+    "email": {
+      "to": "E-Mail-Adresse des Empfängers",
+      "subject": "Betreff (optional)",
+      "body": "Nachricht (optional)",
+      "help": "Erstellt einen mailto:-Link, der einen neuen E-Mail-Entwurf öffnet. Es wird nichts automatisch gesendet."
+    },
+    "vcard": {
+      "firstName": "Vorname",
+      "lastName": "Nachname",
+      "organization": "Organisation",
+      "jobTitle": "Position",
+      "phone": "Telefon",
+      "email": "E-Mail",
+      "website": "Website",
+      "address": "Adresse",
+      "note": "Notiz",
+      "help": "Erstellt einen vCard-3.0-Kontakt. Weniger Felder ergeben einen einfacheren Code, der sich leichter scannen lässt."
+    },
+    "customize": {
+      "heading": "Anpassen",
+      "colors": "Farben",
+      "fg": "Code-Farbe",
+      "bg": "Hintergrund",
+      "swap": "Farben tauschen",
+      "reset": "Stil zurücksetzen",
+      "dots": "Punktstil",
+      "dotTypes": {
+        "square": "Quadratisch",
+        "rounded": "Abgerundet",
+        "extra-rounded": "Stark abgerundet",
+        "dots": "Punkte",
+        "classy": "Elegant",
+        "classy-rounded": "Elegant abgerundet"
+      },
+      "eyeFrame": "Augenrahmen",
+      "eyeCenter": "Augenmitte",
+      "eyeFrameTypes": {
+        "square": "Quadratisch",
+        "extra-rounded": "Abgerundet",
+        "dot": "Kreis"
+      },
+      "eyeCenterTypes": {
+        "square": "Quadratisch",
+        "dot": "Kreis"
+      },
+      "ecl": "Fehlerkorrektur",
+      "eclOptions": {
+        "L": "L – ca. 7 %",
+        "M": "M – ca. 15 %",
+        "Q": "Q – ca. 25 %",
+        "H": "H – ca. 30 %"
+      },
+      "eclHelp": "Höhere Stufen verkraften mehr Beschädigung, machen den Code aber dichter.",
+      "eclLocked": "Stufe H wird automatisch gewählt, solange ein Logo eingefügt ist. Sie verbessert die Fehlertoleranz, garantiert aber nicht, dass der Code lesbar ist.",
+      "logo": "Logo",
+      "logoUpload": "Logo hochladen",
+      "logoRemove": "Logo entfernen",
+      "logoHelp": "PNG, JPG, WebP, GIF oder SVG, bis 5 MB. Wird im Browser verarbeitet, nie hochgeladen.",
+      "logoInfo": "Das Logo wird mit freiem Rand mittig platziert und verdeckt nie die drei Eckmarkierungen.",
+      "logoSize": "Logogröße",
+      "logoSizes": {
+        "small": "Klein",
+        "medium": "Mittel",
+        "large": "Groß"
+      }
+    },
+    "preview": {
+      "heading": "Vorschau",
+      "empty": "Geben Sie einen Inhalt ein, um Ihren QR-Code zu erzeugen.",
+      "alt": "Vorschau des QR-Codes",
+      "contentHeading": "Genauer Inhalt dieses QR-Codes",
+      "bytes": "{bytes} von {max} Bytes belegt",
+      "scanReminder": "Vor dem Drucken immer mit mehreren Smartphones testen.",
+      "rendering": "Wird aktualisiert…"
+    },
+    "export": {
+      "heading": "Herunterladen",
+      "size": "PNG-Größe",
+      "png": "PNG herunterladen",
+      "svg": "SVG herunterladen",
+      "copy": "Bild kopieren",
+      "svgNote": "SVG ist ein Vektorformat und ideal für den Druck. Ein Logo wird als PNG-Bild in die SVG-Datei eingebettet; manche ältere Editoren oder Plotter zeigen eingebettete Bilder nicht an.",
+      "quickPng": "PNG herunterladen ({size} px)"
+    },
+    "status": {
+      "downloaded": "{file} heruntergeladen.",
+      "copied": "QR-Bild in die Zwischenablage kopiert.",
+      "copyUnsupported": "Ihr Browser erlaubt das Kopieren von Bildern nicht. Bitte verwenden Sie „PNG herunterladen“.",
+      "copyFailed": "Kopieren fehlgeschlagen. Ihr Browser hat den Zugriff auf die Zwischenablage möglicherweise blockiert – versuchen Sie „PNG herunterladen“.",
+      "downloadFailed": "Die Datei konnte nicht erstellt werden. Versuchen Sie es erneut oder wählen Sie eine kleinere Größe.",
+      "renderFailed": "Der QR-Code konnte nicht gezeichnet werden. Kürzen Sie den Inhalt oder entfernen Sie das Logo.",
+      "nothing": "Geben Sie zuerst einen gültigen Inhalt ein."
+    },
+    "messages": {
+      "urlSpaces": "URLs dürfen keine Leerzeichen enthalten. Entfernen Sie sie oder codieren Sie sie als %20.",
+      "urlBlockedScheme": "Links, die mit „{scheme}:“ beginnen, sind aus Sicherheitsgründen nicht erlaubt.",
+      "urlSchemeAdded": "https:// wurde vor Ihrer Adresse ergänzt. Prüfen Sie, ob die Website HTTPS unterstützt.",
+      "urlInvalid": "Das sieht nicht nach einer gültigen URL aus.",
+      "urlNoDot": "Die Adresse hat keine Domain-Endung (wie .com). Prüfen Sie sie auf Tippfehler.",
+      "urlHttp": "Dieser Link verwendet http:// statt https://. Manche Browser zeigen Warnungen für unsichere Websites an.",
+      "urlNonHttp": "Dies ist ein „{scheme}:“-Link, keine Webseite. Nicht jede Scanner-App unterstützt ihn.",
+      "utmNotApplied": "UTM-Parameter können nur an http://- oder https://-Links angehängt werden und wurden daher nicht hinzugefügt.",
+      "utmKept": "{param} ist in Ihrer URL bereits vorhanden. Der bestehende Wert wurde beibehalten.",
+      "utmReplaced": "{param} war in Ihrer URL bereits vorhanden und wurde durch Ihren Wert ersetzt.",
+      "wifiSsidLong": "WLAN-Namen sind normalerweise höchstens 32 Bytes lang. Prüfen Sie die SSID.",
+      "wifiPasswordRequired": "Geben Sie das WLAN-Passwort ein oder wählen Sie „Keine“ für ein offenes Netzwerk.",
+      "wifiWpaLength": "WPA-Passwörter haben normalerweise 8–63 Zeichen. Prüfen Sie das Passwort.",
+      "wifiWep": "WEP ist veraltet und unsicher. Verwenden Sie WPA2 oder WPA3, wenn Ihr Router das unterstützt.",
+      "wifiWhitespace": "Netzwerkname oder Passwort beginnt oder endet mit einem Leerzeichen. Es bleibt wie eingegeben erhalten – prüfen Sie, ob das beabsichtigt ist.",
+      "emailInvalid": "Geben Sie eine gültige E-Mail-Adresse für den Empfänger ein.",
+      "vcardNameRequired": "Geben Sie einen Namen oder eine Organisation ein.",
+      "vcardEmailInvalid": "Die E-Mail-Adresse scheint ungültig zu sein. Sie wird trotzdem wie eingegeben übernommen.",
+      "tooLong": "Zu viel Inhalt: {bytes} Bytes, bei dieser Fehlerkorrekturstufe sind maximal {max} möglich. Kürzen Sie den Inhalt oder wählen Sie eine niedrigere Stufe.",
+      "dense": "Der Inhalt ist lang ({bytes} Bytes), daher ist der Code sehr dicht. Drucken Sie ihn größer und testen Sie sorgfältig.",
+      "contrastVeryLow": "Der Kontrast ist sehr gering ({ratio}:1). Viele Smartphones können diesen Code nicht scannen.",
+      "contrastLow": "Der Kontrast ist gering ({ratio}:1). Eine dunklere Code-Farbe oder ein hellerer Hintergrund lässt sich zuverlässiger scannen.",
+      "inverted": "Der Code ist heller als sein Hintergrund. Manche Scanner können invertierte Codes nicht lesen – dunkel auf hell ist am sichersten.",
+      "logoAndStyle": "Ein Logo in Kombination mit dekorativen Punkten verringert die Lesbarkeit. Testen Sie das Scannen sorgfältig.",
+      "logoType": "Dateityp nicht unterstützt. Verwenden Sie PNG, JPG, WebP, GIF oder SVG.",
+      "logoTooLarge": "Die Logodatei ist größer als 5 MB.",
+      "logoLoad": "Das Logo konnte nicht gelesen werden. Versuchen Sie ein anderes Bild."
+    },
+    "moreInfo": "Weitere Informationen"
+  },
+  "history": {
+    "heading": "Verlauf auf diesem Gerät",
+    "enable": "Meine letzten 10 QR-Codes in diesem Browser speichern",
+    "description": "Standardmäßig aus. Wenn aktiviert, wird ein QR-Code gespeichert, sobald Sie ihn herunterladen oder kopieren. Die Daten bleiben im lokalen Speicher dieses Browsers und werden nie an uns gesendet. Beim Ausschalten des Verlaufs werden die gespeicherten Einträge gelöscht.",
+    "descriptionShort": "Standardmäßig aus. Nur in diesem Browser gespeichert, nie an uns gesendet.",
+    "sharedWarning": "Jede Person, die diesen Browser oder dieses Geräteprofil nutzt, kann gespeicherte Einträge sehen.",
+    "saveSecrets": "Auch WLAN-Passwörter speichern",
+    "saveSecretsHelp": "Standardmäßig aus. WLAN-Passwörter werden unverschlüsselt im lokalen Speicher abgelegt. Aktivieren Sie dies nur auf einem privaten Gerät.",
+    "empty": "Noch keine QR-Codes gespeichert.",
+    "load": "Laden",
+    "delete": "Löschen",
+    "clearAll": "Alle löschen",
+    "clearConfirm": "Alle gespeicherten QR-Codes aus diesem Browser löschen?",
+    "storageFull": "Der Browserspeicher ist voll, daher wurde dieser QR-Code nicht gespeichert. Löschen Sie einige Einträge und versuchen Sie es erneut.",
+    "unavailable": "Lokaler Speicher ist in diesem Browser nicht verfügbar (z. B. in manchen privaten Modi), daher kann der Verlauf nicht genutzt werden.",
+    "logoNotSaved": "Logo nicht gespeichert (zu groß)",
+    "passwordNotSaved": "Passwort nicht gespeichert",
+    "loaded": "Aus dem Verlauf geladen.",
+    "listLabel": "Gespeicherte QR-Codes"
+  },
+  "ads": {
+    "label": "Anzeige"
+  },
+  "donate": {
+    "heading": "NoRedirectQR unterstützen",
+    "text": "NoRedirectQR ist ein unabhängiges Projekt: kostenlos, ohne Konto und ohne Bezahlversion. Wenn es Ihnen Zeit gespart hat, hilft eine kleine Spende, Hosting und weitere Verbesserungen zu finanzieren. Sie ist völlig freiwillig, und alle Funktionen bleiben so oder so kostenlos.",
+    "amountLabel": "Betrag (USD)",
+    "customLabel": "Anderer Betrag",
+    "start": "Mit PayPal spenden",
+    "loading": "PayPal wird geladen …",
+    "processing": "Ihre Zahlung wird bei PayPal bestätigt …",
+    "completed": "Danke, dass Sie NoRedirectQR unterstützen.",
+    "pending": "PayPal meldet diese Zahlung als ausstehend, daher ist sie noch nicht bestätigt. Auf dieser Seite müssen Sie nichts weiter tun.",
+    "failed": "Die Zahlung wurde nicht abgeschlossen, daher wurde keine Spende erfasst.",
+    "cancelled": "Zahlung abgebrochen. Es wurde keine Spende getätigt.",
+    "unverified": "Wir konnten diese Zahlung nicht bestätigen. Falls Ihnen ein Betrag belastet wurde, kontaktieren Sie uns bitte mit der PayPal-Transaktions-ID.",
+    "unknown": "Der Zahlungsstatus ist noch nicht verfügbar. Bitte prüfen Sie Ihr PayPal-Konto; auf dieser Seite wurde keine Spende bestätigt.",
+    "error": "PayPal konnte nicht geladen werden oder die Anfrage ist fehlgeschlagen. Bitte versuchen Sie es später erneut.",
+    "invalidAmount": "Geben Sie einen Betrag zwischen {min} und {max} USD ein.",
+    "linkButton": "Über PayPal spenden",
+    "linkNote": "Öffnet PayPal in einem neuen Tab. Die Zahlung erfolgt vollständig bei PayPal; diese Website sieht deine Zahlungsdaten nicht.",
+    "linkThanks": "Falls Sie gespendet haben: vielen Dank. Sie helfen dabei, NoRedirectQR für alle kostenlos zu halten.",
+    "processorNote": "Zahlungen werden von PayPal abgewickelt. Das PayPal-Skript wird erst geladen, nachdem Sie auf den Spenden-Button geklickt haben."
+  },
+  "content": {
+    "comparison": {
+      "heading": "Statische und dynamische QR-Codes im Vergleich",
+      "intro": "Beide Arten sind nützlich. Der Unterschied liegt darin, wo die Informationen gespeichert sind und von wem Sie nach dem Druck abhängen.",
+      "headers": [
+        "",
+        "Statischer QR-Code (dieses Tool)",
+        "Dynamischer QR-Code"
+      ],
+      "rows": [
+        [
+          "Wo die Daten liegen",
+          "Im Code selbst",
+          "Auf dem Server des Anbieters; der Code enthält einen Kurzlink, der Besucher weiterleitet"
+        ],
+        [
+          "Nach dem Druck ändern",
+          "Nicht möglich – neu drucken",
+          "Meist über ein Dashboard möglich"
+        ],
+        [
+          "Abhängigkeit von Dritten",
+          "Nach dem Download keine Abhängigkeit vom Generator",
+          "Funktioniert, solange der Dienst des Anbieters und Ihr Konto aktiv sind"
+        ],
+        [
+          "Scan-Statistiken",
+          "Nicht integriert; nutzen Sie UTM-Tags mit Ihrer eigenen Webanalyse",
+          "Meist integriert"
+        ],
+        [
+          "Kosten",
+          "Hier kostenlos",
+          "Unterschiedlich: manche bieten kostenlose Tarife, andere sind kostenpflichtig"
+        ],
+        [
+          "Datenschutz",
+          "Scans führen direkt zu Ihrem Inhalt",
+          "Jeder Scan läuft über den Weiterleitungsserver des Anbieters"
+        ],
+        [
+          "Codegröße",
+          "Mehr Daten ergeben einen dichteren Code",
+          "Ein Kurzlink hält den Code einfach"
+        ]
+      ],
+      "conclusion": "Wählen Sie einen dynamischen Code, wenn Sie das Ziel ändern müssen oder integrierte Scan-Statistiken wünschen und dem Anbieter vertrauen. Wählen Sie einen statischen Code, wenn er ohne Abhängigkeit von einem QR-Dienst funktionieren soll. Tipp: Wenn Sie mit einem statischen Code flexibel bleiben möchten, codieren Sie eine URL auf einer Domain, die Sie selbst kontrollieren – dann können Sie selbst ändern, wohin diese Seite führt."
+    },
+    "testing": {
+      "heading": "QR-Codes vor dem Druck erstellen und testen",
+      "steps": [
+        {
+          "title": "Genauen Inhalt prüfen",
+          "text": "Lesen Sie unter der Vorschau den tatsächlich codierten Text. Prüfen Sie, ob Link, WLAN-Name und Passwort korrekt sind."
+        },
+        {
+          "title": "Mit verschiedenen Geräten scannen",
+          "text": "Testen Sie mit mindestens zwei Smartphones, zum Beispiel einer iPhone-Kamera und einer Android-Kamera oder Google Lens. Öffnen Sie den Link und prüfen Sie, ob das Ziel mobil gut lädt."
+        },
+        {
+          "title": "Kontrast und Ruhezone beachten",
+          "text": "Ein dunkler Code auf hellem Hintergrund lässt sich am besten scannen. Behalten Sie den weißen Rand um den Code bei und platzieren Sie ihn nicht auf unruhigen Bildern."
+        },
+        {
+          "title": "Das richtige Dateiformat wählen",
+          "text": "Verwenden Sie SVG für professionellen Druck und große Formate oder ein PNG mit 2048 px für Dokumente und Präsentationen."
+        },
+        {
+          "title": "Größe an den Scanabstand anpassen",
+          "text": "Als grobe Faustregel sollte der Code mindestens 2 cm breit sein und etwa ein Zehntel des Scanabstands messen. Lange Inhalte brauchen einen größeren Druck."
+        },
+        {
+          "title": "Zuerst einen Probedruck machen",
+          "text": "Drucken Sie ein Muster auf dem echten Material, achten Sie auf Spiegelungen bei glänzenden Oberflächen und scannen Sie es bei realistischem Licht, bevor Sie in großer Menge drucken."
+        }
+      ]
+    },
+    "utm": {
+      "heading": "QR-Code-Kampagnen mit UTM-Parametern messen",
+      "paragraphs": [
+        "UTM-Parameter sind Tags, die an eine URL angehängt werden, etwa utm_source=flyer&utm_medium=qr&utm_campaign=spring_sale. Analysetools auf Ihrer eigenen Website (zum Beispiel Google Analytics) lesen sie aus, um zu zeigen, welche Kampagne einen Besuch gebracht hat.",
+        "Ein statischer QR-Code liefert selbst keine Scan-Statistiken, und NoRedirectQR zählt keine Scans. UTM-Tags erfassen nur Besuche, bei denen Ihre Website lädt und Ihre Analyse ausgeführt wird; Personen, die scannen, die Seite aber nicht öffnen, werden nicht gezählt.",
+        "Enthält Ihre URL bereits einen UTM-Parameter, wählen Sie, ob der bestehende Wert erhalten oder ersetzt werden soll. Wir bearbeiten nur den Query-String und zeigen bei jeder Änderung einen Hinweis an. Verwenden Sie einheitliche Werte in Kleinbuchstaben, damit Berichte korrekt gruppiert werden, und denken Sie daran, dass jeder die Tags in der URL sehen kann."
+      ],
+      "exampleLabel": "Beispiel"
+    },
+    "guides": {
+      "heading": "Anleitungen",
+      "intro": "Ausführliche Anleitungen zu dauerhaften, privaten statischen QR-Codes (auf Englisch)."
+    },
+    "faq": {
+      "heading": "Häufige Fragen",
+      "items": [
+        {
+          "q": "Laufen statische QR-Codes ab?",
+          "a": "Nein. Ein statischer QR-Code hat kein Ablaufdatum, weil der Inhalt im Muster selbst gespeichert ist, ohne Server oder Abo dahinter. NoRedirectQR kann ihn nicht abschalten. Unbrauchbar machen kann ihn nur das Ziel: Enthält der Code einen Link, kann der Betreiber der Website diese Seite weiterhin ändern, umleiten oder entfernen."
+        },
+        {
+          "q": "Speichert NoRedirectQR meine QR-Inhalte oder mein WLAN-Passwort?",
+          "a": "Nein. Jeder Code wird in Ihrem Browser erzeugt, und Inhalte und Logos werden nie an unsere Server, Analyse- oder Fehlertracking-Dienste gesendet. Der Verlauf ist standardmäßig aus. Wenn Sie ihn einschalten, werden Codes nur in Ihrem Browser gespeichert, WLAN-Passwörter nur, wenn Sie eine separate Option aktivieren."
+        },
+        {
+          "q": "Was ist der Unterschied zwischen statischen und dynamischen QR-Codes?",
+          "a": "Ein statischer Code enthält Ihre Daten direkt. Ein dynamischer Code enthält einen Kurzlink auf den Server eines Anbieters. Damit lässt sich das Ziel ändern und Scans zählen, aber der Code funktioniert nur, solange der Dienst des Anbieters aktiv bleibt. Statische Codes lassen sich nach dem Druck nicht ändern, hängen aber von niemandem ab."
+        },
+        {
+          "q": "Warum lässt sich mein QR-Code mit Logo oder eigenen Farben nicht scannen?",
+          "a": "Meist wegen zu geringem Kontrast oder weil zu viel vom Muster verdeckt ist. Scanner brauchen dunkle Module auf hellem Hintergrund. Ein Logo verdeckt einen Teil des Codes, und helle, invertierte oder dekorative Stile senken den Kontrast. Fehlerkorrekturstufe H hilft, garantiert aber keinen Scan – testen Sie daher immer vor dem Druck."
+        },
+        {
+          "q": "Wie sollte ich meinen QR-Code testen und drucken?",
+          "a": "Scannen Sie ihn mit mindestens zwei Smartphones und öffnen Sie das Ergebnis. Verwenden Sie Dunkel auf Hell, lassen Sie den weißen Rand stehen, exportieren Sie als SVG oder großes PNG und scannen Sie einen Probedruck, bevor Sie die ganze Auflage drucken."
+        },
+        {
+          "q": "Verfolgt NoRedirectQR Scans?",
+          "a": "Nein. Wir zählen und protokollieren keine Scans, denn statische Codes führen Menschen direkt zu Ihrem Inhalt, ohne über uns zu laufen. Um Besuche zu messen, fügen Sie UTM-Parameter hinzu und nutzen die Analyse Ihrer eigenen Website."
+        },
+        {
+          "q": "Kann ich einen statischen QR-Code nach dem Druck ändern?",
+          "a": "Nein. Der Inhalt ist im gedruckten Muster festgelegt. Für etwas Flexibilität kodieren Sie eine URL auf einer Domain, die Sie selbst verwalten. Dann können Sie ändern, was diese Seite zeigt oder wohin sie führt, ohne neu zu drucken."
+        },
+        {
+          "q": "Ist NoRedirectQR auch für kommerzielle Nutzung kostenlos?",
+          "a": "Ja. Codes erstellen und herunterladen ist kostenlos, ohne Konto und ohne Wasserzeichen, und Sie dürfen sie privat oder kommerziell nutzen. Für den kodierten Inhalt sind Sie selbst verantwortlich."
+        }
+      ]
+    }
+  },
+  "about": {
+    "heading": "Über NoRedirectQR",
+    "intro": "NoRedirectQR ist ein kostenloses Tool zum Erstellen statischer QR-Codes, die Ihre Inhalte direkt enthalten – ohne Umweg über einen Weiterleitungsdienst.",
+    "sections": [
+      {
+        "title": "Was es kann",
+        "paragraphs": [
+          "Sie können QR-Codes für Website-Links (optional mit UTM-Tags), WLAN-Zugang, einfachen Text, E-Mail-Entwürfe und vCard-Kontakte erstellen. Sie können Farben, Punkt- und Augenstile wählen, ein Logo hinzufügen und PNG-Dateien (512, 1024 oder 2048 px) oder SVG herunterladen oder das Bild in die Zwischenablage kopieren."
+        ]
+      },
+      {
+        "title": "So funktioniert es",
+        "paragraphs": [
+          "Der QR-Code wird per JavaScript in Ihrem Browser erzeugt. Ihre Inhalte und Ihr Logo werden nicht auf unseren Server hochgeladen. Unter der Vorschau sehen Sie den genauen Text im Code und können so prüfen, dass er direkt zu Ihrem Ziel führt."
+        ]
+      },
+      {
+        "title": "Was wir nicht tun",
+        "paragraphs": [
+          "Wir verpacken Ihre Links nicht in Kurzlinks, setzen kein Ablaufdatum, fügen kein Wasserzeichen hinzu und verlangen kein Konto."
+        ]
+      },
+      {
+        "title": "Grenzen, die Sie kennen sollten",
+        "paragraphs": [
+          "Ein statischer Code lässt sich nach dem Druck nicht ändern und bietet keine integrierten Scan-Statistiken. Eine Zielwebsite kann weiterleiten, sich ändern oder verschwinden. Logos, eigene Farben und lange Inhalte können das Scannen erschweren – testen Sie deshalb unbedingt vor dem Druck."
+        ]
+      },
+      {
+        "title": "Finanzierung der Website",
+        "paragraphs": [
+          "Die Website kann Werbung von Google AdSense anzeigen, um ihre Kosten zu decken. Anzeigen bleiben optisch klar vom Generator und seinen Download-Schaltflächen getrennt.",
+          "Freiwillige Spenden über PayPal helfen ebenfalls. Spenden ist optional und schaltet keine Funktionen frei."
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Kontakt",
+    "intro": "Fragen, Fehlermeldungen und Feedback zu NoRedirectQR sind willkommen.",
+    "emailLabel": "E-Mail",
+    "unavailable": "Eine öffentliche Kontaktadresse wurde noch nicht veröffentlicht.",
+    "note": "Bitte senden Sie keine Passwörter oder anderen sensiblen Daten per E-Mail. Wir können von Ihnen erstellte QR-Codes weder einsehen noch wiederherstellen, da sie nie an uns übertragen werden."
+  },
+  "legal": {
+    "updated": "Zuletzt aktualisiert: {date}",
+    "operatorFallback": "der Betreiber von noredirectqr.com",
+    "contactEmail": "Sie erreichen uns unter {email}.",
+    "contactMissing": "Kontaktangaben werden auf unserer Kontaktseite veröffentlicht.",
+    "translationNote": "Diese Seite wurde aus dem Englischen übersetzt. Wenn etwas unklar ist, ziehen Sie bitte die englische Fassung heran."
+  },
+  "privacy": {
+    "heading": "Datenschutzerklärung",
+    "intro": "Diese Erklärung beschreibt, was mit Informationen geschieht, wenn Sie NoRedirectQR (noredirectqr.com) nutzen, das von {operator} betrieben wird.",
+    "sections": [
+      {
+        "title": "Zusammenfassung",
+        "paragraphs": [
+          "QR-Inhalte und Logos werden in Ihrem Browser verarbeitet und nicht an unseren Server gesendet. Wir bieten keine Konten an und setzen keine Analysetools ein. Unser Hosting-Anbieter verarbeitet übliche technische Daten, um die Website auszuliefern, und wenn Werbung aktiviert ist, kann Google Daten verarbeiten, um Anzeigen zu schalten – soweit erforderlich, nur mit Ihrer Einwilligung."
+        ]
+      },
+      {
+        "title": "QR-Inhalte und Logos",
+        "paragraphs": [
+          "Text, Links, WLAN-Daten, Kontaktdaten und Logos, die Sie eingeben, werden nur in Ihrem Browser verwendet, um den QR-Code zu zeichnen. Die Website ist nicht so eingerichtet, dass diese Inhalte an ein Backend, Analysetools, Protokolle oder Fehlerüberwachungsdienste gesendet werden. Der Generator schreibt Ihre Inhalte nicht in Seiten-URLs, sodass sie auch nicht in Anfragen an unseren Hosting-Anbieter erscheinen."
+        ]
+      },
+      {
+        "title": "Auf Ihrem Gerät gespeicherte Daten",
+        "paragraphs": [
+          "Wir nutzen den lokalen Speicher Ihres Browsers für:"
+        ],
+        "items": [
+          "Ihr Design (dunkel oder hell), Ihre Sprachwahl und ob Sie den Sprachvorschlag ausgeblendet haben;",
+          "den QR-Code-Verlauf – nur, wenn Sie ihn aktivieren. Er enthält höchstens 10 Einträge. WLAN-Passwörter werden nur gespeichert, wenn Sie eine separate Option aktivieren. Beim Ausschalten des Verlaufs werden die gespeicherten Einträge gelöscht; Sie können einzelne Einträge oder alles jederzeit löschen."
+        ],
+        "after": "Diese Daten bleiben auf Ihrem Gerät und werden nicht an uns übermittelt. Sie können sie auch löschen, indem Sie die Websitedaten in Ihrem Browser entfernen."
+      },
+      {
+        "title": "Hosting und Server-Protokolle",
+        "paragraphs": [
+          "Die Website wird bei Vercel gehostet. Wenn Ihr Browser eine Seite abruft, verarbeitet der Hosting-Anbieter technische Informationen wie Ihre IP-Adresse, den Browsertyp, die aufgerufene URL und die Uhrzeit, um die Website auszuliefern und vor Missbrauch zu schützen. Diese Verarbeitung unterliegt den Bedingungen und der Datenschutzerklärung des Hosting-Anbieters."
+        ]
+      },
+      {
+        "title": "Werbung",
+        "paragraphs": [
+          "Wenn Werbung aktiviert ist, lädt die Website Google AdSense. Google und seine Partner können Cookies oder ähnliche Technologien verwenden, um Anzeigen auszuliefern, (soweit zulässig) zu personalisieren und zu messen sowie Betrug zu verhindern. Mehr dazu unter https://policies.google.com/technologies/partner-sites; die Personalisierung von Anzeigen können Sie unter https://myadcenter.google.com verwalten.",
+          "Besuchern aus dem Europäischen Wirtschaftsraum, dem Vereinigten Königreich und der Schweiz wird, soweit erforderlich, ein Einwilligungshinweis einer von Google zertifizierten Consent-Management-Plattform angezeigt; über diesen Hinweis können sie ihre Auswahl später ändern. Werbeskripte sind Code von Drittanbietern, der auf der Seite nach den Richtlinien von Google ausgeführt wird."
+        ]
+      },
+      {
+        "title": "Freiwillige Spenden",
+        "paragraphs": [
+          "Spenden ist freiwillig. Wenn Sie spenden, verarbeitet PayPal die Zahlung und Ihre Zahlungsdaten gemäß seiner eigenen Datenschutzerklärung (https://www.paypal.com/myaccount/privacy/privacyhub). Wenn der PayPal-Checkout angezeigt wird, wird das PayPal-Skript erst geladen, nachdem Sie auf den Spenden-Button geklickt haben.",
+          "Um eine Zahlung zu bestätigen und Doppelverarbeitung zu verhindern, speichert der Server dieser Website die PayPal-Bestell- und Capture-IDs, Betrag, Währung, Zahlungsstatus und Zeitstempel in einer gehosteten Datenbank und sendet dem Betreiber der Website eine Telegram-Nachricht, die nur den bestätigten Betrag, die Währung, die Capture-ID und die Uhrzeit enthält. Ihren Namen, Ihre E-Mail-Adresse oder Kartendaten speichern wir nicht. Wird stattdessen ein PayPal.Me-Link angezeigt, erfolgt die Zahlung vollständig bei PayPal und diese Website erhält keine Zahlungsdaten."
+        ]
+      },
+      {
+        "title": "Webanalyse",
+        "paragraphs": [
+          "Wir setzen derzeit keine Analyse- oder Tracking-Tools ein. Sollte sich das ändern, aktualisieren wir zuvor diese Erklärung."
+        ]
+      },
+      {
+        "title": "Ihre Rechte",
+        "paragraphs": [
+          "Je nach Wohnort können Ihnen Gesetze wie die DSGVO, die UK GDPR oder kalifornische Datenschutzgesetze Rechte auf Auskunft, Berichtigung, Löschung oder Widerspruch gegen die Verarbeitung personenbezogener Daten geben. Da wir weder Ihre QR-Inhalte noch Kontodaten speichern, existieren die meisten Daten rund um den Generator nur auf Ihrem Gerät. Für Daten, die unser Hosting-Anbieter oder Google verarbeitet, können Sie auch deren eigene Werkzeuge und Kontaktstellen nutzen."
+        ]
+      },
+      {
+        "title": "Kinder",
+        "paragraphs": [
+          "Die Website richtet sich nicht an Kinder unter 13 Jahren (oder dem in Ihrem Land geltenden Mindestalter), und wir erheben wissentlich keine personenbezogenen Daten von ihnen."
+        ]
+      },
+      {
+        "title": "Änderungen dieser Erklärung",
+        "paragraphs": [
+          "Wir können diese Erklärung aktualisieren, wenn sich die Website ändert. Das Datum oben zeigt die letzte Überarbeitung."
+        ]
+      },
+      {
+        "title": "Kontakt",
+        "paragraphs": [
+          "{contact}"
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "heading": "Nutzungsbedingungen",
+    "intro": "Diese Bedingungen gelten für Ihre Nutzung von NoRedirectQR (noredirectqr.com), betrieben von {operator}. Mit der Nutzung der Website stimmen Sie ihnen zu.",
+    "sections": [
+      {
+        "title": "Der Dienst",
+        "paragraphs": [
+          "Mit NoRedirectQR können Sie kostenlos und ohne Konto statische QR-Codes in Ihrem Browser erstellen. Die Codes enthalten Ihre Inhalte direkt. Wir fügen keine Weiterleitungen, Ablaufdaten oder Wasserzeichen hinzu."
+        ]
+      },
+      {
+        "title": "Ihre Inhalte und Ihre Verantwortung",
+        "paragraphs": [
+          "Sie sind für die codierten Inhalte und die Verwendung der Codes verantwortlich. Nutzen Sie den Dienst nicht für rechtswidrige Inhalte, Phishing, Schadsoftware oder zur Verletzung von Rechten Dritter, einschließlich Marken, die Sie nicht in einem Logo verwenden dürfen."
+        ]
+      },
+      {
+        "title": "Tests und Eignung",
+        "paragraphs": [
+          "Die Lesbarkeit hängt von Inhalt, Farben, Logo, Größe, Druckqualität und Scangerät ab. Wir garantieren nicht, dass ein Code in jeder Situation gescannt werden kann. Testen Sie Ihre Codes, bevor Sie sie drucken oder verbreiten."
+        ]
+      },
+      {
+        "title": "Ziele außerhalb unserer Kontrolle",
+        "paragraphs": [
+          "Wir haben keinen Einfluss auf Websites oder andere Inhalte, die Sie codieren. Diese können sich jederzeit ändern, weiterleiten oder nicht mehr verfügbar sein, was einen bereits gedruckten Code betreffen kann."
+        ]
+      },
+      {
+        "title": "Nutzung der erzeugten Codes",
+        "paragraphs": [
+          "Sie dürfen die von Ihnen erstellten QR-Codes privat und kommerziell nutzen. Wir beanspruchen kein Eigentum an ihnen. Design, Texte und Code der Website verbleiben bei den jeweiligen Rechteinhabern."
+        ]
+      },
+      {
+        "title": "Keine Gewährleistung",
+        "paragraphs": [
+          "Der Dienst wird, soweit gesetzlich zulässig, „wie besehen“ und „wie verfügbar“ ohne jegliche Gewährleistung bereitgestellt."
+        ]
+      },
+      {
+        "title": "Haftungsbeschränkung",
+        "paragraphs": [
+          "Soweit nach geltendem Recht zulässig, haftet {operator} nicht für mittelbare oder Folgeschäden oder für Verluste durch nicht scanbare Codes, fehlerhafte Inhalte oder Änderungen an Zielwebsites. Nichts in diesen Bedingungen schränkt Rechte ein, die Ihnen nach zwingendem Verbraucherschutzrecht zustehen."
+        ]
+      },
+      {
+        "title": "Werbung und Dritte",
+        "paragraphs": [
+          "Die Website kann Anzeigen von Google AdSense einblenden. Anzeigen und verlinkte Websites Dritter unterliegen deren eigenen Bedingungen und Richtlinien.",
+          "Spenden sind freiwillig. Sie sind kein Kauf eines Produkts oder einer Dienstleistung und garantieren nicht, dass die Website verfügbar bleibt."
+        ]
+      },
+      {
+        "title": "Änderungen und Verfügbarkeit",
+        "paragraphs": [
+          "Wir können den Dienst ändern, aussetzen oder einstellen und diese Bedingungen aktualisieren. Das Datum oben zeigt die letzte Überarbeitung. Bereits heruntergeladene Codes funktionieren weiter, da sie nicht von unserem Dienst abhängen."
+        ]
+      },
+      {
+        "title": "Kontakt",
+        "paragraphs": [
+          "{contact}"
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "Kostenlose statische QR-Codes, erzeugt in Ihrem Browser.",
+    "info": "Informationen",
+    "languages": "Sprachen",
+    "rights": "© {year} NoRedirectQR. Alle Rechte vorbehalten.",
+    "disclaimer": "QR Code ist eine eingetragene Marke der DENSO WAVE INCORPORATED."
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "text": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+    "home": "Zum Generator"
+  }
+}

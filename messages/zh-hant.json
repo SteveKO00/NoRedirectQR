@@ -1,0 +1,594 @@
+{
+  "meta": {
+    "homeTitle": "免費 QR Code 產生器：永久有效、免註冊 | NoRedirectQR",
+    "homeDescription": "免費產生網址、Wi-Fi、名片（vCard）QR Code。靜態 QR 碼永久有效，免註冊、無浮水印、不經轉址，100% 在瀏覽器中產生。",
+    "aboutTitle": "關於 NoRedirectQR",
+    "aboutDescription": "介紹 NoRedirectQR 的功能、在瀏覽器中產生 QR 碼的方式，以及靜態 QR 碼的限制。",
+    "contactTitle": "聯絡我們",
+    "contactDescription": "如何聯絡 NoRedirectQR 團隊。",
+    "privacyTitle": "隱私權政策",
+    "privacyDescription": "NoRedirectQR 如何處理 QR 碼內容、儲存在裝置上的資料、主機記錄與廣告。",
+    "termsTitle": "服務條款",
+    "termsDescription": "免費靜態 QR 碼產生器 NoRedirectQR 的使用條款。",
+    "notFoundTitle": "找不到頁面"
+  },
+  "nav": {
+    "skip": "跳到主要內容",
+    "generator": "產生器",
+    "guide": "指南",
+    "faq": "常見問題",
+    "about": "關於",
+    "home": "首頁",
+    "menu": "選單",
+    "language": "語言",
+    "themeToDark": "切換為深色模式",
+    "themeToLight": "切換為淺色模式",
+    "mainNav": "主要導覽"
+  },
+  "langBanner": {
+    "text": "本頁面也提供{language}版本。",
+    "switch": "切換",
+    "dismiss": "關閉"
+  },
+  "hero": {
+    "eyebrow": "免費 · 免註冊 · 在瀏覽器中執行",
+    "title": "免費 QR Code 產生器。永久有效，免註冊。",
+    "tagline": "您的連結直接編碼進 QR 碼：中間沒有短網址，沒有到期日，也不需要帳號。",
+    "points": [
+      "直接編碼。您的網址、Wi-Fi 資訊或文字直接寫入 QR 碼本身，絕不會包上 NoRedirectQR 短網址。",
+      "不會過期。我們不設到期日，QR 碼背後也沒有可以被關閉的服務。",
+      "隱私優先。QR 碼在您的瀏覽器中產生。免註冊、無浮水印、不收費。"
+    ],
+    "cta": "建立 QR 碼",
+    "caveat": "注意：你編碼的網站本身仍可能轉址、變更或停止運作。我們只保證不加入我們自己的轉址。"
+  },
+  "generator": {
+    "heading": "建立你的 QR 碼",
+    "typeLabel": "QR 碼要包含什麼內容？",
+    "types": {
+      "url": "網址 / 連結",
+      "wifi": "Wi-Fi",
+      "text": "文字",
+      "email": "電子郵件",
+      "vcard": "vCard"
+    },
+    "url": {
+      "label": "網站網址",
+      "placeholder": "https://example.com/page",
+      "help": "依輸入內容原樣編碼。缺少時會自動加上 https://。",
+      "utmToggle": "加入 UTM 活動參數",
+      "utmHelp": "UTM 標籤可讓你自己網站上的分析工具，將造訪歸因到這個 QR 碼。UTM 本身不會計算掃描次數。",
+      "source": "utm_source",
+      "sourcePlaceholder": "例如 flyer",
+      "medium": "utm_medium",
+      "mediumPlaceholder": "例如 qr",
+      "campaign": "utm_campaign",
+      "campaignPlaceholder": "例如 spring_sale",
+      "modeLabel": "如果網址已有這個參數",
+      "modeKeep": "保留現有的值",
+      "modeReplace": "改用我的值",
+      "modeHelp": "只會修改查詢字串。其他參數、#片段與非拉丁字元都會依你輸入的原樣保留。"
+    },
+    "wifi": {
+      "ssid": "網路名稱（SSID）",
+      "password": "密碼",
+      "encryption": "安全性",
+      "wpa": "WPA / WPA2 / WPA3",
+      "wep": "WEP（已過時）",
+      "none": "無（開放網路）",
+      "hidden": "隱藏網路",
+      "show": "顯示",
+      "hide": "隱藏",
+      "help": "密碼會直接寫入 QR 碼，任何看得到 QR 碼的人都能讀取。",
+      "escapeInfo": "; , : \\ 和 \" 等特殊字元會自動跳脫。"
+    },
+    "text": {
+      "label": "文字",
+      "placeholder": "輸入任何文字…"
+    },
+    "email": {
+      "to": "收件者電子郵件",
+      "subject": "主旨（選填）",
+      "body": "內文（選填）",
+      "help": "建立一個 mailto: 連結，用來開啟新的郵件草稿。不會自動寄出任何郵件。"
+    },
+    "vcard": {
+      "firstName": "名字",
+      "lastName": "姓氏",
+      "organization": "組織",
+      "jobTitle": "職稱",
+      "phone": "電話",
+      "email": "電子郵件",
+      "website": "網站",
+      "address": "地址",
+      "note": "備註",
+      "help": "建立 vCard 3.0 聯絡人。欄位越少，QR 碼越簡單，也越容易掃描。"
+    },
+    "customize": {
+      "heading": "自訂",
+      "colors": "顏色",
+      "fg": "碼點顏色",
+      "bg": "背景顏色",
+      "swap": "對調顏色",
+      "reset": "重設樣式",
+      "dots": "碼點樣式",
+      "dotTypes": {
+        "square": "方形",
+        "rounded": "圓角",
+        "extra-rounded": "大圓角",
+        "dots": "圓點",
+        "classy": "經典",
+        "classy-rounded": "經典圓角"
+      },
+      "eyeFrame": "定位眼外框",
+      "eyeCenter": "定位眼中心",
+      "eyeFrameTypes": {
+        "square": "方形",
+        "extra-rounded": "圓角",
+        "dot": "圓形"
+      },
+      "eyeCenterTypes": {
+        "square": "方形",
+        "dot": "圓形"
+      },
+      "ecl": "容錯等級",
+      "eclOptions": {
+        "L": "L — 約 7%",
+        "M": "M — 約 15%",
+        "Q": "Q — 約 25%",
+        "H": "H — 約 30%"
+      },
+      "eclHelp": "等級越高越能承受汙損，但 QR 碼也會更密集。",
+      "eclLocked": "加入 Logo 時會自動選用 H 級。它能提高容錯能力，但無法保證一定掃得到。",
+      "logo": "Logo",
+      "logoUpload": "上傳 Logo",
+      "logoRemove": "移除 Logo",
+      "logoHelp": "PNG、JPG、WebP、GIF 或 SVG，最大 5 MB。僅在瀏覽器中處理，絕不上傳。",
+      "logoInfo": "Logo 放在中央並保留留白，絕不會遮住三個角落的定位眼。",
+      "logoSize": "Logo 大小",
+      "logoSizes": {
+        "small": "小",
+        "medium": "中",
+        "large": "大"
+      }
+    },
+    "preview": {
+      "heading": "預覽",
+      "empty": "輸入內容即可產生 QR 碼。",
+      "alt": "QR 碼預覽",
+      "contentHeading": "這個 QR 碼的確切內容",
+      "bytes": "已使用 {bytes} / {max} 位元組",
+      "scanReminder": "列印前務必用多支手機測試掃描。",
+      "rendering": "更新中…"
+    },
+    "export": {
+      "heading": "下載",
+      "size": "PNG 尺寸",
+      "png": "下載 PNG",
+      "svg": "下載 SVG",
+      "copy": "複製圖片",
+      "svgNote": "SVG 是向量格式，適合印刷。加入 Logo 時，Logo 會以 PNG 圖片形式嵌入 SVG；部分舊版編輯軟體或繪圖機可能無法顯示嵌入的圖片。",
+      "quickPng": "下載 PNG（{size} px）"
+    },
+    "status": {
+      "downloaded": "已下載 {file}。",
+      "copied": "QR 碼圖片已複製到剪貼簿。",
+      "copyUnsupported": "你的瀏覽器不支援複製圖片，請改用「下載 PNG」。",
+      "copyFailed": "複製失敗。瀏覽器可能封鎖了剪貼簿存取，請嘗試「下載 PNG」。",
+      "downloadFailed": "無法建立檔案。請再試一次或選擇較小的尺寸。",
+      "renderFailed": "無法繪製 QR 碼。請縮短內容或移除 Logo。",
+      "nothing": "請先輸入有效的內容。"
+    },
+    "messages": {
+      "urlSpaces": "網址不能包含空格。請刪除空格或將其編碼為 %20。",
+      "urlBlockedScheme": "基於安全考量，不允許以「{scheme}:」開頭的連結。",
+      "urlSchemeAdded": "已在網址前加上 https://。請確認該網站支援 HTTPS。",
+      "urlInvalid": "這看起來不是有效的網址。",
+      "urlNoDot": "這個網址沒有網域結尾（例如 .com），請檢查是否有錯字。",
+      "urlHttp": "這個連結使用 http:// 而不是 https://。部分瀏覽器會對不安全的網站顯示警告。",
+      "urlNonHttp": "這是「{scheme}:」連結，不是網頁。並非所有掃描 App 都支援。",
+      "utmNotApplied": "UTM 參數只能加到 http:// 或 https:// 連結，因此沒有加入。",
+      "utmKept": "網址中已有 {param}，已保留現有的值。",
+      "utmReplaced": "網址中原有的 {param} 已改為你的值。",
+      "wifiSsidLong": "Wi-Fi 網路名稱通常不超過 32 位元組，請檢查 SSID。",
+      "wifiPasswordRequired": "請輸入 Wi-Fi 密碼；若是開放網路，請選擇「無」。",
+      "wifiWpaLength": "WPA 密碼通常為 8–63 個字元，請檢查密碼。",
+      "wifiWep": "WEP 已過時且不安全。若路由器支援，請改用 WPA2 或 WPA3。",
+      "wifiWhitespace": "網路名稱或密碼的開頭或結尾有空格。系統會依原樣保留，請確認這是刻意的。",
+      "emailInvalid": "請輸入有效的收件者電子郵件地址。",
+      "vcardNameRequired": "請輸入姓名或組織名稱。",
+      "vcardEmailInvalid": "電子郵件地址看起來無效，但仍會依輸入原樣寫入。",
+      "tooLong": "內容太長：{bytes} 位元組，而此容錯等級最多只能容納 {max} 位元組。請縮短內容或選擇較低的等級。",
+      "dense": "內容較長（{bytes} 位元組），QR 碼會很密集。請印大一點並仔細測試。",
+      "contrastVeryLow": "對比非常低（{ratio}:1）。許多手機將無法掃描這個 QR 碼。",
+      "contrastLow": "對比偏低（{ratio}:1）。使用較深的碼點顏色或較淺的背景會更容易掃描。",
+      "inverted": "碼點顏色比背景淺。部分掃描工具無法讀取反色 QR 碼——淺底深碼最可靠。",
+      "logoAndStyle": "Logo 搭配裝飾性碼點會降低辨識率，請仔細測試掃描。",
+      "logoType": "不支援的檔案類型。請使用 PNG、JPG、WebP、GIF 或 SVG。",
+      "logoTooLarge": "Logo 檔案超過 5 MB。",
+      "logoLoad": "無法讀取 Logo，請換一張圖片。"
+    },
+    "moreInfo": "更多資訊"
+  },
+  "history": {
+    "heading": "此裝置上的紀錄",
+    "enable": "在此瀏覽器中儲存最近 10 個 QR 碼",
+    "description": "預設關閉。開啟後，QR 碼會在你下載或複製時儲存。資料只會留在此瀏覽器的本機儲存空間，絕不會傳送給我們。關閉紀錄會刪除已儲存的項目。",
+    "descriptionShort": "預設關閉。只儲存在此瀏覽器中，絕不會傳送給我們。",
+    "sharedWarning": "任何使用此瀏覽器或裝置設定檔的人，都能看到已儲存的項目。",
+    "saveSecrets": "同時儲存 Wi-Fi 密碼",
+    "saveSecretsHelp": "預設關閉。Wi-Fi 密碼會以未加密的形式存放在本機儲存空間。請只在個人裝置上開啟。",
+    "empty": "目前還沒有儲存的 QR 碼。",
+    "load": "載入",
+    "delete": "刪除",
+    "clearAll": "全部清除",
+    "clearConfirm": "要刪除此瀏覽器中儲存的所有 QR 碼嗎？",
+    "storageFull": "瀏覽器儲存空間已滿，這個 QR 碼未能儲存。請刪除部分項目後再試一次。",
+    "unavailable": "此瀏覽器無法使用本機儲存空間（例如部分無痕模式），因此無法使用紀錄功能。",
+    "logoNotSaved": "未儲存 Logo（檔案過大）",
+    "passwordNotSaved": "未儲存密碼",
+    "loaded": "已從紀錄載入。",
+    "listLabel": "已儲存的 QR 碼"
+  },
+  "ads": {
+    "label": "廣告"
+  },
+  "donate": {
+    "heading": "支持 NoRedirectQR",
+    "text": "NoRedirectQR 是一個獨立專案：免費使用、免帳號、沒有付費方案。如果它幫您省下時間，一筆小額捐款可以協助支付主機費用與後續改進。捐款完全自由，無論是否捐款，所有功能都維持免費。",
+    "amountLabel": "金額（USD）",
+    "customLabel": "其他金額",
+    "start": "透過 PayPal 捐款",
+    "loading": "正在載入 PayPal…",
+    "processing": "正在向 PayPal 確認您的付款…",
+    "completed": "感謝您支持 NoRedirectQR。",
+    "pending": "PayPal 顯示這筆付款仍在處理中，因此尚未確認。您不需要在此頁面進行其他操作。",
+    "failed": "付款未完成，因此沒有記錄任何捐款。",
+    "cancelled": "付款已取消，未進行任何捐款。",
+    "unverified": "我們無法確認這筆付款。如果您已被扣款，請與我們聯絡並提供 PayPal 交易 ID。",
+    "unknown": "目前無法取得付款狀態。請查看您的 PayPal 帳戶；本頁面尚未確認任何捐款。",
+    "error": "無法載入 PayPal 或請求失敗。請稍後再試。",
+    "invalidAmount": "請輸入 {min} 至 {max} USD 之間的金額。",
+    "linkButton": "透過 PayPal 捐款",
+    "linkNote": "將在新分頁中開啟 PayPal。付款完全在 PayPal 上完成，本網站看不到您的付款資訊。",
+    "linkThanks": "如果您已捐款，謝謝您。您正在幫助 NoRedirectQR 持續為所有人免費提供服務。",
+    "processorNote": "付款由 PayPal 處理。只有在您點按捐款按鈕後才會載入 PayPal 的指令碼。"
+  },
+  "content": {
+    "comparison": {
+      "heading": "靜態 QR 碼與動態 QR 碼",
+      "intro": "兩種類型各有用途。差別在於資訊存放在哪裡，以及印刷後你要依賴誰。",
+      "headers": [
+        "",
+        "靜態 QR 碼（本工具）",
+        "動態 QR 碼"
+      ],
+      "rows": [
+        [
+          "資料存放位置",
+          "就在 QR 碼本身",
+          "在服務商的伺服器上；QR 碼裡是一個轉送訪客的短網址"
+        ],
+        [
+          "印刷後修改",
+          "無法修改——只能重新印刷",
+          "通常可在管理後台修改"
+        ],
+        [
+          "是否依賴第三方",
+          "下載後不再依賴產生器",
+          "只有在服務商的服務與你的帳號維持有效時才能使用"
+        ],
+        [
+          "掃描統計",
+          "沒有內建；可用 UTM 標籤搭配你自己的分析工具",
+          "通常內建"
+        ],
+        [
+          "費用",
+          "本站免費",
+          "各家不同：有的提供免費方案，有的需付費"
+        ],
+        [
+          "隱私",
+          "掃描後直接前往你的內容",
+          "每次掃描都會經過服務商的轉址伺服器"
+        ],
+        [
+          "圖碼複雜度",
+          "資料越多，圖碼越密集",
+          "短網址讓圖碼保持簡單"
+        ]
+      ],
+      "conclusion": "如果你需要更改目的地，或想要內建的掃描統計，而且信任服務商，可以選擇動態 QR 碼。如果你希望 QR 碼不依賴任何 QR 服務也能運作，請選擇靜態 QR 碼。小提示：若想讓靜態 QR 碼保有彈性，可以編碼一個你自己掌控的網域網址——這樣就能自行調整該頁面要導向哪裡。"
+    },
+    "testing": {
+      "heading": "列印前如何建立並測試 QR 碼",
+      "steps": [
+        {
+          "title": "確認實際內容",
+          "text": "在預覽下方查看實際編碼的文字，確認連結、Wi-Fi 名稱與密碼都正確。"
+        },
+        {
+          "title": "用不同裝置掃描",
+          "text": "至少用兩支手機測試，例如 iPhone 相機與 Android 相機或 Google 智慧鏡頭。打開連結，確認目的地頁面在手機上能正常載入。"
+        },
+        {
+          "title": "保持對比與留白",
+          "text": "淺色背景上的深色 QR 碼最容易掃描。保留 QR 碼四周的白邊，避免放在雜亂的圖片上。"
+        },
+        {
+          "title": "選擇合適的檔案",
+          "text": "專業印刷與大尺寸輸出請使用 SVG，文件與簡報可使用 2048 px 的 PNG。"
+        },
+        {
+          "title": "依掃描距離決定尺寸",
+          "text": "粗略來說，QR 碼寬度至少 2 公分，並約為掃描距離的十分之一。內容越長，需要印得越大。"
+        },
+        {
+          "title": "先印樣張",
+          "text": "先在實際材質上印一張樣張，檢查反光情形，並在真實光線下掃描，確認沒問題後再大量印刷。"
+        }
+      ]
+    },
+    "utm": {
+      "heading": "用 UTM 參數追蹤 QR 碼行銷活動",
+      "paragraphs": [
+        "UTM 參數是加在網址上的標籤，例如 utm_source=flyer&utm_medium=qr&utm_campaign=spring_sale。安裝在你自己網站上的分析工具（例如 Google Analytics）會讀取它們，顯示訪客是從哪個活動來的。",
+        "靜態 QR 碼本身不提供掃描統計，NoRedirectQR 也不計算掃描次數。UTM 標籤只能衡量網站成功載入且分析工具有執行的造訪，無法計算掃描後卻沒有開啟頁面的人。",
+        "如果網址已有 UTM 參數，你可以選擇保留現有的值或取代。我們只修改查詢字串，並在每次變更時顯示提示。請使用一致的小寫值，讓報表能正確歸類，也請記得任何人都能在網址中看到這些標籤。"
+      ],
+      "exampleLabel": "範例"
+    },
+    "guides": {
+      "heading": "指南",
+      "intro": "關於永久、私密靜態 QR 碼的詳細指南（英文）。"
+    },
+    "faq": {
+      "heading": "常見問題",
+      "items": [
+        {
+          "q": "靜態 QR 碼會過期嗎？",
+          "a": "不會。靜態 QR 碼沒有到期日，因為內容直接儲存在圖案中，背後沒有伺服器或訂閱。NoRedirectQR 無法將其停用。唯一可能使它失效的是目標網頁：如果 QR 碼包含連結，網站擁有者仍可能更改、轉址或移除該頁面。"
+        },
+        {
+          "q": "NoRedirectQR 會儲存我的 QR 碼內容或 Wi-Fi 密碼嗎？",
+          "a": "不會。所有 QR 碼都在您的瀏覽器中產生，內容和 Logo 絕不會傳送到我們的伺服器、分析工具或錯誤追蹤系統。歷史記錄預設關閉。若開啟，QR 碼只會儲存在您的瀏覽器中；Wi-Fi 密碼只有在您開啟另一個選項後才會儲存。"
+        },
+        {
+          "q": "靜態 QR 碼和動態 QR 碼有什麼不同？",
+          "a": "靜態 QR 碼直接包含您的資料。動態 QR 碼包含一個指向服務商伺服器的短網址。這樣可以修改目標並統計掃描次數，但只有在服務商的服務持續運作時才能使用。靜態 QR 碼印出後無法修改，但不依賴任何人。"
+        },
+        {
+          "q": "為什麼加了 Logo 或自訂顏色的 QR 碼掃不出來？",
+          "a": "通常是因為對比度太低或圖案被遮住太多。掃描器需要淺色背景上的深色模組。Logo 會遮住部分圖案，淺色、反色或裝飾性樣式會降低對比度。H 級容錯有幫助，但無法保證一定能掃描，所以印刷前務必測試。"
+        },
+        {
+          "q": "應該如何測試和列印 QR 碼？",
+          "a": "用至少兩支手機掃描並開啟結果。使用淺底深色，保留白色邊框，匯出 SVG 或大尺寸 PNG，並在大量印刷前掃描一份印刷樣張。"
+        },
+        {
+          "q": "NoRedirectQR 會追蹤掃描嗎？",
+          "a": "不會。我們不統計也不記錄掃描，因為靜態 QR 碼會把使用者直接帶到您的內容，不經過我們。若要衡量造訪次數，請加上 UTM 參數，並查看您自己網站上的分析工具。"
+        },
+        {
+          "q": "靜態 QR 碼印好後還能修改嗎？",
+          "a": "不能。內容已固定在印刷的圖案中。若想保留彈性，請編碼一個您自己掌控的網域下的網址，之後不必重新印刷就能更改該頁面的內容或導向位置。"
+        },
+        {
+          "q": "NoRedirectQR 可以免費用於商業用途嗎？",
+          "a": "可以。建立和下載 QR 碼完全免費，免帳號、無浮水印，可用於個人或商業專案。您需對所編碼的內容負責。"
+        }
+      ]
+    }
+  },
+  "about": {
+    "heading": "關於 NoRedirectQR",
+    "intro": "NoRedirectQR 是一個免費工具，用來建立直接包含你內容的靜態 QR 碼，不經過任何轉址服務。",
+    "sections": [
+      {
+        "title": "它能做什麼",
+        "paragraphs": [
+          "你可以為網站連結（可選擇加入 UTM 標籤）、Wi-Fi 連線、純文字、電子郵件草稿與 vCard 聯絡人建立 QR 碼。你可以選擇顏色、碼點與定位眼樣式，加入 Logo，下載 PNG（512、1024 或 2048 px）或 SVG 檔案，或將圖片複製到剪貼簿。"
+        ]
+      },
+      {
+        "title": "運作方式",
+        "paragraphs": [
+          "QR 碼由瀏覽器中的 JavaScript 產生。你的內容與 Logo 不會上傳到我們的伺服器。在預覽下方可以看到 QR 碼中的確切文字，方便確認它直接指向你的目的地。"
+        ]
+      },
+      {
+        "title": "我們不做的事",
+        "paragraphs": [
+          "我們不會把你的連結包成短網址，不設有效期限，不加浮水印，也不要求註冊帳號。"
+        ]
+      },
+      {
+        "title": "需要了解的限制",
+        "paragraphs": [
+          "靜態 QR 碼印好後無法修改，也沒有內建的掃描統計。目的地網站仍可能轉址、變更或消失。Logo、自訂顏色與較長的內容都可能讓 QR 碼更難掃描，因此列印前的測試非常重要。"
+        ]
+      },
+      {
+        "title": "網站的營運資金",
+        "paragraphs": [
+          "本站可能會顯示 Google AdSense 廣告以支付營運成本。廣告在視覺上與產生器及下載按鈕明確區隔。",
+          "透過 PayPal 的自願捐款也有幫助。捐款是自願的，不會解鎖任何功能。"
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "heading": "聯絡我們",
+    "intro": "歡迎針對 NoRedirectQR 提出問題、回報錯誤或提供建議。",
+    "emailLabel": "電子郵件",
+    "unavailable": "公開聯絡地址尚未公布。",
+    "note": "請勿透過電子郵件傳送密碼或其他敏感資料。你建立的 QR 碼從未傳送給我們，因此我們無法查看或復原。"
+  },
+  "legal": {
+    "updated": "最後更新：{date}",
+    "operatorFallback": "noredirectqr.com 的經營者",
+    "contactEmail": "你可以透過 {email} 與我們聯絡。",
+    "contactMissing": "聯絡資訊將公布在「聯絡我們」頁面。",
+    "translationNote": "本頁面譯自英文版本。如有不清楚之處，請參閱英文版本。"
+  },
+  "privacy": {
+    "heading": "隱私權政策",
+    "intro": "本政策說明你在使用由 {operator} 經營的 NoRedirectQR（noredirectqr.com）時，相關資訊會如何處理。",
+    "sections": [
+      {
+        "title": "摘要",
+        "paragraphs": [
+          "QR 碼內容與 Logo 會在你的瀏覽器中處理，不會傳送到我們的伺服器。我們不提供帳號，也不使用分析工具。我們的主機服務商會處理一般技術資料以提供網站服務；若啟用廣告，Google 可能會為顯示廣告而處理資料，並在法律要求時取得你的同意。"
+        ]
+      },
+      {
+        "title": "QR 碼內容與 Logo",
+        "paragraphs": [
+          "你輸入的文字、連結、Wi-Fi 資訊、聯絡資料與 Logo，只會在瀏覽器內用來繪製 QR 碼。本網站並未設定將這些內容傳送到後端、分析工具、記錄或錯誤追蹤服務。產生器不會把你的內容放進頁面網址，因此這些內容不會出現在傳送給主機服務商的請求中。"
+        ]
+      },
+      {
+        "title": "儲存在你裝置上的資料",
+        "paragraphs": [
+          "我們使用瀏覽器的本機儲存空間來保存："
+        ],
+        "items": [
+          "你的主題（深色或淺色）、語言選擇，以及你是否關閉了語言建議；",
+          "QR 碼紀錄——只有在你開啟時才會儲存，最多 10 筆。只有在你開啟獨立選項時才會儲存 Wi-Fi 密碼。關閉紀錄會刪除已儲存的項目，你也可以隨時刪除單筆或全部項目。"
+        ],
+        "after": "這些資料會留在你的裝置上，不會傳送給我們。你也可以在瀏覽器中清除網站資料來刪除它們。"
+      },
+      {
+        "title": "主機代管與伺服器記錄",
+        "paragraphs": [
+          "本網站由 Vercel 代管。當你的瀏覽器請求頁面時，主機服務商會處理 IP 位址、瀏覽器類型、請求的網址與時間等技術資訊，以提供網站服務並防止濫用。這類處理受主機服務商自身的條款與隱私權政策規範。"
+        ]
+      },
+      {
+        "title": "廣告",
+        "paragraphs": [
+          "啟用廣告後，本網站會載入 Google AdSense。Google 及其合作夥伴可能使用 Cookie 或類似技術來放送、（在允許的情況下）個人化及衡量廣告，並防範詐欺。詳情請參閱 https://policies.google.com/technologies/partner-sites，你可以在 https://myadcenter.google.com 管理廣告個人化設定。",
+          "對於來自歐洲經濟區、英國與瑞士的訪客，在法律要求時會顯示由 Google 認證的同意聲明管理平台（CMP）提供的同意訊息，之後也可透過該訊息變更選擇。廣告指令碼是依照 Google 政策在頁面上執行的第三方程式碼。"
+        ]
+      },
+      {
+        "title": "自願捐款",
+        "paragraphs": [
+          "捐款是自願的。如果您捐款，PayPal 會依其隱私權聲明（https://www.paypal.com/myaccount/privacy/privacyhub）處理付款及您的付款資料。顯示 PayPal 結帳時，只有在您點按捐款按鈕後才會載入 PayPal 的指令碼。",
+          "為確認付款並避免重複處理，本網站的伺服器會將 PayPal 訂單 ID 與請款（capture）ID、金額、幣別、付款狀態及時間記錄在託管資料庫中，並透過 Telegram 向網站經營者傳送一則僅包含已驗證金額、幣別、請款 ID 與時間的訊息。我們不會儲存您的姓名、電子郵件地址或信用卡資料。如果頁面顯示的是 PayPal.Me 連結，付款將完全在 PayPal 上進行，本網站不會收到任何付款資料。"
+        ]
+      },
+      {
+        "title": "分析工具",
+        "paragraphs": [
+          "我們目前沒有使用任何分析或追蹤工具。若有變更，我們會先更新本政策。"
+        ]
+      },
+      {
+        "title": "你的權利",
+        "paragraphs": [
+          "視你所在地區而定，GDPR、英國 GDPR 或加州隱私法等法規可能賦予你存取、更正、刪除個人資料或反對其處理的權利。由於我們不保存你的 QR 碼內容或帳號資料，與產生器相關的大部分資料只存在你的裝置上。對於主機服務商或 Google 處理的資料，你也可以使用它們自己的工具與聯絡管道。"
+        ]
+      },
+      {
+        "title": "兒童",
+        "paragraphs": [
+          "本網站並非以未滿 13 歲（或你所在國家規定的最低年齡）的兒童為對象，我們也不會蓄意蒐集兒童的個人資料。"
+        ]
+      },
+      {
+        "title": "政策變更",
+        "paragraphs": [
+          "網站有所變更時，我們可能會更新本政策。頁面頂端的日期為最新修訂日期。"
+        ]
+      },
+      {
+        "title": "聯絡我們",
+        "paragraphs": [
+          "{contact}"
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "heading": "服務條款",
+    "intro": "本條款適用於你對由 {operator} 經營的 NoRedirectQR（noredirectqr.com）的使用。使用本網站即表示你同意本條款。",
+    "sections": [
+      {
+        "title": "服務內容",
+        "paragraphs": [
+          "NoRedirectQR 讓你不需帳號即可在瀏覽器中免費建立靜態 QR 碼。QR 碼直接包含你的內容。我們不加入轉址、有效期限或浮水印。"
+        ]
+      },
+      {
+        "title": "你的內容與責任",
+        "paragraphs": [
+          "你應對所編碼的內容以及 QR 碼的使用方式負責。請勿將本服務用於違法內容、網路釣魚、惡意軟體或侵害他人權利，包括在 Logo 中使用你無權使用的商標。"
+        ]
+      },
+      {
+        "title": "測試與適用性",
+        "paragraphs": [
+          "能否掃描取決於內容、顏色、Logo、尺寸、印刷品質與掃描裝置。我們不保證任何 QR 碼在所有情況下都能掃描。請在列印或發布前測試你的 QR 碼。"
+        ]
+      },
+      {
+        "title": "我們無法控制的目的地",
+        "paragraphs": [
+          "我們無法控制你所編碼的網站或其他內容。它們可能隨時變更、轉址或無法使用，這可能影響已經印好的 QR 碼。"
+        ]
+      },
+      {
+        "title": "所產生 QR 碼的使用",
+        "paragraphs": [
+          "你可以將自己建立的 QR 碼用於個人與商業用途。我們不主張擁有其所有權。網站的設計、文字與程式碼仍屬於各自的權利人。"
+        ]
+      },
+      {
+        "title": "不提供擔保",
+        "paragraphs": [
+          "在法律允許的範圍內，本服務按「現狀」及「現有」提供，不附帶任何形式的擔保。"
+        ]
+      },
+      {
+        "title": "責任限制",
+        "paragraphs": [
+          "在適用法律允許的最大範圍內，{operator} 對間接或衍生性損害，以及因 QR 碼無法掃描、內容錯誤或目的地網站變更所造成的損失，不負任何責任。本條款的任何內容均不限制你依據強制性消費者保護法律所享有的權利。"
+        ]
+      },
+      {
+        "title": "廣告與第三方",
+        "paragraphs": [
+          "本網站可能顯示 Google AdSense 廣告。廣告及所連結的第三方網站適用其各自的條款與政策。",
+          "捐款是自願的，並不構成購買任何產品或服務，也不保證本網站會持續可用。"
+        ]
+      },
+      {
+        "title": "變更與可用性",
+        "paragraphs": [
+          "我們可能會變更、暫停或終止本服務，並更新本條款。頁面頂端的日期為最新修訂日期。你已下載的 QR 碼不依賴我們的服務，因此會持續有效。"
+        ]
+      },
+      {
+        "title": "聯絡我們",
+        "paragraphs": [
+          "{contact}"
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "在瀏覽器中產生的免費靜態 QR 碼。",
+    "info": "資訊",
+    "languages": "語言",
+    "rights": "© {year} NoRedirectQR。保留所有權利。",
+    "disclaimer": "QR Code 是 DENSO WAVE INCORPORATED 的註冊商標。"
+  },
+  "notFound": {
+    "title": "找不到頁面",
+    "text": "你要找的頁面不存在或已移動。",
+    "home": "前往產生器"
+  }
+}
