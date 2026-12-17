@@ -57,6 +57,8 @@ npm run test:routes && npm run test:e2e
 
 ## Git and deployment
 
-- Work branch so far: `claude/blissful-mendel-jybrug` (not merged into `main`). Commit there unless told otherwise.
-- Vercel project `noredirectqr` is linked to the GitHub repo; pushes create deployments. Check the real deployment
+- `main` is the production branch (PR #2 merged the work branch on 2026-12-17). Work on a branch and open a PR into
+  `main`; do not push to `main` without the owner's approval.
+- Vercel project `noredirectqr` is linked to the GitHub repo: pushes to `main` deploy Production
+  (`noredirectqr.com`), other branches create Previews. Check the real deployment
   status before reporting it.

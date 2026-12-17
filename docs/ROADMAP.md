@@ -1,6 +1,6 @@
 # Roadmap
 
-## Done (in code, on branch `claude/blissful-mendel-jybrug`)
+## Done (in code, on `main`)
 
 - Static QR generator (5 types, styling, logo, PNG/SVG/copy, local history), 15 locales, SEO, legal pages.
 - AdSense support (off until configured).
@@ -12,8 +12,8 @@
 
 ## Next — needs the owner
 
-1. Merge the branch into `main` (or set Vercel's production branch). `noredirectqr.com` is attached (2026-12-17,
-   DNS at Cloudflare, `www` redirects to the apex).
+1. Done 2026-12-17: work merged into `main` (Production deploys from `main`); `noredirectqr.com` attached (DNS at
+   Cloudflare, `www` redirects to the apex).
 2. Review machine translations (privacy, terms, donation copy first).
 3. Decide on donations: approve a database (e.g. Neon Free), create a PayPal app + webhook (sandbox first) and a
    Telegram bot, set env vars, run a real sandbox payment end to end, then switch to live.

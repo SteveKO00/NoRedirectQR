@@ -45,9 +45,8 @@ Tài liệu chính thức: https://vercel.com/docs/getting-started-with-vercel
 > Các biến `NEXT_PUBLIC_*` được "nướng" vào lúc build. **Mỗi lần thêm/sửa biến phải Redeploy**:
 > Project → **Deployments** → bản mới nhất → menu **⋯** → **Redeploy**.
 
-Vercel chỉ deploy tự động nhánh được đặt làm **Production Branch** (thường là `main`). Code hiện nằm ở nhánh
-`claude/blissful-mendel-jybrug`; bạn cần merge vào `main` (qua Pull Request trên GitHub) hoặc đổi Production Branch
-trong Project → Settings → Git. Các nhánh khác sẽ tạo bản Preview.
+Vercel tự deploy Production từ nhánh `main` (đã kiểm tra 17/12/2026: merge PR #2 vào `main` tạo bản Production và gắn
+`noredirectqr.com`). Các nhánh khác tạo bản Preview; đưa thay đổi lên Production bằng cách merge Pull Request vào `main`.
 
 ## 2. Gắn tên miền noredirectqr.com
 
