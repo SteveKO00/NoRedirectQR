@@ -197,6 +197,11 @@ Tài liệu chính thức: https://support.google.com/webmasters (tìm "Verify y
 
 Domain property bao gồm cả `https`, `http`, `www` và mọi đường dẫn ngôn ngữ.
 
+Với DNS ở Cloudflare, Google có thể không hiện chuỗi TXT mà chuyển sang Cloudflare để bấm xác nhận: Cloudflare tự tạo
+bản ghi TXT `google-site-verification`. Không xóa bản ghi đó.
+
+**Trạng thái (17/12/2026):** chủ sở hữu đã xác minh Domain property `noredirectqr.com` (qua Cloudflare) và gửi sitemap.
+
 ### Gửi sitemap
 
 1. Search Console → **Sitemaps** → nhập `https://noredirectqr.com/sitemap.xml` → **Submit**.

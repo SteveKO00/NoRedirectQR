@@ -19,7 +19,7 @@
    Telegram bot, set env vars, run a real sandbox payment end to end, then switch to live.
    Or use the simpler PayPal.Me link mode.
 4. AdSense application once the site is public and has content.
-5. Submit the sitemap in Google Search Console; after 4–8 weeks, translate the landing
+5. Search Console verified and sitemap submitted (2026-12-17); after 4–8 weeks, translate the landing
    pages that get impressions.
 
 ## Later (ideas, not committed)
