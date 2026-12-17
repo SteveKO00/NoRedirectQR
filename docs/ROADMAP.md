@@ -19,7 +19,7 @@
    Telegram bot, set env vars, run a real sandbox payment end to end, then switch to live.
    Or use the simpler PayPal.Me link mode.
 4. AdSense: publisher ID configured on Production (2026-12-17; script, meta tag and `/ads.txt` live). Next:
-   verify and request review in AdSense, publish the EU consent message, then add slot IDs after approval.
+   site verified and review requested; EU consent message published (2026-12-17). Next: add slot IDs after approval.
 5. Search Console verified and sitemap submitted (2026-12-17); after 4–8 weeks, translate the landing
    pages that get impressions.
 

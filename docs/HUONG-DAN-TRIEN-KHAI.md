@@ -112,7 +112,8 @@ trong chính tài khoản và trang trợ giúp ở trên.
 5. Kiểm tra bằng trình duyệt: xem mã nguồn trang chủ (Ctrl+U) có `pagead2.googlesyndication.com` và thẻ meta;
    mở `/ads.txt` thấy dòng `google.com, pub-…, DIRECT, f08c47fec0942fa0`.
 **Trạng thái (17/12/2026):** `NEXT_PUBLIC_ADSENSE_CLIENT` đã đặt trên Vercel (chỉ Production) và Redeploy; đã kiểm tra
-trên `noredirectqr.com`: script AdSense, thẻ meta và `/ads.txt` đều có. Chưa có slot ID, chưa được duyệt.
+trên `noredirectqr.com`: script AdSense, thẻ meta và `/ads.txt` đều có. Đã xác minh bằng thẻ meta và gửi yêu cầu xem
+xét (17/12/2026). Chưa có slot ID, chưa được duyệt.
 
 6. Quay lại AdSense, đánh dấu đã đặt code → **Verify** → **Request review**.
 7. Xét duyệt thường mất vài ngày đến vài tuần. Trong thời gian này **không cần tạo ad unit**, và không nên sửa lớn.
@@ -149,6 +150,9 @@ nhận**. Cách đơn giản nhất là dùng CMP của chính Google:
 6. Trong cùng mục, có thể cấu hình thông báo cho luật tiểu bang Mỹ ("US state regulations") nếu Google yêu cầu
    với tài khoản của bạn.
 7. Kiểm tra: dùng VPN đặt tại Đức/Pháp, mở trang ở cửa sổ ẩn danh, phải thấy hộp thoại đồng ý.
+
+**Trạng thái (17/12/2026):** đã xuất bản thông báo "Quy định của Châu Âu" cho `noredirectqr.com` (tiếng Anh + 7 ngôn
+ngữ, có nút "Không đồng ý" cho mọi quốc gia, logo xanh–tím từ `brand-export/`). Chưa kiểm tra bằng VPN châu Âu.
 
 Code không tự đặt cookie quảng cáo; mọi xử lý quảng cáo và đồng ý do Google thực hiện. Trang Privacy đã mô tả
 điều này. Nếu sau này bạn đổi CMP khác, hãy cập nhật Privacy Policy.
