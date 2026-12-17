@@ -152,7 +152,7 @@ nhận**. Cách đơn giản nhất là dùng CMP của chính Google:
 7. Kiểm tra: dùng VPN đặt tại Đức/Pháp, mở trang ở cửa sổ ẩn danh, phải thấy hộp thoại đồng ý.
 
 **Trạng thái (17/12/2026):** đã xuất bản thông báo "Quy định của Châu Âu" cho `noredirectqr.com` (tiếng Anh + 7 ngôn
-ngữ, có nút "Không đồng ý" cho mọi quốc gia, logo xanh–tím từ `brand-export/`). Chưa kiểm tra bằng VPN châu Âu.
+ngữ, có nút "Không đồng ý" cho mọi quốc gia). Chưa kiểm tra bằng VPN châu Âu.
 
 Code không tự đặt cookie quảng cáo; mọi xử lý quảng cáo và đồng ý do Google thực hiện. Trang Privacy đã mô tả
 điều này. Nếu sau này bạn đổi CMP khác, hãy cập nhật Privacy Policy.
