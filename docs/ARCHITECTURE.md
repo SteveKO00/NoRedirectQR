@@ -21,6 +21,7 @@ app/api/donations/orders/[id]/capture/route.ts  POST capture + verify
 app/api/donations/orders/[id]/route.ts          GET re-verify status (pending polling)
 app/api/paypal/webhook/route.ts                 POST PayPal webhook
 app/sitemap.ts robots.ts ads.txt/ llms.txt/     SEO and ads files
+app/.well-known/security.txt/                     RFC 9116 contact file (Expires = build date + 360 days)
 components/pages/HomePage.tsx  Home page (server component): hero, generator, guide, UTM, FAQ, donation
 components/pages/LandingPage.tsx  Landing/guide template: breadcrumb, hero, embedded generator, article, FAQ, related
 components/generator/          QR tool (client), history
